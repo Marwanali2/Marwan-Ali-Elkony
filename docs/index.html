@@ -10,14 +10,14 @@
 <link rel="alternate" hreflang="ar" href="https://marwanali2.github.io/Marwan-Ali-Elkony/ar/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Marwan Ali Elkony · Flutter Developer">
 <meta property="og:description" content="Flutter Developer in Cairo, Egypt. 12+ published apps on Google Play and the App Store.">
 <meta property="og:url" content="https://marwanali2.github.io/Marwan-Ali-Elkony/">
 <meta property="og:image" content="https://marwanali2.github.io/Marwan-Ali-Elkony/marwan-photo.jpg">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e7490'/%3E%3Ctext x='16' y='21.5' font-family='monospace' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EME%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f766e'/%3E%3Ctext x='16' y='21.5' font-family='monospace' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EME%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Marwan Ali Elkony","jobTitle":"Flutter Developer","worksFor":{"@type":"Organization","name":"Orbits IT"},"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"email":"mailto:marwan.ali.elkony@gmail.com","url":"https://marwanali2.github.io/Marwan-Ali-Elkony/","sameAs":["https://www.linkedin.com/in/marwan-ali-elkony/","https://github.com/Marwanali2"]}
 </script>
@@ -31,23 +31,21 @@
 <style>
 :root{
   --bg:#fafaf9;--surface:#ffffff;--text:#1c1917;--muted:#57534e;--line:#e7e5e4;
-  --accent:#0e7490;--accent-soft:#ecfeff;--ok:#15803d;--wa:#1faa59;
+  --accent:#0f766e;--accent-soft:#eef8f6;--ok:#3f7d34;--wa:#1faa59;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:light;
 }
-:root[data-theme="dark"]{--bg:#0c0d10;--surface:#14161b;--text:#e7e9ee;--muted:#9aa1ad;--line:#262a33;
-  --accent:#22d3ee;--accent-soft:#0b2a31;--ok:#4ade80;--wa:#25d366;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#121211;--surface:#1b1b19;--text:#ebe9e4;--muted:#a29f97;--line:#2c2b28;
+  --accent:#7cb9ad;--accent-soft:#1f2a27;--ok:#9cc58a;--wa:#3fbf6f;color-scheme:dark}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#0c0d10;--surface:#14161b;--text:#e7e9ee;--muted:#9aa1ad;--line:#262a33;
-    --accent:#22d3ee;--accent-soft:#0b2a31;--ok:#4ade80;--wa:#25d366;color-scheme:dark}
+  :root:not([data-theme="light"]){--bg:#121211;--surface:#1b1b19;--text:#ebe9e4;--muted:#a29f97;--line:#2c2b28;
+  --accent:#7cb9ad;--accent-soft:#1f2a27;--ok:#9cc58a;--wa:#3fbf6f;color-scheme:dark}
 }
-body{transition:background-color .35s ease,color .35s ease;position:relative;
-  background-image:radial-gradient(52rem 26rem at 88% -6rem,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),
-  radial-gradient(40rem 22rem at -8% 4rem,color-mix(in srgb,#8b5cf6 11%,transparent),transparent 70%);background-repeat:no-repeat}
+body{transition:background-color .35s ease,color .35s ease;position:relative}
 body::before{content:"";position:absolute;inset:0 0 auto 0;height:760px;z-index:-1;pointer-events:none;
-  background-image:radial-gradient(color-mix(in srgb,var(--text) 16%,transparent) 1px,transparent 1.2px);background-size:22px 22px;
+  background-image:radial-gradient(color-mix(in srgb,var(--text) 13%,transparent) 1px,transparent 1.2px);background-size:22px 22px;
   -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
 main{position:relative}
 .theme{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);
@@ -79,11 +77,8 @@ header .wrap{display:flex;align-items:center;gap:.75rem;height:3.5rem}
 header{transition:box-shadow .3s,background-color .3s}
 header.scrolled{box-shadow:0 8px 24px -16px rgba(0,0,0,.35)}
 header::after{content:"";position:absolute;inset-inline-start:0;bottom:-1px;height:2px;width:calc(var(--p,0)*100%);
-  background:linear-gradient(90deg,var(--accent),#8b5cf6)}
+  background:var(--accent)}
 .brand{display:inline-flex;align-items:center;gap:.5rem}
-.brand .dot{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font:700 .72rem var(--mono);color:#fff;
-  background:linear-gradient(135deg,var(--accent),#8b5cf6);box-shadow:0 4px 12px -4px color-mix(in srgb,var(--accent) 70%,transparent)}
-@media (max-width:420px){.brand .txt{display:none}}
 .tools{display:flex;gap:.4rem;flex:none}
 .lang{height:36px;min-width:36px;padding:0 .55rem;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);background:var(--surface);
   color:var(--text);text-decoration:none;font:600 .8rem var(--sans);transition:border-color .2s}
@@ -101,7 +96,7 @@ nav a:hover,nav a.on{color:var(--accent)}
 .hero-top{display:flex;gap:1.25rem;align-items:center}
 .avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid var(--line);flex:none;background:var(--surface)}
 h1{font-size:clamp(1.75rem,6vw,2.7rem);line-height:1.15;letter-spacing:-.02em;
-  background:linear-gradient(110deg,var(--text) 40%,var(--accent) 50%,#8b5cf6 55%,var(--text) 65%);background-size:260% 100%;background-position:100% 0;
+  background:linear-gradient(110deg,var(--text) 42%,var(--accent) 50%,var(--text) 58%);background-size:260% 100%;background-position:100% 0;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s ease-in-out 1s infinite}
 @keyframes shimmer{0%{background-position:100% 0}45%,100%{background-position:0 0}}
 .role{font-family:var(--mono);color:var(--muted);font-size:.95rem;margin-top:.25rem}
@@ -191,13 +186,13 @@ h3{font-size:1.05rem;line-height:1.35}
 .poster.sm .shot{width:96px;top:.9rem}
 .poster.sm .ic{width:48px;height:48px;border-radius:12px}
 .poster.ai{background:
-  radial-gradient(circle at 75% 30%,rgba(34,211,238,.4),transparent 60%),
-  repeating-linear-gradient(0deg,transparent 0 23px,rgba(34,211,238,.14) 23px 24px),
-  repeating-linear-gradient(90deg,transparent 0 23px,rgba(34,211,238,.14) 23px 24px),#0b1418}
+  radial-gradient(circle at 75% 30%,rgba(124,185,173,.35),transparent 60%),
+  repeating-linear-gradient(0deg,transparent 0 23px,rgba(124,185,173,.13) 23px 24px),
+  repeating-linear-gradient(90deg,transparent 0 23px,rgba(124,185,173,.13) 23px 24px),#161a19}
 .poster.ai::before,.poster.ai::after{display:none}
-.poster.ai .ic{display:grid;place-items:center;background:#0e7490;color:#fff;font:700 1rem var(--mono)}
-.box{position:absolute;inset-inline-end:1.5rem;top:1.2rem;font:600 .68rem var(--mono);color:#22d3ee;border:2px solid #22d3ee;border-radius:4px;padding:2.4rem 2.6rem .2rem .3rem}
-.box.b2{inset-inline-end:8rem;top:3.6rem;padding:1.2rem 1.6rem .15rem .3rem;color:#4ade80;border-color:#4ade80}
+.poster.ai .ic{display:grid;place-items:center;background:#0f766e;color:#fff;font:700 1rem var(--mono)}
+.box{position:absolute;inset-inline-end:1.5rem;top:1.2rem;font:600 .68rem var(--mono);color:#8fd0c3;border:2px solid #8fd0c3;border-radius:4px;padding:2.4rem 2.6rem .2rem .3rem}
+.box.b2{inset-inline-end:8rem;top:3.6rem;padding:1.2rem 1.6rem .15rem .3rem;color:#e0b45c;border-color:#e0b45c}
 .card-body{padding:1rem 1.15rem 1.1rem;display:flex;flex-direction:column;flex:1}
 .card .kind{font-family:var(--mono);font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.3rem}
 .card p{color:var(--muted);font-size:.95rem;margin:.45rem 0 .75rem}
@@ -332,7 +327,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Marwan Ali Elkony, back to top"><span class="dot" aria-hidden="true">ME</span><span class="txt">~/<span>marwan</span></span></a>
+    <a class="brand" href="#top" aria-label="Marwan Ali Elkony, back to top">~/<span>marwan</span></a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="#about">about</a></li>
@@ -808,7 +803,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
   const root = document.documentElement, tbtn = document.getElementById('theme');
   const sysDark = matchMedia('(prefers-color-scheme: dark)');
   const cur = () => root.dataset.theme || (sysDark.matches ? 'dark' : 'light');
-  const paint = () => document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.content = cur() === 'dark' ? '#0c0d10' : '#fafaf9');
+  const paint = () => document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.content = cur() === 'dark' ? '#121211' : '#fafaf9');
   tbtn.addEventListener('click', () => {
     const next = cur() === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next; paint();
