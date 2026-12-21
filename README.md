@@ -2,7 +2,9 @@
 
 Personal portfolio: **https://marwanali2.github.io/Marwan-Ali-Elkony/**
 
-- `docs/index.html`: the whole site, plain HTML and CSS with no build step
+- `docs/index.html`: the English site, plain HTML and CSS with no build step
+- `docs/ar/index.html`: the Arabic (RTL) version; keep it in step when the English page changes
+- `docs/img/`: project icons and screenshots
 - `docs/marwan-photo.jpg`: profile photo
 - `.github/workflows/pages.yml`: deploys `docs/` to GitHub Pages on every push to `main`
 

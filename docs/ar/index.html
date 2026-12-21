@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مروان علي الكوني · مطوّر Flutter</title>
+<meta name="description" content="مروان علي الكوني، مطوّر Flutter في القاهرة، مصر. أكثر من 12 تطبيقًا منشورًا على Google Play وApp Store. يعمل حاليًا في Orbits IT.">
+<link rel="canonical" href="https://marwanali2.github.io/Marwan-Ali-Elkony/ar/">
+<link rel="alternate" hreflang="en" href="https://marwanali2.github.io/Marwan-Ali-Elkony/">
+<link rel="alternate" hreflang="ar" href="https://marwanali2.github.io/Marwan-Ali-Elkony/ar/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="مروان علي الكوني · مطوّر Flutter">
+<meta property="og:description" content="مطوّر Flutter في القاهرة، مصر. أكثر من 12 تطبيقًا منشورًا على Google Play وApp Store.">
+<meta property="og:url" content="https://marwanali2.github.io/Marwan-Ali-Elkony/ar/">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:image" content="https://marwanali2.github.io/Marwan-Ali-Elkony/marwan-photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e7490'/%3E%3Ctext x='16' y='21.5' font-family='monospace' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EME%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Marwan Ali Elkony","jobTitle":"Flutter Developer","worksFor":{"@type":"Organization","name":"Orbits IT"},"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"email":"mailto:marwan.ali.elkony@gmail.com","url":"https://marwanali2.github.io/Marwan-Ali-Elkony/","sameAs":["https://www.linkedin.com/in/marwan-ali-elkony/","https://github.com/Marwanali2"]}
+</script>
+<script>
+(() => {
+  const d = document.documentElement; d.classList.add('js');
+  let t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t === 'light' || t === 'dark') d.dataset.theme = t;
+})();
+</script>
+<style>
+:root{
+  --bg:#fafaf9;--surface:#ffffff;--text:#1c1917;--muted:#57534e;--line:#e7e5e4;
+  --accent:#0e7490;--accent-soft:#ecfeff;--ok:#15803d;--wa:#1faa59;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{--bg:#0c0d10;--surface:#14161b;--text:#e7e9ee;--muted:#9aa1ad;--line:#262a33;
+  --accent:#22d3ee;--accent-soft:#0b2a31;--ok:#4ade80;--wa:#25d366;color-scheme:dark}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0c0d10;--surface:#14161b;--text:#e7e9ee;--muted:#9aa1ad;--line:#262a33;
+    --accent:#22d3ee;--accent-soft:#0b2a31;--ok:#4ade80;--wa:#25d366;color-scheme:dark}
+}
+body{transition:background-color .35s ease,color .35s ease;position:relative;
+  background-image:radial-gradient(52rem 26rem at 88% -6rem,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),
+  radial-gradient(40rem 22rem at -8% 4rem,color-mix(in srgb,#8b5cf6 11%,transparent),transparent 70%);background-repeat:no-repeat}
+body::before{content:"";position:absolute;inset:0 0 auto 0;height:760px;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(color-mix(in srgb,var(--text) 16%,transparent) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+main{position:relative}
+.theme{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .2s,transform .3s var(--ease)}
+.theme:hover{border-color:var(--accent);transform:rotate(-15deg)}
+.theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.theme .sun{display:none}
+:root[data-theme="dark"] .theme .sun{display:block}
+:root[data-theme="dark"] .theme .moon{display:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .theme .sun{display:block}
+  :root:not([data-theme="light"]) .theme .moon{display:none}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4rem;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;font-size:1rem}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+svg.i{width:1.1em;height:1.1em;flex:none;fill:currentColor}
+.wrap{max-width:56rem;margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;inset-inline-start:-999px;top:0;background:var(--accent);color:var(--bg);padding:.5rem 1rem}
+.skip:focus{inset-inline-start:1rem;z-index:10}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:.75rem;height:3.5rem}
+header{transition:box-shadow .3s,background-color .3s}
+header.scrolled{box-shadow:0 8px 24px -16px rgba(0,0,0,.35)}
+header::after{content:"";position:absolute;inset-inline-start:0;bottom:-1px;height:2px;width:calc(var(--p,0)*100%);
+  background:linear-gradient(90deg,var(--accent),#8b5cf6)}
+.brand{display:inline-flex;align-items:center;gap:.5rem}
+.brand .dot{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font:700 .72rem var(--mono);color:#fff;
+  background:linear-gradient(135deg,var(--accent),#8b5cf6);box-shadow:0 4px 12px -4px color-mix(in srgb,var(--accent) 70%,transparent)}
+@media (max-width:420px){.brand .txt{display:none}}
+.tools{display:flex;gap:.4rem;flex:none}
+.lang{height:36px;min-width:36px;padding:0 .55rem;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);background:var(--surface);
+  color:var(--text);text-decoration:none;font:600 .8rem var(--sans);transition:border-color .2s}
+.lang:hover{border-color:var(--accent)}
+.brand{font-family:var(--mono);font-weight:700;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+nav{overflow-x:auto;scrollbar-width:none;margin-inline-start:auto;mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+nav::-webkit-scrollbar{display:none}
+nav ul{display:flex;gap:1.1rem;list-style:none;font-family:var(--mono);font-size:.85rem;padding-inline-end:1.5rem}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .2s}
+nav a:hover,nav a.on{color:var(--accent)}
+
+/* hero */
+.hero{padding:2.75rem 0 2rem}
+.hero-top{display:flex;gap:1.25rem;align-items:center}
+.avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid var(--line);flex:none;background:var(--surface)}
+h1{font-size:clamp(1.75rem,6vw,2.7rem);line-height:1.15;letter-spacing:-.02em;
+  background:linear-gradient(110deg,var(--text) 40%,var(--accent) 50%,#8b5cf6 55%,var(--text) 65%);background-size:260% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s ease-in-out 1s infinite}
+@keyframes shimmer{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+.role{font-family:var(--mono);color:var(--muted);font-size:.95rem;margin-top:.25rem}
+.role b{color:var(--accent);font-weight:600}
+.status{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.25rem;font-family:var(--mono);font-size:.85rem;
+  border:1px solid var(--line);background:var(--surface);padding:.35rem .8rem;border-radius:999px;color:var(--muted)}
+.status i{width:.5rem;height:.5rem;border-radius:50%;background:var(--ok);display:block;animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
+.avail{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.25rem}
+.avail .status{margin-top:0}
+.open{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35rem;font:500 .8rem var(--mono)}
+.open span{padding:.3rem .65rem;border-radius:999px;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent);background:var(--accent-soft)}
+.open .open-k{border:0;background:none;color:var(--muted);padding-inline:0 .15rem}
+.contact-note{color:var(--muted);margin:-.4rem 0 1.1rem;max-width:40rem}
+.builds{margin-top:1.1rem;font-size:clamp(1.15rem,3.6vw,1.4rem);font-weight:600;letter-spacing:-.01em;min-height:2.2em}
+.builds .muted{font-weight:400}
+.rot{color:var(--accent);display:inline-block}
+.rot.out{animation:fadeOut .45s var(--ease) forwards}
+.rot.in{animation:fadeIn .6s var(--ease) both}
+@keyframes fadeOut{to{opacity:0;filter:blur(6px);transform:translateY(-8px)}}
+@keyframes fadeIn{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.15rem;border-radius:8px;font:inherit;font-weight:600;
+  text-decoration:none;font-size:.95rem;border:1px solid var(--line);color:var(--text);background:var(--surface);cursor:pointer;transition:border-color .2s,transform .2s var(--ease)}
+.btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.socials{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.soc{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  transition:color .2s,border-color .2s,transform .2s var(--ease)}
+.soc:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-3px)}
+.soc.wa{color:var(--wa)}
+.soc.wa:hover{border-color:var(--wa)}
+.soc svg.i{width:20px;height:20px}
+
+/* hero entrance (faded text) */
+.js .hero .fx{opacity:0;animation:rise .8s var(--ease) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:10px;overflow:hidden;margin-top:2rem}
+.stat{background:var(--surface);padding:.9rem 1rem}
+.stat b{display:block;font-family:var(--mono);font-size:1.35rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;color:var(--muted)}
+.stat:last-child{grid-column:1/-1}
+@media (min-width:640px){.stats{grid-template-columns:repeat(5,1fr)}.stat:last-child{grid-column:auto}}
+
+/* sections */
+section{padding:2.5rem 0}
+h2{display:flex;align-items:center;gap:.75rem;font-size:1.35rem;letter-spacing:-.01em;margin-bottom:1.25rem}
+h2 .idx{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
+  background:var(--accent-soft);border-radius:6px;padding:.1rem .45rem}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+h3{font-size:1.05rem;line-height:1.35}
+.about p{max-width:42rem;font-size:1.05rem}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+
+/* scroll reveal */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* experience */
+.job{padding-block:0 1.5rem;padding-inline-start:1.1rem;border-inline-start:2px solid var(--line);position:relative}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;inset-inline-start:-6px;top:.45rem;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+.job.current::before{border-color:var(--accent);background:var(--accent)}
+.job-meta{font-family:var(--mono);font-size:.82rem;color:var(--muted);margin:.15rem 0 .5rem}
+.job ul{padding-inline-start:1.1rem;color:var(--muted)}
+.job li{margin-bottom:.3rem}
+.job li::marker{color:var(--accent)}
+
+/* projects */
+.cards{display:grid;gap:1rem}
+@media (min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.js .card.reveal{transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .25s,box-shadow .35s var(--ease)}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 14px 34px -18px rgba(0,0,0,.45)}
+.poster{position:relative;height:190px;overflow:hidden;background:var(--line);isolation:isolate}
+.poster::before{content:"";position:absolute;inset:-30px;background:var(--art) center/cover;filter:blur(26px) saturate(1.35);opacity:.9;z-index:-1}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.28));z-index:-1}
+.poster .ic{position:absolute;inset-inline-start:1rem;bottom:1rem;width:58px;height:58px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.3);background:#fff}
+.poster .shot{position:absolute;inset-inline-end:1.4rem;top:1.1rem;width:118px;height:auto;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.35);
+  border:3px solid rgba(255,255,255,.85);transform:rotate(5deg);transition:transform .5s var(--ease)}
+.card:hover .shot{transform:rotate(0) translateY(-8px)}
+.poster.sm{height:150px}
+.poster.sm .shot{width:96px;top:.9rem}
+.poster.sm .ic{width:48px;height:48px;border-radius:12px}
+.poster.ai{background:
+  radial-gradient(circle at 75% 30%,rgba(34,211,238,.4),transparent 60%),
+  repeating-linear-gradient(0deg,transparent 0 23px,rgba(34,211,238,.14) 23px 24px),
+  repeating-linear-gradient(90deg,transparent 0 23px,rgba(34,211,238,.14) 23px 24px),#0b1418}
+.poster.ai::before,.poster.ai::after{display:none}
+.poster.ai .ic{display:grid;place-items:center;background:#0e7490;color:#fff;font:700 1rem var(--mono)}
+.box{position:absolute;inset-inline-end:1.5rem;top:1.2rem;font:600 .68rem var(--mono);color:#22d3ee;border:2px solid #22d3ee;border-radius:4px;padding:2.4rem 2.6rem .2rem .3rem}
+.box.b2{inset-inline-end:8rem;top:3.6rem;padding:1.2rem 1.6rem .15rem .3rem;color:#4ade80;border-color:#4ade80}
+.card-body{padding:1rem 1.15rem 1.1rem;display:flex;flex-direction:column;flex:1}
+.card .kind{font-family:var(--mono);font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.3rem}
+.card p{color:var(--muted);font-size:.95rem;margin:.45rem 0 .75rem}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.85rem}
+.tags span{font-family:var(--mono);font-size:.72rem;padding:.12rem .45rem;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:auto;font-family:var(--mono);font-size:.85rem}
+.links a{text-decoration:none}
+.links a:hover{text-decoration:underline}
+.subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:2rem 0 .9rem}
+
+/* skills */
+.skills{display:grid;gap:1rem}
+.skill{display:grid;gap:.15rem}
+@media (min-width:720px){.skill{grid-template-columns:13rem 1fr;gap:1rem}}
+.skill dt{font-family:var(--mono);font-size:.88rem;font-weight:600;color:var(--text)}
+.skill dd{color:var(--muted);font-size:.93rem}
+
+/* education */
+.edu{display:grid;gap:1.25rem}
+@media (min-width:720px){.edu{grid-template-columns:1fr 1fr}}
+.edu ul{list-style:none;display:grid;gap:.6rem}
+.edu li{padding-inline-start:1rem;position:relative}
+.edu li::before{content:"›";position:absolute;inset-inline-start:0;color:var(--accent);font-family:var(--mono)}
+
+/* contact */
+.contact{display:grid;gap:.75rem}
+@media (min-width:640px){.contact{grid-template-columns:1fr 1fr}}
+.ct{display:flex;align-items:center;gap:.9rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  text-decoration:none;color:var(--text);min-width:0}
+.js .ct.reveal{transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .2s}
+a.ct:hover{border-color:var(--accent)}
+.ct .ico{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
+.ct.wa .ico{background:color-mix(in srgb,var(--wa) 14%,transparent);color:var(--wa)}
+a.ct.wa:hover{border-color:var(--wa)}
+.ct .ico svg.i{width:20px;height:20px}
+.ct .k{display:block;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.ct .v{display:block;font-size:.95rem;overflow-wrap:anywhere}
+.ct-cv{grid-column:1/-1;flex-wrap:wrap;justify-content:space-between}
+.ct-cv .btns{display:flex;flex-wrap:wrap;gap:.6rem}
+
+/* services */
+.svc{display:grid;gap:.85rem}
+@media (min-width:640px){.svc{grid-template-columns:1fr 1fr}}
+@media (min-width:880px){.svc{grid-template-columns:1fr 1fr 1fr}}
+.svc-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;position:relative;overflow:hidden}
+.js .svc-item.reveal{transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .25s}
+.svc-item:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.svc-item::after{content:"";position:absolute;inset-inline-start:0;top:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.svc-item:hover::after{transform:scaleX(1)}
+.svc-ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:.7rem}
+.svc-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc-item h3{font-size:1rem;margin-bottom:.3rem}
+.svc-item p{color:var(--muted);font-size:.92rem}
+
+/* filters */
+.filters{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.25rem;margin:-.25rem 0 1.1rem}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;font:500 .8rem var(--mono);padding:.4rem .8rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);cursor:pointer;transition:all .2s}
+.chip:hover{color:var(--text);border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.chip .n{opacity:.7;margin-inline-start:.3rem}
+.card[hidden],.subhead[hidden]{display:none}
+.card.pop{animation:popIn .45s var(--ease)}
+@keyframes popIn{from{opacity:0;transform:scale(.97) translateY(8px)}}
+
+/* wide card + pipeline */
+.card.wide{grid-column:1/-1}
+@media (min-width:720px){.card.wide{display:grid;grid-template-columns:230px 1fr}.card.wide .poster{height:auto;min-height:100%}
+  .card.wide .box{inset-inline-end:1rem}.card.wide .box.b2{inset-inline-end:5.5rem;top:5rem}}
+.pipe{list-style:none;display:grid;gap:0;margin:.35rem 0 1rem;counter-reset:step}
+@media (min-width:640px){.pipe{grid-template-columns:1fr 1fr;column-gap:1.25rem}}
+.pipe li{position:relative;padding-block:0 .75rem;padding-inline-start:2.4rem;counter-increment:step;font-size:.9rem}
+.pipe li::before{content:counter(step,decimal-leading-zero);position:absolute;inset-inline-start:0;top:0;width:1.75rem;height:1.75rem;border-radius:7px;display:grid;place-items:center;
+  font:700 .7rem var(--mono);background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.pipe b{display:block}
+.pipe span{display:block;color:var(--muted);font-size:.86rem}
+
+/* rtl */
+[dir="rtl"] nav{mask-image:linear-gradient(-90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(-90deg,#000 85%,transparent)}
+[dir="rtl"] h2::after{background:linear-gradient(-90deg,var(--line),transparent)}
+[dir="rtl"] .edu li::before{content:"‹"}
+[dir="rtl"] .svc-item::after{transform-origin:right}
+[dir="rtl"] .card .kind,[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] .builds{letter-spacing:0}
+[dir="rtl"] .poster .shot{transform:rotate(-5deg)}
+[dir="rtl"] .card:hover .shot{transform:rotate(0) translateY(-8px)}
+[dir="rtl"]{--sans:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;--mono:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+[dir="rtl"] .tags span,[dir="rtl"] .brand,[dir="rtl"] h2 .idx,[dir="rtl"] .box,[dir="rtl"] .links,[dir="rtl"] .lang{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[dir="rtl"] .about p,[dir="rtl"] .card p,[dir="rtl"] .job li{line-height:1.8}
+
+/* cv dialog */
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:0;
+  width:min(900px,96vw);height:min(90vh,1100px);max-width:none;max-height:none;margin:auto;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:pop .35s var(--ease)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.dlg-head{display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem .6rem 1rem;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.85rem}
+.dlg-head .sp{flex:1}
+.dlg-head .btn{padding:.45rem .8rem;font-size:.85rem}
+.x{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:1.3rem;line-height:1;cursor:pointer}
+dialog iframe{flex:1;width:100%;border:0;background:#fff}
+
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal,.js .hero .fx{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.6-8-5.6ZM5.3 7 12 11.7 18.7 7H5.3Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41Z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M19 0H5a5 5 0 0 0-5 5v14a5 5 0 0 0 5 5h14a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5ZM8 19H5V8h3v11ZM6.5 6.73a1.76 1.76 0 1 1 0-3.53 1.76 1.76 0 0 1 0 3.53ZM20 19h-3v-5.6c0-3.37-4-3.12-4 0V19h-3V8h3v1.77c1.4-2.59 7-2.78 7 2.47V19Z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-3.8 23.39c.6.11.8-.26.8-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58A12 12 0 0 0 12 0Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7Zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M11 3h2v9.17l3.59-3.58L18 10l-6 6-6-6 1.41-1.41L11 12.17V3ZM4 18h16v2H4v-2Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7Zm0 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5ZM8 13h8v1.6H8V13Zm0 3.4h8V18H8v-1.6Z"/></symbol>
+  <symbol id="s-dev" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="s-map" viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.2"/></symbol>
+  <symbol id="s-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
+  <symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 9.5h5v5h-5zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></symbol>
+  <symbol id="s-off" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.4a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".8"/></symbol>
+  <symbol id="s-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.2 14.2a5 5 0 0 1 5 5"/></symbol>
+</svg>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="مروان علي الكوني، العودة للأعلى"><span class="dot" aria-hidden="true">ME</span><span class="txt">~/<span>marwan</span></span></a>
+    <nav aria-label="الأقسام">
+      <ul>
+        <li><a href="#about">نبذة</a></li>
+        <li><a href="#services">الخدمات</a></li>
+        <li><a href="#experience">الخبرات</a></li>
+        <li><a href="#projects">المشاريع</a></li>
+        <li><a href="#skills">المهارات</a></li>
+        <li><a href="#education">التعليم</a></li>
+        <li><a href="#contact">تواصل</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+    <a class="lang" href="../" hreflang="en" lang="en" title="English">EN</a>
+    <button class="theme" type="button" id="theme" aria-label="تبديل المظهر" title="تبديل المظهر">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero" id="top">
+      <div class="hero-top fx">
+        <img class="avatar" src="../marwan-photo.jpg" alt="مروان علي الكوني" width="92" height="92" decoding="async">
+        <div>
+          <h1>مروان علي الكوني</h1>
+          <p class="role"><b>مطوّر Flutter</b> · القاهرة، مصر</p>
+        </div>
+      </div>
+      <div class="fx" style="animation-delay:.15s">
+        <div class="avail">
+          <p class="status"><i aria-hidden="true"></i>أعمل حاليًا في Orbits IT</p>
+          <p class="open"><span class="open-k">متاح للعمل:</span><span>عن بُعد</span><span>هجين</span><span>من المكتب</span><span>السفر والانتقال</span></p>
+        </div>
+        <p class="builds"><span class="muted">أبني </span><span class="rot" id="rot">تطبيقات تتبّع لحظي</span></p>
+      </div>
+      <div class="fx" style="animation-delay:.3s">
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-cv><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg>معاينة السيرة الذاتية</button>
+          <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1nLEO0pYo6rtJ3mXihuSFB3Ihai41IJLf" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>تحميل السيرة الذاتية</a>
+        </div>
+        <div class="socials" aria-label="تواصل">
+          <a class="soc wa" href="https://wa.me/201125727329" target="_blank" rel="noopener" title="واتساب" aria-label="واتساب"><svg class="i"><use href="#i-wa"/></svg></a>
+          <a class="soc" href="mailto:marwan.ali.elkony@gmail.com" title="البريد الإلكتروني" aria-label="البريد الإلكتروني"><svg class="i"><use href="#i-mail"/></svg></a>
+          <a class="soc" href="https://www.linkedin.com/in/marwan-ali-elkony/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg class="i"><use href="#i-in"/></svg></a>
+          <a class="soc" href="https://github.com/Marwanali2" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg class="i"><use href="#i-gh"/></svg></a>
+          <a class="soc" href="tel:+201125727329" title="اتصال" aria-label="الهاتف"><svg class="i"><use href="#i-phone"/></svg></a>
+        </div>
+      </div>
+
+      <div class="stats fx" style="animation-delay:.45s" aria-label="أبرز الأرقام">
+        <div class="stat"><b data-count="12" data-suffix="+">12+</b><span>تطبيق منشور</span></div>
+        <div class="stat"><b>~3 سنوات</b><span>خبرة عملية</span></div>
+        <div class="stat"><b data-count="20000" data-suffix="+">20,000+</b><span>مستخدم</span></div>
+        <div class="stat"><b data-count="3">3</b><span>شركات</span></div>
+        <div class="stat"><b data-count="100" data-suffix="%">100%</b><span>رضا العملاء</span></div>
+      </div>
+    </div>
+
+    <section id="about" class="about">
+      <h2 class="reveal"><span class="idx">01</span>نبذة عني</h2>
+      <p class="reveal">أنا مطوّر Flutter من القاهرة، عندي حوالي ثلاث سنوات خبرة في بناء التطبيقات ونشرها على Google Play وApp Store. أعمل حاليًا عن بُعد مع Orbits IT على تطبيقات مؤسسية للهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة، منها كشف الأجسام على الجهاز باستخدام TensorFlow Lite. قبل ذلك بنيت في Brmja.Tech تطبيقات لطلب الرحلات والتعليم الإلكتروني والحجز وخدمات الطريق. أهتم بالمعمارية النظيفة، وبالتطبيقات التي تعمل جيدًا حتى مع ضعف الإنترنت، وبأخذ الميزة من ملف Figma حتى نشرها على المتجر.</p>
+    </section>
+
+    <section id="services">
+      <h2 class="reveal"><span class="idx">02</span>ماذا أقدّم</h2>
+      <div class="svc">
+        <div class="svc-item reveal"><div class="svc-ico"><svg aria-hidden="true"><use href="#s-dev"/></svg></div><h3>تطبيقات Flutter من التصميم للمتجر</h3><p>تطبيقات Android وiOS مبنية من تصميمات Figma حتى النشر على Google Play وApp Store، بما في ذلك توقيع التطبيقات ونقلها بين الحسابات.</p></div>
+        <div class="svc-item reveal"><div class="svc-ico"><svg aria-hidden="true"><use href="#s-map"/></svg></div><h3>التتبّع اللحظي والخرائط</h3><p>تتبّع مباشر على Google Maps عبر WebSocket وFirebase، وخدمات الموقع في الخلفية، والمحادثة داخل التطبيق.</p></div>
+        <div class="svc-item reveal"><div class="svc-ico"><svg aria-hidden="true"><use href="#s-card"/></svg></div><h3>المدفوعات والتكاملات</h3><p>الدفع عبر Paymob وOpay، والحصص المباشرة عبر Zoom SDK، والإشعارات عبر FCM، وإعلانات AdMob.</p></div>
+        <div class="svc-item reveal"><div class="svc-ico"><svg aria-hidden="true"><use href="#s-cpu"/></svg></div><h3>الذكاء الاصطناعي على الجهاز</h3><p>كشف الأجسام بنموذج YOLO على TensorFlow Lite باستخدام الـ GPU، مدمج عبر Kotlin platform channels وDart isolates.</p></div>
+        <div class="svc-item reveal"><div class="svc-ico"><svg aria-hidden="true"><use href="#s-off"/></svg></div><h3>العمل بدون إنترنت والاستقرار</h3><p>تخزين مؤقت للعمل مع ضعف الشبكة، ومراقبة الأعطال عبر Firebase Crashlytics، وتحسين الأداء باستخدام Flutter DevTools.</p></div>
+        <div class="svc-item reveal"><div class="svc-ico"><svg aria-hidden="true"><use href="#s-users"/></svg></div><h3>منصات متعددة الأدوار</h3><p>كود واحد لعدة أنواع من المستخدمين: راكب وسائق، أو طالب وولي أمر ومعلّم ومسؤول.</p></div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="reveal"><span class="idx">03</span>الخبرات</h2>
+
+      <div class="job current reveal">
+        <h3>مطوّر Flutter · Orbits IT</h3>
+        <p class="job-meta">السعودية (عن بُعد) · فبراير 2026 – حتى الآن</p>
+        <ul>
+          <li>عملت على 4 تطبيقات مؤسسية للهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة (RCMC) في السعودية، وساهمت بأكثر من 8 ميزات في بيئة الإنتاج.</li>
+          <li>دمجت نماذج ذكاء اصطناعي تعمل على الجهاز (كشف الأجسام بـ YOLO على TensorFlow Lite مع GPU delegate) في تطبيق Flutter عبر Kotlin platform channels وCameraX، مع تشغيل الاستدلال اللحظي في Dart isolates للحفاظ على سلاسة الواجهة.</li>
+          <li>طبّقت معمارية Offline-First لتحسين الاعتمادية مع ضعف الشبكة، ما قلّل الطلبات الفاشلة بنسبة 40%.</li>
+          <li>أعدت هيكلة وحدات قديمة وأصلحت أكثر من 15 خطأً حرجًا في بيئة الإنتاج.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <h3>مطوّر Flutter · Brmja.Tech LTD</h3>
+        <p class="job-meta">القاهرة (من المكتب) · يناير 2025 – يناير 2026</p>
+        <ul>
+          <li>طوّرت وصنت أكثر من 7 تطبيقات منشورة، وسلّمت أكثر من 100 ميزة وتحسين في منصات طلب الرحلات والتعليم الإلكتروني والألعاب وخدمات الطريق.</li>
+          <li>اتّبعت Clean Architecture وإدارة الحالة بـ BLoC، ونفّذت قنوات تكامل Native لخدمات الخلفية، ودمجت بوابات الدفع (Paymob وOpay).</li>
+          <li>عملت بشكل مكثّف على التتبّع اللحظي عبر التكامل Native وخدمات الخلفية، والبث المباشر، وتكاملات الدفع، والمعماريات متعددة الأدوار، وحزم خارجية مثل Zoom وFCM وGoogle Maps.</li>
+          <li>بنيت منصات متعددة الأدوار، منها تطبيقا راكب وسائق لطلب الرحلات، وتطبيق تعليمي للطالب وولي الأمر والمعلّم والمسؤول مع حصص مباشرة عبر Zoom SDK.</li>
+          <li>أدرت الإصدارات بالكامل على Google Play Console وApp Store Connect، بما في ذلك توقيع التطبيقات ونقلها والنشر على المتاجر.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <h3>مطوّر Flutter · Mega Dev</h3>
+        <p class="job-meta">القاهرة (من المكتب) · سبتمبر 2024 – ديسمبر 2024</p>
+        <ul>
+          <li>حللت أكثر من 10 مشكلات في بيئة الإنتاج وخفّضت معدل الأعطال بنسبة 35% باستخدام Firebase Crashlytics خلال الشهر الأول من مراقبة التطبيقات.</li>
+          <li>أطلقت تطبيق إدارة مهام بثلاثة أدوار (مسؤول، مدير مشروع، موظف) مع تكامل RESTful API ودعم العربية والإنجليزية.</li>
+          <li>حسّنت الأداء بإعادة هيكلة الكود القديم وتحديث الواجهة وتجربة المستخدم ودمج واجهات برمجية خارجية.</li>
+          <li>نشرت التطبيق على Google Play بواجهة متجاوبة بالكامل على الهواتف والأجهزة اللوحية.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="reveal"><span class="idx">04</span>المشاريع</h2>
+      <div class="filters reveal" role="group" aria-label="تصفية المشاريع">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">الكل<span class="n"></span></button>
+        <button class="chip" type="button" data-f="mobility" aria-pressed="false">التنقّل<span class="n"></span></button>
+        <button class="chip" type="button" data-f="enterprise" aria-pressed="false">مؤسسي وذكاء اصطناعي<span class="n"></span></button>
+        <button class="chip" type="button" data-f="education" aria-pressed="false">التعليم<span class="n"></span></button>
+        <button class="chip" type="button" data-f="services" aria-pressed="false">الخدمات<span class="n"></span></button>
+        <button class="chip" type="button" data-f="games" aria-pressed="false">الألعاب<span class="n"></span></button>
+      </div>
+
+
+      <div class="cards">
+        <article class="card reveal" data-cat="enterprise">
+          <div class="poster" style="--art:url(../img/ertqaa-icon.png)">
+            <img class="shot" src="../img/ertqaa.jpg" alt="Ertqaa Makkah — شاشة من التطبيق" loading="lazy" decoding="async" width="320" height="694">
+            <img class="ic" src="../img/ertqaa-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <div class="kind">Orbits IT · RCMC</div>
+            <h3>ارتقاء مكة: منصة إدارة البلاغات</h3>
+            <p>تطبيق حكومي مؤسسي للهيئة الملكية لمدينة مكة لرفع البلاغات وإدارتها ومتابعتها، بطبقة بيانات تعمل بدون إنترنت مع ضعف الشبكة، وGoogle Maps لتحديد مواقع البلاغات.</p>
+            <div class="tags"><span>Flutter</span><span>Cubit</span><span>Clean Architecture</span><span>Offline-first</span><span>Google Maps</span><span>CI/CD</span></div>
+            <div class="links"><a href="https://play.google.com/store/apps/details?id=com.orbitsfirmit.ertiqaa" target="_blank" rel="noopener">Google Play ←</a></div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="mobility">
+          <div class="poster" style="--art:url(../img/bb-company-icon.png)">
+            <img class="shot" src="../img/bb-company.jpg" alt="BlueBird Company Bus — شاشة من التطبيق" loading="lazy" decoding="async" width="320" height="693">
+            <img class="ic" src="../img/bb-company-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <div class="kind">Brmja.Tech · BlueBird</div>
+            <h3>BlueBird للشركات: تطبيق نقل الموظفين</h3>
+            <p>تطبيق نقل الموظفين للشركات: تتبّع رحلات الباصات على Google Maps، وإشعار وصول عند كل محطة، ولوحة تحكم للموارد البشرية لإدارة الرحلات.</p>
+            <div class="tags"><span>Flutter</span><span>BLoC</span><span>Clean Architecture</span><span>Google Maps</span><span>REST APIs</span></div>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=tech.brmja.bluebirdFlutter" target="_blank" rel="noopener">Google Play ←</a>
+              <a href="https://apps.apple.com/eg/app/id6753219776" target="_blank" rel="noopener">App Store ←</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="mobility">
+          <div class="poster" style="--art:url(../img/bb-rider-icon.png)">
+            <img class="shot" src="../img/bb-rider.jpg" alt="BlueBird Rider — شاشة من التطبيق" loading="lazy" decoding="async" width="320" height="693">
+            <img class="ic" src="../img/bb-rider-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <div class="kind">Brmja.Tech · BlueBird</div>
+            <h3>BlueBird للركّاب: تطبيق طلب الرحلات</h3>
+            <p>تطبيق حجز رحلات يخدم أكثر من 2,000 مستخدم. يطلب الراكب الرحلة ويفاوض على السعر ويتحدث مع السائق داخل التطبيق، مع تتبّع مباشر على Google Maps وموقع في الخلفية وإشعارات FCM ودفع عبر Opay وPaymob.</p>
+            <div class="tags"><span>Flutter</span><span>BLoC</span><span>Firebase Realtime DB</span><span>WebSocket</span><span>Opay</span><span>Native Integration</span></div>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=tech.brmja.bluebirdClient" target="_blank" rel="noopener">Google Play ←</a>
+              <a href="https://apps.apple.com/eg/app/id6753672241" target="_blank" rel="noopener">App Store ←</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="mobility">
+          <div class="poster" style="--art:url(../img/bb-driver-icon.png)">
+            <img class="shot" src="../img/bb-driver.jpg" alt="BlueBird Driver — شاشة من التطبيق" loading="lazy" decoding="async" width="320" height="693">
+            <img class="ic" src="../img/bb-driver-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <div class="kind">Brmja.Tech · BlueBird</div>
+            <h3>BlueBird للسائقين: تطبيق استقبال الرحلات</h3>
+            <p>تطبيق السائق لاستقبال طلبات الرحلات واقتراح الأسعار وإدارة الرحلات، متزامن لحظيًا مع تطبيق الراكب عبر Firebase Realtime Database.</p>
+            <div class="tags"><span>Flutter</span><span>Cubit</span><span>MVVM</span><span>Firebase Realtime DB</span><span>FCM</span><span>Google Maps</span></div>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=tech.brmja.bluebirdDriver" target="_blank" rel="noopener">Google Play ←</a>
+              <a href="https://apps.apple.com/eg/app/id6753678133" target="_blank" rel="noopener">App Store ←</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="mobility">
+          <div class="poster" style="--art:url(../img/gharbia-icon.png)">
+            <img class="shot" src="../img/gharbia.jpg" alt="Al Gharbia Transport — شاشة من التطبيق" loading="lazy" decoding="async" width="320" height="569">
+            <img class="ic" src="../img/gharbia-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <div class="kind">حجز تذاكر الحافلات</div>
+            <h3>الغربية للنقل البري</h3>
+            <p>حجز تذاكر حافلات لشركة نقل بري: خريطة مقاعد تفاعلية تتحدث لحظيًا عبر Supabase Realtime، ورحلات ذهاب أو ذهاب وعودة، ودفع عبر Paymob أو نقدًا، وتذاكر إلكترونية PDF، وتحديثات فورية عبر Shorebird.</p>
+            <div class="tags"><span>Flutter</span><span>Cubit</span><span>Supabase</span><span>Paymob</span><span>Shorebird</span><span>PDF</span></div>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=com.algharbia.aboabdallah" target="_blank" rel="noopener">Google Play ←</a>
+              <a href="https://apps.apple.com/eg/app/id6822322318" target="_blank" rel="noopener">App Store ←</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="services">
+          <div class="poster" style="--art:url(../img/service-icon.png)">
+            <img class="shot" src="../img/service.jpg" alt="Service From Here — شاشة من التطبيق" loading="lazy" decoding="async" width="320" height="569">
+            <img class="ic" src="../img/service-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <div class="kind">Brmja.Tech · خدمات</div>
+            <h3>خدمة من هنا</h3>
+            <p>منصة موحّدة لتصفّح مقدّمي الخدمات واختيارهم وحجزهم، تغطي الرحلة كاملة من البحث حتى الحجز، مبنية من تصميمات Figma.</p>
+            <div class="tags"><span>Flutter</span><span>Provider</span><span>MVVM</span><span>REST APIs</span><span>Figma</span></div>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=tech.brmja.servicefromhereee" target="_blank" rel="noopener">Google Play ←</a>
+              <a href="https://apps.apple.com/eg/app/id6746375367" target="_blank" rel="noopener">App Store ←</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card wide reveal" data-cat="enterprise">
+          <div class="poster ai" aria-hidden="true">
+            <span class="box">road_sign 0.94</span><span class="box b2">lane 0.88</span>
+            <span class="ic">AI</span>
+          </div>
+          <div class="card-body">
+            <div class="kind">ذكاء اصطناعي على الجهاز</div>
+            <h3>ARA-30 Road AI: فحص الطرق بالذكاء الاصطناعي</h3>
+            <p>تطبيق داخل المركبة يكتشف 42 نوعًا من عناصر الطريق لحظيًا بنموذج YOLO11 على TensorFlow Lite، والاستدلال يعمل على الجهاز نفسه.</p>
+            <ol class="pipe">
+              <li><b>الالتقاط</b><span>إطارات CameraX عبر Kotlin platform channels</span></li>
+              <li><b>الكشف</b><span>YOLO11 على TensorFlow Lite مع GPU delegate داخل Dart isolates</span></li>
+              <li><b>التتبّع</b><span>تتبّع الأجسام عبر الإطارات</span></li>
+              <li><b>تحديد الموقع</b><span>GPS وفهرسة سداسية H3</span></li>
+              <li><b>البلاغ</b><span>بلاغات بدون تكرار تُزامن عبر REST APIs</span></li>
+            </ol>
+            <div class="tags"><span>Flutter</span><span>Kotlin</span><span>CameraX</span><span>Isolates</span><span>TensorFlow Lite</span><span>YOLO11</span><span>H3 Index</span><span>MVVM</span></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="subhead reveal">تطبيقات أخرى</p>
+      <div class="cards">
+
+        <article class="card reveal" data-cat="education">
+          <div class="poster sm" style="--art:url(../img/treva-icon.png)">
+            <img class="shot" src="../img/treva.jpg" alt="Treva — شاشة من التطبيق" loading="lazy" decoding="async" width="320" height="693">
+            <img class="ic" src="../img/treva-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <h3>Treva</h3>
+            <p>منصة تعليمية للطلاب وأولياء الأمور والمعلّمين والمسؤولين، مع حصص مباشرة عبر Zoom SDK.</p>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=tech.brmja.treva" target="_blank" rel="noopener">Google Play ←</a>
+              <a href="https://apps.apple.com/eg/app/id6753203841" target="_blank" rel="noopener">App Store ←</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="education">
+          <div class="poster sm" style="--art:url(../img/moyasser-icon.png)">
+            <img class="shot" src="../img/moyasser.jpg" alt="Moyasser — شاشة من التطبيق" loading="lazy" decoding="async" width="320" height="573">
+            <img class="ic" src="../img/moyasser-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <h3>التجويد الميسر</h3>
+            <p>تطبيق لتعلّم التجويد بأكثر من 10 آلاف تحميل: تلاوة موجّهة، وخطط حفظ، وتفسير، ودروس واختبارات.</p>
+            <div class="links"><a href="https://play.google.com/store/apps/details?id=com.eltagweed_elmoyasar" target="_blank" rel="noopener">Google Play ←</a></div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="mobility">
+          <div class="poster sm" style="--art:url(../img/meka-icon.png)">
+            <img class="shot" src="../img/meka.jpg" alt="Meka — شاشة من التطبيق" loading="lazy" decoding="async" width="320" height="695">
+            <img class="ic" src="../img/meka-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <h3>ميكا</h3>
+            <p>تطبيق لطلب الرحلات والتسوّق مع التفاوض على السعر، وتحديثات الرحلة لحظيًا عبر WebSocket، ومتجر لإكسسوارات السيارات.</p>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=tech.brmja.meka" target="_blank" rel="noopener">Google Play ←</a>
+              <a href="https://apps.apple.com/eg/app/id6740202238" target="_blank" rel="noopener">App Store ←</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="mobility">
+          <div class="poster sm" style="--art:url(../img/wensh-icon.png)">
+            <img class="shot" src="../img/wensh.jpg" alt="Wensh Online — شاشة من التطبيق" loading="lazy" decoding="async" width="320" height="692">
+            <img class="ic" src="../img/wensh-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <h3>ونش أونلاين</h3>
+            <p>تطبيق مساعدة على الطريق: اطلب ونشًا فورًا وتابعه لحظيًا على Google Maps.</p>
+            <div class="links"><a href="https://apps.apple.com/eg/app/id6756924323" target="_blank" rel="noopener">App Store ←</a></div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="games">
+          <div class="poster sm" style="--art:url(../img/rabeh-icon.png)">
+            <img class="shot" src="../img/rabeh.jpg" alt="Rabeh — شاشة من التطبيق" loading="lazy" decoding="async" width="320" height="693">
+            <img class="ic" src="../img/rabeh-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <h3>رابح</h3>
+            <p>لعبة مسابقات تنافسية بلعب جماعي لحظي ونظام نقاط ولوحات صدارة.</p>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=tech.brmja.rabeh" target="_blank" rel="noopener">Google Play ←</a>
+              <a href="https://apps.apple.com/eg/app/id6747086889" target="_blank" rel="noopener">App Store ←</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="services">
+          <div class="poster sm" style="--art:url(../img/aqar-icon.png)">
+            <img class="shot" src="../img/aqar.jpg" alt="3aqar 3aen — شاشة من التطبيق" loading="lazy" decoding="async" width="320" height="692">
+            <img class="ic" src="../img/aqar-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <h3>عقار عين</h3>
+            <p>منصة عقارية للبيع والشراء والإيجار، مع قوائم العقارات وفلاتر البحث والمفضلة.</p>
+            <div class="links"><a href="https://apps.apple.com/eg/app/id6754933430" target="_blank" rel="noopener">App Store ←</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="reveal"><span class="idx">05</span>المهارات</h2>
+      <dl class="skills">
+        <div class="skill reveal"><dt>تطوير تطبيقات الموبايل</dt><dd>Flutter, Dart, Native Android/iOS Integration, Platform Channels, Background Services, App Store Connect, Google Play Console, App Transfers &amp; Signing, Freezed, Json Serializable, Build Runner, Code Generation, Responsive &amp; Adaptive UI, Custom Paint, Animations, Localization (Arabic/English, RTL), Flutter Desktop, Material 3 / Design Systems, In-App Purchases, Accessibility, Camera &amp; Media, Rive Animations, Flutter Web, Shorebird (Code Push / OTA Updates), PDF Generation &amp; Printing, WebView</dd></div>
+        <div class="skill reveal"><dt>المعمارية وإدارة الحالة</dt><dd>Clean Architecture, MVVM, MVC, BLoC/Cubit, Riverpod, GetX, SOLID Principles, Dependency Injection, Repository Pattern, Offline-First Architecture, Multi-role Architecture, Redux, Design Patterns (GoF), System Design (mobile)</dd></div>
+        <div class="skill reveal"><dt>الخدمات الخلفية</dt><dd>RESTful APIs, GraphQL, WebSocket, Firebase, Firebase Realtime Database, Firebase Cloud Messaging (FCM), Supabase (Postgres, RPC, Realtime), Dio, Retrofit, HTTP, JSON Serialization, Cloud Firestore, Firebase Auth, AI / LLM Integration</dd></div>
+        <div class="skill reveal"><dt>التخزين المحلي والأداء</dt><dd>Hive, Shared Preferences, Flutter DevTools, Memory Management, Performance Optimization, Dart Isolates &amp; Concurrency, SQLite / sqflite, Offline Caching, SQL</dd></div>
+        <div class="skill reveal"><dt>الخرائط والأنظمة اللحظية</dt><dd>Google Maps API, Geolocation, Real-Time Tracking, Live Data Streaming, Live Streaming, In-app Chat, Supabase Realtime Subscriptions, Geospatial Indexing (H3 Hex Grid)</dd></div>
+        <div class="skill reveal"><dt>الذكاء الاصطناعي والرؤية الحاسوبية</dt><dd>TensorFlow Lite, YOLO Object Detection, On-Device (Edge) Inference, GPU Delegate, Object Tracking, Camera Calibration &amp; Geometry</dd></div>
+        <div class="skill reveal"><dt>المدفوعات والتكاملات الخارجية</dt><dd>Paymob, Opay, Zoom SDK, AdMob</dd></div>
+        <div class="skill reveal"><dt>الأمان</dt><dd>Secure Storage (flutter_secure_storage), Biometric Authentication (local_auth), OAuth / JWT, App Security</dd></div>
+        <div class="skill reveal"><dt>الاختبار والمراقبة</dt><dd>Unit Testing, Widget Testing, Integration Testing, Firebase Crashlytics, Sentry, Firebase Analytics</dd></div>
+        <div class="skill reveal"><dt>DevOps والعمل الجماعي</dt><dd>Git, GitHub, Bitbucket, CI/CD, Fastlane, Azure, Agile, Code Review, Figma, GitHub Actions, Flavors / Environments, AI coding tools (Claude Code, Cursor), Jira, Trello, Time Doctor</dd></div>
+      </dl>
+    </section>
+
+    <section id="education">
+      <h2 class="reveal"><span class="idx">06</span>التعليم</h2>
+      <div class="edu">
+        <div class="reveal">
+          <h3>بكالوريوس علوم الحاسب</h3>
+          <p class="job-meta">جامعة طنطا · 2020 – 2024</p>
+          <p class="muted">المعدل: 3.0 من 4.0. التركيز على تطوير تطبيقات الموبايل، وتطوير الويب، والبرمجة كائنية التوجه، وهياكل البيانات، والخوارزميات، ومبادئ SOLID.</p>
+          <p class="muted" style="margin-top:.75rem"><span class="mono">اللغات:</span> العربية (اللغة الأم)، الإنجليزية (متقدم)</p>
+        </div>
+        <div class="reveal">
+          <h3>الشهادات</h3>
+          <p class="job-meta">Udemy</p>
+          <ul>
+            <li>Flutter Advanced Course: BLoC and MVVM Pattern</li>
+            <li>Deep Dive into Clean Architecture in Flutter</li>
+            <li>Flutter App Creation: Google Maps Insertion Guide</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="reveal"><span class="idx">07</span>تواصل معي</h2>
+      <p class="contact-note reveal">متاح للعمل عن بُعد أو بنظام هجين أو من المكتب، ومستعد للسفر والانتقال للفرصة المناسبة.</p>
+      <div class="contact">
+        <a class="ct wa reveal" href="https://wa.me/201125727329" target="_blank" rel="noopener">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></span><span><span class="k">واتساب</span><span class="v" dir="ltr">+20 112 572 7329</span></span></a>
+        <a class="ct reveal" href="mailto:marwan.ali.elkony@gmail.com">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><span><span class="k">البريد الإلكتروني</span><span class="v" dir="ltr">marwan.ali.elkony@gmail.com</span></span></a>
+        <a class="ct reveal" href="tel:+201125727329">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span><span class="k">الهاتف</span><span class="v" dir="ltr">+20 112 572 7329</span></span></a>
+        <a class="ct reveal" href="https://www.linkedin.com/in/marwan-ali-elkony/" target="_blank" rel="noopener">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-in"/></svg></span><span><span class="k">LinkedIn</span><span class="v" dir="ltr">linkedin.com/in/marwan-ali-elkony</span></span></a>
+        <a class="ct reveal" href="https://github.com/Marwanali2" target="_blank" rel="noopener">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg></span><span><span class="k">GitHub</span><span class="v" dir="ltr">github.com/Marwanali2</span></span></a>
+        <div class="ct reveal">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><span><span class="k">الموقع</span><span class="v">القاهرة، مصر</span></span></div>
+        <div class="ct ct-cv reveal">
+          <span style="display:flex;align-items:center;gap:.9rem;min-width:0"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span><span><span class="k">السيرة الذاتية</span><span class="v">مروان علي الكوني · مطوّر Flutter · PDF</span></span></span>
+          <span class="btns">
+            <button class="btn" type="button" data-cv><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg>معاينة</button>
+            <a class="btn btn-primary" href="https://drive.google.com/uc?export=download&amp;id=1nLEO0pYo6rtJ3mXihuSFB3Ihai41IJLf" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>تحميل</a>
+          </span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<dialog id="cv" aria-label="معاينة السيرة الذاتية">
+  <div class="dlg-head">
+    <span>CV.pdf</span><span class="sp"></span>
+    <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1nLEO0pYo6rtJ3mXihuSFB3Ihai41IJLf" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>تحميل</a>
+    <button class="x" type="button" aria-label="إغلاق" data-close>×</button>
+  </div>
+  <iframe title="معاينة السيرة الذاتية" data-src="https://drive.google.com/file/d/1nLEO0pYo6rtJ3mXihuSFB3Ihai41IJLf/preview"></iframe>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> مروان علي الكوني</span>
+    <a href="https://github.com/Marwanali2/Marwan-Ali-Elkony" target="_blank" rel="noopener">الكود المصدري</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll reveal; cards in the same row are staggered
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach((el) => {
+    if (el.classList.contains('card')) {
+      const sib = [...el.parentElement.children];
+      el.style.transitionDelay = (sib.indexOf(el) % 2) * 90 + 'ms';
+    }
+    io.observe(el);
+  });
+
+  // Rotating "I build ..." line (faded text)
+  const words = ['تطبيقات تتبّع لحظي', 'منصات تعليم إلكتروني', 'أنظمة حجز ودفع', 'ذكاء اصطناعي على الجهاز', 'تطبيقات تعمل بدون إنترنت'];
+  const rot = document.getElementById('rot');
+  if (!still) {
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      rot.className = 'rot out';
+      setTimeout(() => { i = (i + 1) % words.length; rot.textContent = words[i]; rot.className = 'rot in'; }, 450);
+    }, 2800);
+  }
+
+  // Count-up stats
+  if (!still) {
+    const fmt = new Intl.NumberFormat('en-US');
+    const run = (el) => {
+      const to = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), d = 1200;
+      const step = (t) => {
+        const p = Math.min((t - t0) / d, 1), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+        el.textContent = fmt.format(v) + suf;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); so.unobserve(e.target); } }));
+    document.querySelectorAll('[data-count]').forEach((el) => so.observe(el));
+  }
+
+  // Highlight the nav link of the section on screen
+  const links = [...document.querySelectorAll('nav a')];
+  const no = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach((s) => no.observe(s));
+
+  // Theme toggle: remembers the choice, otherwise follows the device
+  const root = document.documentElement, tbtn = document.getElementById('theme');
+  const sysDark = matchMedia('(prefers-color-scheme: dark)');
+  const cur = () => root.dataset.theme || (sysDark.matches ? 'dark' : 'light');
+  const paint = () => document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.content = cur() === 'dark' ? '#0c0d10' : '#fafaf9');
+  tbtn.addEventListener('click', () => {
+    const next = cur() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next; paint();
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+  sysDark.addEventListener('change', paint); paint();
+
+  // Project filters
+  const cards = [...document.querySelectorAll('#projects .card')], chips = [...document.querySelectorAll('.chip')];
+  const more = document.querySelector('#projects .subhead');
+  chips.forEach((c) => {
+    const f = c.dataset.f;
+    c.querySelector('.n').textContent = f === 'all' ? cards.length : cards.filter((k) => k.dataset.cat === f).length;
+    c.addEventListener('click', () => {
+      chips.forEach((x) => x.setAttribute('aria-pressed', x === c));
+      cards.forEach((k) => {
+        const show = f === 'all' || k.dataset.cat === f;
+        k.hidden = !show;
+        if (show) { k.classList.add('in'); k.classList.remove('pop'); void k.offsetWidth; if (!still) k.classList.add('pop'); }
+      });
+      more.hidden = !more.nextElementSibling.querySelector('.card:not([hidden])');
+    });
+  });
+
+  // Header: shadow and reading progress
+  const hdr = document.querySelector('header'); let tick = false;
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    hdr.style.setProperty('--p', max > 0 ? Math.min(scrollY / max, 1) : 0);
+    hdr.classList.toggle('scrolled', scrollY > 8); tick = false;
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  // CV preview dialog (iframe loads only when opened)
+  const dlg = document.getElementById('cv'), frame = dlg.querySelector('iframe');
+  document.querySelectorAll('[data-cv]').forEach((b) => b.addEventListener('click', () => {
+    if (!frame.getAttribute('src')) frame.src = frame.dataset.src;
+    dlg.showModal();
+  }));
+  dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+</body>
+</html>
