@@ -19,7 +19,13 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Marwan Ali Elkony","jobTitle":"Flutter Developer","worksFor":{"@type":"Organization","name":"Orbits IT"},"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"email":"mailto:marwan.ali.elkony@gmail.com","url":"https://marwanali2.github.io/Marwan-Ali-Elkony/","sameAs":["https://www.linkedin.com/in/marwan-ali-elkony/","https://github.com/Marwanali2"]}
 </script>
-<script>document.documentElement.classList.add('js')</script>
+<script>
+(() => {
+  const d = document.documentElement; d.classList.add('js');
+  let t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t === 'light' || t === 'dark') d.dataset.theme = t;
+})();
+</script>
 <style>
 :root{
   --bg:#fafaf9;--surface:#ffffff;--text:#1c1917;--muted:#57534e;--line:#e7e5e4;
@@ -27,10 +33,25 @@
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
 }
+:root[data-theme="dark"]{--bg:#0c0d10;--surface:#14161b;--text:#e7e9ee;--muted:#9aa1ad;--line:#262a33;
+  --accent:#22d3ee;--accent-soft:#0b2a31;--ok:#4ade80;--wa:#25d366;color-scheme:dark}
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0c0d10;--surface:#14161b;--text:#e7e9ee;--muted:#9aa1ad;--line:#262a33;
-    --accent:#22d3ee;--accent-soft:#0b2a31;--ok:#4ade80;--wa:#25d366}
+  :root:not([data-theme="light"]){--bg:#0c0d10;--surface:#14161b;--text:#e7e9ee;--muted:#9aa1ad;--line:#262a33;
+    --accent:#22d3ee;--accent-soft:#0b2a31;--ok:#4ade80;--wa:#25d366;color-scheme:dark}
+}
+body{transition:background-color .35s ease,color .35s ease}
+.theme{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .2s,transform .3s var(--ease)}
+.theme:hover{border-color:var(--accent);transform:rotate(-15deg)}
+.theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.theme .sun{display:none}
+:root[data-theme="dark"] .theme .sun{display:block}
+:root[data-theme="dark"] .theme .moon{display:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .theme .sun{display:block}
+  :root:not([data-theme="light"]) .theme .moon{display:none}
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:4rem;-webkit-text-size-adjust:100%}
@@ -188,6 +209,69 @@ a.ct.wa:hover{border-color:var(--wa)}
 .ct-cv{grid-column:1/-1;flex-wrap:wrap;justify-content:space-between}
 .ct-cv .btns{display:flex;flex-wrap:wrap;gap:.6rem}
 
+/* services */
+.svc{display:grid;gap:.85rem}
+@media (min-width:640px){.svc{grid-template-columns:1fr 1fr}}
+@media (min-width:880px){.svc{grid-template-columns:1fr 1fr 1fr}}
+.svc-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;position:relative;overflow:hidden}
+.js .svc-item.reveal{transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .25s}
+.svc-item:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.svc-item::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.svc-item:hover::after{transform:scaleX(1)}
+.svc-ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:.7rem}
+.svc-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc-item h3{font-size:1rem;margin-bottom:.3rem}
+.svc-item p{color:var(--muted);font-size:.92rem}
+
+/* impact */
+.impact{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+@media (min-width:720px){.impact{grid-template-columns:repeat(3,1fr)}}
+.imp{border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;background:
+  linear-gradient(160deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent 60%),var(--surface)}
+.imp b{display:block;font-family:var(--mono);font-size:clamp(1.5rem,5vw,2rem);line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums}
+.imp .what{display:block;font-weight:600;font-size:.95rem;margin-top:.35rem}
+.imp .where{display:block;font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-top:.25rem}
+
+/* filters */
+.filters{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.25rem;margin:-.25rem 0 1.1rem}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;font:500 .8rem var(--mono);padding:.4rem .8rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);cursor:pointer;transition:all .2s}
+.chip:hover{color:var(--text);border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.chip .n{opacity:.7;margin-left:.3rem}
+.card[hidden],.subhead[hidden]{display:none}
+.card.pop{animation:popIn .45s var(--ease)}
+@keyframes popIn{from{opacity:0;transform:scale(.97) translateY(8px)}}
+
+/* case study */
+.case{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.case-head{padding:1.25rem 1.25rem 1rem;background:
+  radial-gradient(circle at 90% 0,color-mix(in srgb,var(--accent) 22%,transparent),transparent 55%)}
+.case-head .kind{font-family:var(--mono);font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.case-head h3{font-size:1.25rem;margin:.25rem 0 .4rem}
+.case-head p{color:var(--muted);max-width:40rem}
+.case-facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem}
+.case-facts span{font:600 .75rem var(--mono);padding:.25rem .6rem;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+.pipe{list-style:none;display:grid;gap:0;padding:1rem 1.25rem 1.35rem;counter-reset:step;border-top:1px solid var(--line)}
+@media (min-width:820px){.pipe{grid-template-columns:repeat(5,1fr);gap:.75rem}}
+.pipe li{position:relative;padding:0 0 1.1rem 2.6rem;counter-increment:step}
+.pipe li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;width:1.9rem;height:1.9rem;border-radius:8px;display:grid;place-items:center;
+  font:700 .72rem var(--mono);background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.pipe li::after{content:"";position:absolute;left:.95rem;top:2.1rem;bottom:.2rem;width:2px;
+  background:linear-gradient(var(--accent),transparent);background-size:100% 200%;animation:flow 2.2s linear infinite}
+.pipe li:last-child::after{display:none}
+@keyframes flow{from{background-position:0 100%}to{background-position:0 -100%}}
+@media (min-width:820px){
+  .pipe li{padding:2.6rem 0 0}
+  .pipe li::after{left:2.3rem;right:-.5rem;top:.95rem;bottom:auto;width:auto;height:2px;
+    background:linear-gradient(90deg,var(--accent),transparent);background-size:200% 100%;animation-name:flowx}
+}
+@keyframes flowx{from{background-position:100% 0}to{background-position:-100% 0}}
+.pipe b{display:block;font-size:.95rem}
+.pipe span{display:block;color:var(--muted);font-size:.88rem;margin-top:.15rem}
+.case-tags{padding:0 1.25rem 1.25rem}
+
 /* cv dialog */
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:0;
   width:min(900px,96vw);height:min(90vh,1100px);max-width:none;max-height:none;margin:auto;overflow:hidden}
@@ -221,6 +305,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
   <symbol id="i-dl" viewBox="0 0 24 24"><path d="M11 3h2v9.17l3.59-3.58L18 10l-6 6-6-6 1.41-1.41L11 12.17V3ZM4 18h16v2H4v-2Z"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7Zm0 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5ZM8 13h8v1.6H8V13Zm0 3.4h8V18H8v-1.6Z"/></symbol>
+  <symbol id="s-dev" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="s-map" viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.2"/></symbol>
+  <symbol id="s-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
+  <symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 9.5h5v5h-5zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></symbol>
+  <symbol id="s-off" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.4a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".8"/></symbol>
+  <symbol id="s-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.2 14.2a5 5 0 0 1 5 5"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -230,13 +320,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
     <nav aria-label="Sections">
       <ul>
         <li><a href="#about">about</a></li>
+        <li><a href="#services">services</a></li>
         <li><a href="#experience">experience</a></li>
         <li><a href="#projects">projects</a></li>
+        <li><a href="#case-study">case study</a></li>
         <li><a href="#skills">skills</a></li>
         <li><a href="#education">education</a></li>
         <li><a href="#contact">contact</a></li>
       </ul>
     </nav>
+    <button class="theme" type="button" id="theme" aria-label="Switch theme" title="Switch theme">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
   </div>
 </header>
 
@@ -283,8 +379,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
       <p class="reveal">I'm a Flutter developer in Cairo with about three years of building apps and shipping them to Google Play and the App Store. I currently work remotely with Orbits IT on enterprise apps for the Royal Commission for Makkah City and Holy Sites, including on-device object detection with TensorFlow Lite. Before that I built ride-hailing, e-learning, booking and roadside-service apps at Brmja.Tech. I like clean architecture, apps that keep working on a bad network, and taking a feature from a Figma file all the way to the store.</p>
     </section>
 
+    <section id="services">
+      <h2 class="reveal"><span class="idx">02</span>What I do</h2>
+      <div class="svc">
+        <div class="svc-item reveal"><div class="svc-ico"><svg aria-hidden="true"><use href="#s-dev"/></svg></div><h3>Flutter apps, design to store</h3><p>Android and iOS apps built from Figma designs and taken through to Google Play and App Store releases, including signing and app transfers.</p></div>
+        <div class="svc-item reveal"><div class="svc-ico"><svg aria-hidden="true"><use href="#s-map"/></svg></div><h3>Real-time and maps</h3><p>Live tracking on Google Maps over WebSocket and Firebase streams, background location services and in-app chat.</p></div>
+        <div class="svc-item reveal"><div class="svc-ico"><svg aria-hidden="true"><use href="#s-card"/></svg></div><h3>Payments and integrations</h3><p>Paymob and Opay payments, Zoom SDK live classes, FCM push notifications and AdMob.</p></div>
+        <div class="svc-item reveal"><div class="svc-ico"><svg aria-hidden="true"><use href="#s-cpu"/></svg></div><h3>On-device AI</h3><p>YOLO object detection on TensorFlow Lite with the GPU delegate, wired in through Kotlin platform channels and Dart isolates.</p></div>
+        <div class="svc-item reveal"><div class="svc-ico"><svg aria-hidden="true"><use href="#s-off"/></svg></div><h3>Offline-first and stability</h3><p>Offline caching for low-network conditions, crash monitoring with Firebase Crashlytics and performance work with Flutter DevTools.</p></div>
+        <div class="svc-item reveal"><div class="svc-ico"><svg aria-hidden="true"><use href="#s-users"/></svg></div><h3>Multi-role platforms</h3><p>One codebase for several user roles: rider and driver, or student, parent, teacher and admin.</p></div>
+      </div>
+    </section>
+
+    <section id="impact">
+      <h2 class="reveal"><span class="idx">03</span>Impact</h2>
+      <div class="impact">
+        <div class="imp reveal"><b data-count="40" data-suffix="%">40%</b><span class="what">fewer failed requests</span><span class="where">Offline-first architecture · Orbits IT</span></div>
+        <div class="imp reveal"><b data-count="35" data-suffix="%">35%</b><span class="what">lower crash rate</span><span class="where">Firebase Crashlytics · Mega Dev</span></div>
+        <div class="imp reveal"><b data-count="100" data-suffix="+">100+</b><span class="what">features delivered</span><span class="where">7+ production apps · Brmja.Tech</span></div>
+        <div class="imp reveal"><b data-count="15" data-suffix="+">15+</b><span class="what">critical bugs fixed</span><span class="where">Legacy refactoring · Orbits IT</span></div>
+        <div class="imp reveal"><b data-count="10" data-suffix="K+">10K+</b><span class="what">downloads</span><span class="where">Moyasser · Quran tajweed app</span></div>
+        <div class="imp reveal"><b data-count="2000" data-suffix="+">2,000+</b><span class="what">users served</span><span class="where">BlueBird Rider app</span></div>
+      </div>
+    </section>
+
     <section id="experience">
-      <h2 class="reveal"><span class="idx">02</span>Experience</h2>
+      <h2 class="reveal"><span class="idx">04</span>Experience</h2>
 
       <div class="job current reveal">
         <h3>Flutter Developer · Orbits IT</h3>
@@ -322,10 +442,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
     </section>
 
     <section id="projects">
-      <h2 class="reveal"><span class="idx">03</span>Projects</h2>
+      <h2 class="reveal"><span class="idx">05</span>Projects</h2>
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All<span class="n"></span></button>
+        <button class="chip" type="button" data-f="mobility" aria-pressed="false">Mobility<span class="n"></span></button>
+        <button class="chip" type="button" data-f="enterprise" aria-pressed="false">Enterprise &amp; AI<span class="n"></span></button>
+        <button class="chip" type="button" data-f="education" aria-pressed="false">Education<span class="n"></span></button>
+        <button class="chip" type="button" data-f="services" aria-pressed="false">Services<span class="n"></span></button>
+        <button class="chip" type="button" data-f="games" aria-pressed="false">Games<span class="n"></span></button>
+      </div>
+
 
       <div class="cards">
-        <article class="card reveal">
+        <article class="card reveal" data-cat="enterprise">
           <div class="poster" style="--art:url(img/ertqaa-icon.png)">
             <img class="shot" src="img/ertqaa.jpg" alt="Ertqaa Makkah app screen" loading="lazy" decoding="async" width="320" height="694">
             <img class="ic" src="img/ertqaa-icon.png" alt="" loading="lazy" width="112" height="112">
@@ -339,7 +468,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
           </div>
         </article>
 
-        <article class="card reveal">
+        <article class="card reveal" data-cat="mobility">
           <div class="poster" style="--art:url(img/bb-company-icon.png)">
             <img class="shot" src="img/bb-company.jpg" alt="BlueBird Company Bus app screen" loading="lazy" decoding="async" width="320" height="693">
             <img class="ic" src="img/bb-company-icon.png" alt="" loading="lazy" width="112" height="112">
@@ -356,7 +485,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
           </div>
         </article>
 
-        <article class="card reveal">
+        <article class="card reveal" data-cat="mobility">
           <div class="poster" style="--art:url(img/bb-rider-icon.png)">
             <img class="shot" src="img/bb-rider.jpg" alt="BlueBird Rider app screen" loading="lazy" decoding="async" width="320" height="693">
             <img class="ic" src="img/bb-rider-icon.png" alt="" loading="lazy" width="112" height="112">
@@ -373,7 +502,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
           </div>
         </article>
 
-        <article class="card reveal">
+        <article class="card reveal" data-cat="mobility">
           <div class="poster" style="--art:url(img/bb-driver-icon.png)">
             <img class="shot" src="img/bb-driver.jpg" alt="BlueBird Driver app screen" loading="lazy" decoding="async" width="320" height="693">
             <img class="ic" src="img/bb-driver-icon.png" alt="" loading="lazy" width="112" height="112">
@@ -390,7 +519,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
           </div>
         </article>
 
-        <article class="card reveal">
+        <article class="card reveal" data-cat="mobility">
           <div class="poster" style="--art:url(img/gharbia-icon.png)">
             <img class="shot" src="img/gharbia.jpg" alt="Al Gharbia Transport app screen" loading="lazy" decoding="async" width="320" height="569">
             <img class="ic" src="img/gharbia-icon.png" alt="" loading="lazy" width="112" height="112">
@@ -407,7 +536,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
           </div>
         </article>
 
-        <article class="card reveal">
+        <article class="card reveal" data-cat="services">
           <div class="poster" style="--art:url(img/service-icon.png)">
             <img class="shot" src="img/service.jpg" alt="Service From Here app screen" loading="lazy" decoding="async" width="320" height="569">
             <img class="ic" src="img/service-icon.png" alt="" loading="lazy" width="112" height="112">
@@ -427,7 +556,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
 
       <p class="subhead reveal">More apps</p>
       <div class="cards">
-        <article class="card reveal">
+        <article class="card reveal" data-cat="enterprise">
           <div class="poster sm ai" aria-hidden="true">
             <span class="box">road_sign 0.94</span><span class="box b2">lane 0.88</span>
             <span class="ic">AI</span>
@@ -438,7 +567,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
           </div>
         </article>
 
-        <article class="card reveal">
+        <article class="card reveal" data-cat="education">
           <div class="poster sm" style="--art:url(img/treva-icon.png)">
             <img class="shot" src="img/treva.jpg" alt="Treva app screen" loading="lazy" decoding="async" width="320" height="693">
             <img class="ic" src="img/treva-icon.png" alt="" loading="lazy" width="112" height="112">
@@ -453,7 +582,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
           </div>
         </article>
 
-        <article class="card reveal">
+        <article class="card reveal" data-cat="education">
           <div class="poster sm" style="--art:url(img/moyasser-icon.png)">
             <img class="shot" src="img/moyasser.jpg" alt="Moyasser app screen" loading="lazy" decoding="async" width="320" height="573">
             <img class="ic" src="img/moyasser-icon.png" alt="" loading="lazy" width="112" height="112">
@@ -465,7 +594,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
           </div>
         </article>
 
-        <article class="card reveal">
+        <article class="card reveal" data-cat="mobility">
           <div class="poster sm" style="--art:url(img/meka-icon.png)">
             <img class="shot" src="img/meka.jpg" alt="Meka app screen" loading="lazy" decoding="async" width="320" height="695">
             <img class="ic" src="img/meka-icon.png" alt="" loading="lazy" width="112" height="112">
@@ -480,7 +609,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
           </div>
         </article>
 
-        <article class="card reveal">
+        <article class="card reveal" data-cat="mobility">
           <div class="poster sm" style="--art:url(img/wensh-icon.png)">
             <img class="shot" src="img/wensh.jpg" alt="Wensh Online app screen" loading="lazy" decoding="async" width="320" height="692">
             <img class="ic" src="img/wensh-icon.png" alt="" loading="lazy" width="112" height="112">
@@ -492,7 +621,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
           </div>
         </article>
 
-        <article class="card reveal">
+        <article class="card reveal" data-cat="games">
           <div class="poster sm" style="--art:url(img/rabeh-icon.png)">
             <img class="shot" src="img/rabeh.jpg" alt="Rabeh app screen" loading="lazy" decoding="async" width="320" height="693">
             <img class="ic" src="img/rabeh-icon.png" alt="" loading="lazy" width="112" height="112">
@@ -507,7 +636,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
           </div>
         </article>
 
-        <article class="card reveal">
+        <article class="card reveal" data-cat="services">
           <div class="poster sm" style="--art:url(img/aqar-icon.png)">
             <img class="shot" src="img/aqar.jpg" alt="3aqar 3aen app screen" loading="lazy" decoding="async" width="320" height="692">
             <img class="ic" src="img/aqar-icon.png" alt="" loading="lazy" width="112" height="112">
@@ -521,8 +650,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
       </div>
     </section>
 
+    <section id="case-study">
+      <h2 class="reveal"><span class="idx">06</span>Case study</h2>
+      <article class="case reveal">
+        <div class="case-head">
+          <div class="kind">On-device AI · Edge inference</div>
+          <h3>ARA-30 Road AI: how the detection pipeline works</h3>
+          <p>An in-vehicle app that detects road elements in real time, with inference running on the device itself. Each detection is tracked, geolocated and turned into a de-duplicated incident report.</p>
+          <div class="case-facts"><span>42 road-element classes</span><span>YOLO11</span><span>TensorFlow Lite · GPU delegate</span><span>H3 hex grid</span></div>
+        </div>
+        <ol class="pipe">
+          <li><b>Capture</b><span>Frames from CameraX, passed to Flutter over Kotlin platform channels.</span></li>
+          <li><b>Detect</b><span>YOLO11 on TensorFlow Lite with the GPU delegate, running in Dart isolates so the UI stays smooth.</span></li>
+          <li><b>Track</b><span>Objects are tracked across frames.</span></li>
+          <li><b>Locate</b><span>Each detection is geolocated with GPS and indexed on an H3 hexagonal grid.</span></li>
+          <li><b>Report</b><span>De-duplicated incident reports are synced to the backend over REST APIs.</span></li>
+        </ol>
+        <div class="tags case-tags"><span>Flutter</span><span>Dart</span><span>Kotlin</span><span>CameraX</span><span>Isolates</span><span>TensorFlow Lite</span><span>YOLO11</span><span>H3 Index</span><span>MVVM</span></div>
+      </article>
+    </section>
+
     <section id="skills">
-      <h2 class="reveal"><span class="idx">04</span>Skills</h2>
+      <h2 class="reveal"><span class="idx">07</span>Skills</h2>
       <dl class="skills">
         <div class="skill reveal"><dt>Mobile Development</dt><dd>Flutter, Dart, Native Android/iOS Integration, Platform Channels, Background Services, App Store Connect, Google Play Console, App Transfers &amp; Signing, Freezed, Json Serializable, Build Runner, Code Generation, Responsive &amp; Adaptive UI, Custom Paint, Animations, Localization (Arabic/English, RTL), Flutter Desktop, Material 3 / Design Systems, In-App Purchases, Accessibility, Camera &amp; Media, Rive Animations, Flutter Web, Shorebird (Code Push / OTA Updates), PDF Generation &amp; Printing, WebView</dd></div>
         <div class="skill reveal"><dt>Architecture &amp; State Management</dt><dd>Clean Architecture, MVVM, MVC, BLoC/Cubit, Riverpod, GetX, SOLID Principles, Dependency Injection, Repository Pattern, Offline-First Architecture, Multi-role Architecture, Redux, Design Patterns (GoF), System Design (mobile)</dd></div>
@@ -538,7 +687,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
     </section>
 
     <section id="education">
-      <h2 class="reveal"><span class="idx">05</span>Education</h2>
+      <h2 class="reveal"><span class="idx">08</span>Education</h2>
       <div class="edu">
         <div class="reveal">
           <h3>BSc Computer Science</h3>
@@ -559,7 +708,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
     </section>
 
     <section id="contact">
-      <h2 class="reveal"><span class="idx">06</span>Contact</h2>
+      <h2 class="reveal"><span class="idx">09</span>Contact</h2>
       <div class="contact">
         <a class="ct wa reveal" href="https://wa.me/201125727329" target="_blank" rel="noopener">
           <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></span><span><span class="k">WhatsApp</span><span class="v">+20 112 572 7329</span></span></a>
@@ -654,6 +803,35 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
     if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('section[id]').forEach((s) => no.observe(s));
+
+  // Theme toggle: remembers the choice, otherwise follows the device
+  const root = document.documentElement, tbtn = document.getElementById('theme');
+  const sysDark = matchMedia('(prefers-color-scheme: dark)');
+  const cur = () => root.dataset.theme || (sysDark.matches ? 'dark' : 'light');
+  const paint = () => document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.content = cur() === 'dark' ? '#0c0d10' : '#fafaf9');
+  tbtn.addEventListener('click', () => {
+    const next = cur() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next; paint();
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+  sysDark.addEventListener('change', paint); paint();
+
+  // Project filters
+  const cards = [...document.querySelectorAll('#projects .card')], chips = [...document.querySelectorAll('.chip')];
+  const more = document.querySelector('#projects .subhead');
+  chips.forEach((c) => {
+    const f = c.dataset.f;
+    c.querySelector('.n').textContent = f === 'all' ? cards.length : cards.filter((k) => k.dataset.cat === f).length;
+    c.addEventListener('click', () => {
+      chips.forEach((x) => x.setAttribute('aria-pressed', x === c));
+      cards.forEach((k) => {
+        const show = f === 'all' || k.dataset.cat === f;
+        k.hidden = !show;
+        if (show) { k.classList.add('in'); k.classList.remove('pop'); void k.offsetWidth; if (!still) k.classList.add('pop'); }
+      });
+      more.hidden = !more.nextElementSibling.querySelector('.card:not([hidden])');
+    });
+  });
 
   // CV preview dialog (iframe loads only when opened)
   const dlg = document.getElementById('cv'), frame = dlg.querySelector('iframe');
