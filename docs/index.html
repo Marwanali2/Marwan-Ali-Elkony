@@ -1,1777 +1,425 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Marwan Ali Elkony - Flutter Developer with 12+ published mobile apps. Specialized in Flutter, Firebase, and Clean Architecture.">
-    <meta name="keywords" content="Flutter Developer, Mobile App Developer, Marwan Elkony, Flutter Egypt">
-    <title>Marwan Elkony - Flutter Developer</title>
-    <link rel="icon" type="image/jpeg" href="marwan-photo.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --color-bg: #0a0a0f;
-            --color-surface: #15151f;
-            --color-primary: #00e5ff;
-            --color-secondary: #ff3d71;
-            --color-accent: #7b61ff;
-            --color-text: #ffffff;
-            --color-text-muted: #a0a0b8;
-            --font-display: 'Archivo Black', sans-serif;
-            --font-body: 'DM Sans', sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background: var(--color-bg);
-            color: var(--color-text);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* Animated background */
-        .bg-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.15;
-        }
-
-        .bg-animation::before,
-        .bg-animation::after {
-            content: '';
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(100px);
-            animation: float 20s infinite ease-in-out;
-        }
-
-        .bg-animation::before {
-            width: 500px;
-            height: 500px;
-            background: var(--color-primary);
-            top: 10%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-
-        .bg-animation::after {
-            width: 400px;
-            height: 400px;
-            background: var(--color-accent);
-            bottom: 10%;
-            right: 10%;
-            animation-delay: 5s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(30px, -30px) scale(1.1); }
-            66% { transform: translate(-30px, 30px) scale(0.9); }
-        }
-
-        /* Container */
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(10, 10, 15, 0.8);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            animation: slideDown 0.6s ease-out;
-        }
-
-        @keyframes slideDown {
-            from {
-                transform: translateY(-100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        nav .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 2rem;
-        }
-
-        .logo {
-            font-family: var(--font-display);
-            font-size: 1.5rem;
-            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--color-text-muted);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--color-primary);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--color-text);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Mobile Menu Button */
-        .mobile-menu-btn {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 5px;
-        }
-
-        .mobile-menu-btn span {
-            width: 25px;
-            height: 3px;
-            background: var(--color-text);
-            transition: all 0.3s ease;
-            border-radius: 2px;
-        }
-
-        .mobile-menu-btn.active span:nth-child(1) {
-            transform: rotate(45deg) translateY(10px);
-        }
-
-        .mobile-menu-btn.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .mobile-menu-btn.active span:nth-child(3) {
-            transform: rotate(-45deg) translateY(-10px);
-        }
-
-        @media (max-width: 640px) {
-            .mobile-menu-btn {
-                display: flex;
-            }
-
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: var(--color-surface);
-                flex-direction: column;
-                padding: 2rem;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-                gap: 1.5rem;
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .nav-links a {
-                padding: 0.5rem 0;
-            }
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: 80px;
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                min-height: auto;
-                padding: 100px 0 50px;
-            }
-        }
-
-        .hero-content {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .profile-photo {
-            width: 400px;
-            height: 400px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid var(--color-primary);
-            box-shadow: 0 20px 60px rgba(0, 229, 255, 0.3);
-            animation: fadeInUp 0.8s ease-out 0.4s both, float 6s infinite ease-in-out;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .hero-text h1 {
-            font-family: var(--font-display);
-            font-size: clamp(3rem, 8vw, 6rem);
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            animation: fadeInUp 0.8s ease-out 0.2s both;
-        }
-
-        .hero-text h1 .gradient-text {
-            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-text .subtitle {
-            font-size: 1.5rem;
-            color: var(--color-text-muted);
-            margin-bottom: 2rem;
-            animation: fadeInUp 0.8s ease-out 0.4s both;
-        }
-
-        .hero-text p {
-            font-size: 1.1rem;
-            color: var(--color-text-muted);
-            margin-bottom: 3rem;
-            line-height: 1.8;
-            animation: fadeInUp 0.8s ease-out 0.6s both;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1.5rem;
-            animation: fadeInUp 0.8s ease-out 0.8s both;
-        }
-
-        .btn {
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            font-weight: 700;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: none;
-            font-size: 1rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-            color: var(--color-bg);
-            box-shadow: 0 10px 40px rgba(0, 229, 255, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 50px rgba(0, 229, 255, 0.4);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--color-text);
-            border: 2px solid var(--color-primary);
-        }
-
-        .btn-secondary:hover {
-            background: var(--color-primary);
-            color: var(--color-bg);
-            transform: translateY(-3px);
-        }
-
-        .hero-visual {
-            position: relative;
-            animation: fadeInUp 0.8s ease-out 0.4s both;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Stats Section */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin: 4rem 0;
-            animation: fadeInUp 0.8s ease-out 1s both;
-        }
-
-        .stat-card {
-            background: var(--color-surface);
-            padding: 2rem;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--color-primary);
-            box-shadow: 0 20px 40px rgba(0, 229, 255, 0.2);
-        }
-
-        .stat-number {
-            font-family: var(--font-display);
-            font-size: 3rem;
-            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            color: var(--color-text-muted);
-            font-weight: 500;
-        }
-
-        /* Section Styles */
-        section {
-            padding: 5rem 0;
-        }
-
-        @media (max-width: 768px) {
-            section {
-                padding: 3rem 0;
-            }
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        @media (max-width: 768px) {
-            .section-header {
-                margin-bottom: 2rem;
-            }
-        }
-
-        .section-tag {
-            display: inline-block;
-            background: rgba(0, 229, 255, 0.1);
-            color: var(--color-primary);
-            padding: 0.5rem 1.5rem;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .section-title {
-            font-family: var(--font-display);
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            margin-bottom: 1rem;
-        }
-
-        .section-description {
-            color: var(--color-text-muted);
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-category {
-            background: var(--color-surface);
-            padding: 2.5rem;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .skill-category:hover {
-            transform: translateY(-10px);
-            border-color: var(--color-primary);
-        }
-
-        .skill-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .skill-category h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .skill-tag {
-            background: rgba(0, 229, 255, 0.1);
-            color: var(--color-primary);
-            padding: 0.4rem 1rem;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        /* Projects Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .project-card {
-            background: var(--color-surface);
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
-            transform: scaleX(0);
-            transition: transform 0.3s ease;
-        }
-
-        .project-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-        }
-
-        .project-image {
-            width: 100%;
-            height: 250px;
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), rgba(123, 97, 255, 0.1));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        @media (max-width: 768px) {
-            .project-image img {
-                object-fit: contain;
-            }
-        }
-
-        .project-image img[src=""],
-        .project-image img:not([src]) {
-            display: none;
-        }
-
-        .project-image::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.7));
-        }
-
-        .project-content {
-            padding: 2rem;
-        }
-
-        .project-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-description {
-            color: var(--color-text-muted);
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .tech-badge {
-            background: rgba(123, 97, 255, 0.2);
-            color: var(--color-accent);
-            padding: 0.3rem 0.8rem;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        .project-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .project-link {
-            color: var(--color-primary);
-            text-decoration: none;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .project-link:hover {
-            transform: translateX(5px);
-        }
-
-        /* Experience Timeline */
-        .timeline {
-            position: relative;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 2px;
-            height: 100%;
-            background: linear-gradient(180deg, var(--color-primary), var(--color-accent));
-        }
-
-        .timeline-item {
-            margin-bottom: 4rem;
-            position: relative;
-        }
-
-        .timeline-content {
-            background: var(--color-surface);
-            padding: 2rem;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            position: relative;
-            width: calc(50% - 40px);
-            transition: all 0.3s ease;
-        }
-
-        .timeline-item:nth-child(odd) .timeline-content {
-            margin-left: auto;
-        }
-
-        .timeline-content:hover {
-            transform: translateY(-10px);
-            border-color: var(--color-primary);
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 20px;
-            height: 20px;
-            background: var(--color-primary);
-            border-radius: 50%;
-            border: 4px solid var(--color-bg);
-            top: 2rem;
-            z-index: 1;
-        }
-
-        .timeline-date {
-            color: var(--color-primary);
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .timeline-title {
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .timeline-company {
-            color: var(--color-accent);
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        .timeline-description {
-            color: var(--color-text-muted);
-            line-height: 1.6;
-        }
-
-        .timeline-description li {
-            margin-bottom: 0.5rem;
-        }
-
-        /* Education Section */
-        .education-card {
-            background: var(--color-surface);
-            padding: 3rem;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            max-width: 800px;
-            margin: 0 auto;
-            transition: all 0.3s ease;
-        }
-
-        .education-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--color-primary);
-            box-shadow: 0 20px 60px rgba(0, 229, 255, 0.2);
-        }
-
-        .education-header {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .education-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-        }
-
-        .education-info h3 {
-            font-size: 1.8rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .education-meta {
-            color: var(--color-primary);
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .education-date {
-            color: var(--color-text-muted);
-            font-size: 0.95rem;
-        }
-
-        .education-details {
-            margin-top: 1.5rem;
-        }
-
-        .education-grade {
-            background: rgba(0, 229, 255, 0.1);
-            color: var(--color-primary);
-            padding: 0.8rem 1.5rem;
-            border-radius: 10px;
-            display: inline-block;
-            margin-bottom: 1.5rem;
-            font-weight: 700;
-        }
-
-        .education-courses {
-            color: var(--color-text-muted);
-            line-height: 1.8;
-        }
-
-        /* Certificates Section */
-        .certificates-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        .certificate-card {
-            background: var(--color-surface);
-            padding: 2.5rem;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .certificate-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
-            transform: scaleX(0);
-            transition: transform 0.3s ease;
-        }
-
-        .certificate-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .certificate-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--color-primary);
-            box-shadow: 0 20px 60px rgba(0, 229, 255, 0.2);
-        }
-
-        .certificate-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .certificate-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-            line-height: 1.4;
-        }
-
-        .certificate-provider {
-            color: var(--color-accent);
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        /* Contact Section */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .contact-info h2 {
-            font-family: var(--font-display);
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .contact-info p {
-            color: var(--color-text-muted);
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-        }
-
-        .contact-methods {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .contact-method {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1.5rem;
-            background: var(--color-surface);
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            text-decoration: none;
-            color: var(--color-text);
-            transition: all 0.3s ease;
-        }
-
-        .contact-method:hover {
-            border-color: var(--color-primary);
-            transform: translateX(10px);
-        }
-
-        .contact-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-
-        .contact-details h4 {
-            font-size: 1.1rem;
-            margin-bottom: 0.2rem;
-        }
-
-        .contact-details p {
-            font-size: 0.9rem;
-            color: var(--color-text-muted);
-            margin: 0;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .social-link {
-            width: 50px;
-            height: 50px;
-            background: var(--color-surface);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            color: var(--color-text);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s ease;
-            font-size: 1.5rem;
-        }
-
-        .social-link:hover {
-            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-            color: var(--color-bg);
-            transform: translateY(-5px);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--color-surface);
-            padding: 3rem 0;
-            text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        footer p {
-            color: var(--color-text-muted);
-        }
-
-        /* Responsive Design */
-        @media (max-width: 968px) {
-            .nav-links {
-                gap: 1.5rem;
-                font-size: 0.9rem;
-            }
-
-            .hero-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .profile-photo {
-                width: 280px;
-                height: 280px;
-                margin: 0 auto;
-            }
-
-            .hero-visual {
-                order: -1;
-                display: flex;
-                justify-content: center;
-            }
-
-            .timeline::before {
-                left: 0;
-            }
-
-            .timeline-content {
-                width: calc(100% - 40px);
-                margin-left: 40px !important;
-            }
-
-            .timeline-dot {
-                left: 0;
-            }
-
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-grid,
-            .projects-grid,
-            .certificates-grid {
-                gap: 1.5rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 0 1.5rem;
-            }
-
-            nav .container {
-                padding: 1rem 1.5rem;
-            }
-
-            .hero-text h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero-text .subtitle {
-                font-size: 1.2rem;
-            }
-
-            .hero-text p {
-                font-size: 1rem;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .section-description {
-                font-size: 1rem;
-            }
-
-            .stats {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 1rem;
-            }
-
-            .stat-card {
-                padding: 1.5rem;
-            }
-
-            .stat-number {
-                font-size: 2.5rem;
-            }
-
-            .skill-category,
-            .project-card,
-            .certificate-card {
-                padding: 1.5rem;
-            }
-
-            .education-card {
-                padding: 2rem;
-            }
-
-            .education-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 1rem;
-            }
-
-            .timeline-item {
-                margin-bottom: 2rem;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .nav-links {
-                display: none;
-            }
-
-            .logo {
-                font-size: 1.2rem;
-            }
-
-            .hero-text h1 {
-                font-size: 2rem;
-            }
-
-            .hero-text .subtitle {
-                font-size: 1rem;
-            }
-
-            .profile-photo {
-                width: 220px;
-                height: 220px;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-                justify-content: center;
-                padding: 0.9rem 2rem;
-            }
-
-            .stats {
-                grid-template-columns: 1fr;
-            }
-
-            .projects-grid,
-            .skills-grid,
-            .certificates-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .section-title {
-                font-size: 1.8rem;
-            }
-
-            .project-image {
-                height: 200px;
-            }
-
-            .contact-method {
-                padding: 1rem;
-            }
-
-            .contact-icon {
-                width: 40px;
-                height: 40px;
-            }
-
-            .social-link {
-                width: 45px;
-                height: 45px;
-            }
-
-            .education-icon {
-                width: 60px;
-                height: 60px;
-                font-size: 2rem;
-            }
-
-            .certificate-icon {
-                width: 50px;
-                height: 50px;
-                font-size: 1.5rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                padding: 0 1rem;
-            }
-
-            .hero-text h1 {
-                font-size: 1.8rem;
-            }
-
-            .profile-photo {
-                width: 180px;
-                height: 180px;
-            }
-
-            .stat-number {
-                font-size: 2rem;
-            }
-
-            .section-tag {
-                font-size: 0.8rem;
-                padding: 0.4rem 1rem;
-            }
-
-            .skill-category h3,
-            .certificate-card h3 {
-                font-size: 1.1rem;
-            }
-
-            .project-title {
-                font-size: 1.2rem;
-            }
-
-            .education-info h3 {
-                font-size: 1.4rem;
-            }
-        }
-
-        /* Scroll animations */
-        .fade-in-section {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
-        }
-
-        .fade-in-section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marwan Ali Elkony · Flutter Developer</title>
+<meta name="description" content="Marwan Ali Elkony, Flutter Developer in Cairo, Egypt. 12+ published apps on Google Play and the App Store. Currently at Orbits IT.">
+<link rel="canonical" href="https://marwanali2.github.io/Marwan-Ali-Elkony/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Marwan Ali Elkony · Flutter Developer">
+<meta property="og:description" content="Flutter Developer in Cairo, Egypt. 12+ published apps on Google Play and the App Store.">
+<meta property="og:url" content="https://marwanali2.github.io/Marwan-Ali-Elkony/">
+<meta property="og:image" content="https://marwanali2.github.io/Marwan-Ali-Elkony/marwan-photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e7490'/%3E%3Ctext x='16' y='21.5' font-family='monospace' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EME%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Marwan Ali Elkony","jobTitle":"Flutter Developer","worksFor":{"@type":"Organization","name":"Orbits IT"},"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"email":"mailto:marwan.ali.elkony@gmail.com","url":"https://marwanali2.github.io/Marwan-Ali-Elkony/","sameAs":["https://www.linkedin.com/in/marwan-ali-elkony/","https://github.com/Marwanali2"]}
+</script>
+<style>
+:root{
+  --bg:#fafaf9;--surface:#ffffff;--text:#1c1917;--muted:#57534e;--line:#e7e5e4;
+  --accent:#0e7490;--accent-soft:#ecfeff;--ok:#15803d;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c0d10;--surface:#14161b;--text:#e7e9ee;--muted:#9aa1ad;--line:#262a33;
+    --accent:#22d3ee;--accent-soft:#0b2a31;--ok:#4ade80}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4rem;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;font-size:1rem}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--bg);padding:.5rem 1rem}
+.skip:focus{left:1rem;z-index:10}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:1rem;height:3.25rem}
+.brand{font-family:var(--mono);font-weight:700;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+nav{overflow-x:auto;scrollbar-width:none;margin-left:auto;mask-image:linear-gradient(90deg,#000 85%,transparent)}
+nav::-webkit-scrollbar{display:none}
+nav ul{display:flex;gap:1.1rem;list-style:none;font-family:var(--mono);font-size:.85rem;padding-right:1.5rem}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--text)}
+
+/* hero */
+.hero{padding:2.75rem 0 2rem}
+.hero-top{display:flex;gap:1.25rem;align-items:center}
+.avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid var(--line);flex:none;background:var(--surface);object-position:50% 12%}
+h1{font-size:clamp(1.75rem,6vw,2.6rem);line-height:1.15;letter-spacing:-.02em}
+.role{font-family:var(--mono);color:var(--muted);font-size:.95rem;margin-top:.25rem}
+.role b{color:var(--accent);font-weight:600}
+.status{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.25rem;font-family:var(--mono);font-size:.85rem;
+  border:1px solid var(--line);background:var(--surface);padding:.35rem .75rem;border-radius:999px;color:var(--muted)}
+.status i{width:.5rem;height:.5rem;border-radius:50%;background:var(--ok);display:block}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.15rem;border-radius:8px;font-weight:600;
+  text-decoration:none;font-size:.95rem;border:1px solid var(--line);color:var(--text);background:var(--surface)}
+.btn:hover{border-color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn svg{width:1.05em;height:1.05em;flex:none}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:10px;overflow:hidden;margin-top:2rem}
+.stat{background:var(--surface);padding:.9rem 1rem}
+.stat b{display:block;font-family:var(--mono);font-size:1.35rem;color:var(--accent)}
+.stat span{font-size:.85rem;color:var(--muted)}
+.stat:last-child{grid-column:1/-1}
+@media (min-width:640px){.stats{grid-template-columns:repeat(5,1fr)}.stat:last-child{grid-column:auto}}
+
+/* sections */
+section{padding:2.25rem 0;border-top:1px solid var(--line)}
+h2{font-family:var(--mono);font-size:1.05rem;margin-bottom:1.25rem;color:var(--text)}
+h2::before{content:"## ";color:var(--accent)}
+h3{font-size:1.05rem;line-height:1.35}
+.about p{max-width:40rem;font-size:1.05rem}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+
+/* experience */
+.job{padding:0 0 1.5rem 1.1rem;border-left:2px solid var(--line);position:relative}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-6px;top:.45rem;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+.job.current::before{border-color:var(--accent);background:var(--accent)}
+.job-meta{font-family:var(--mono);font-size:.82rem;color:var(--muted);margin:.15rem 0 .5rem}
+.job ul{padding-left:1.1rem;color:var(--muted)}
+.job li{margin-bottom:.3rem}
+.job li::marker{color:var(--accent)}
+
+/* projects */
+.cards{display:grid;gap:1rem}
+@media (min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.15rem;display:flex;flex-direction:column}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.card .kind{font-family:var(--mono);font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.3rem}
+.card p{color:var(--muted);font-size:.95rem;margin:.45rem 0 .75rem}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.85rem}
+.tags span{font-family:var(--mono);font-size:.72rem;padding:.12rem .45rem;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:auto;font-family:var(--mono);font-size:.85rem}
+.links a{text-decoration:none}
+.links a:hover{text-decoration:underline}
+.links .none{color:var(--muted)}
+.subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:2rem 0 .75rem}
+.list{list-style:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.list li{padding:.8rem 1rem;border-top:1px solid var(--line);display:grid;gap:.2rem}
+.list li:first-child{border-top:0}
+.list .row{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;justify-content:space-between}
+.list strong{font-size:.98rem}
+.list p{color:var(--muted);font-size:.92rem}
+.list .links{margin:0;font-size:.8rem}
+
+/* skills */
+.skills{display:grid;gap:1rem}
+.skill{display:grid;gap:.15rem}
+@media (min-width:720px){.skill{grid-template-columns:13rem 1fr;gap:1rem}}
+.skill dt{font-family:var(--mono);font-size:.88rem;font-weight:600;color:var(--text)}
+.skill dd{color:var(--muted);font-size:.93rem}
+
+/* education */
+.edu{display:grid;gap:1.25rem}
+@media (min-width:720px){.edu{grid-template-columns:1fr 1fr}}
+.edu ul{list-style:none;display:grid;gap:.6rem}
+.edu li{padding-left:1rem;position:relative}
+.edu li::before{content:"›";position:absolute;left:0;color:var(--accent);font-family:var(--mono)}
+
+/* contact */
+.contact{display:grid;gap:1.25rem}
+@media (min-width:720px){.contact{grid-template-columns:1fr 1fr;align-items:start}}
+.contact-list{list-style:none;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.contact-list li{border-top:1px solid var(--line)}
+.contact-list li:first-child{border-top:0}
+.contact-list a,.contact-list div{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 1rem;text-decoration:none;color:var(--text);flex-wrap:wrap}
+.contact-list a:hover{background:var(--accent-soft)}
+.contact-list .k{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.contact-list .v{font-size:.95rem;word-break:break-word}
+pre.code{font-family:var(--mono);font-size:clamp(.7rem,2.9vw,.82rem);line-height:1.7;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;color:var(--text)}
+.code .c{color:var(--muted)} .code .k{color:var(--accent)} .code .s{color:var(--ok)}
+
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
+</style>
 </head>
 <body>
-    <!-- Background Animation -->
-    <div class="bg-animation"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-    <!-- Navigation -->
-    <nav>
-        <div class="container">
-            <div class="logo">ME</div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#certificates">Certificates</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">~/<span>marwan</span></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#about">about</a></li>
+        <li><a href="#experience">experience</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#education">education</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
     </nav>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1>
-                        <span class="gradient-text">Flutter</span><br>
-                        Developer
-                    </h1>
-                    <div class="subtitle">Marwan Ali Elkony</div>
-                    <p>
-                        Crafting beautiful, high-performance mobile experiences across iOS and Android. 
-                        Specialized in building scalable apps with Flutter, Firebase, and clean architecture. 
-                        12+ published apps on Google Play and App Store.
-                    </p>
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary">View My Work</a>
-                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                    </div>
-                </div>
-                <div class="hero-visual">
-                    <img src="marwan-photo.jpg" alt="Marwan Ali Elkony" class="profile-photo">
-                </div>
-            </div>
+<main id="main">
+  <div class="wrap">
 
-            <!-- Stats -->
-            <div class="stats">
-                <div class="stat-card">
-                    <div class="stat-number">12+</div>
-                    <div class="stat-label">Published Apps</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">2</div>
-                    <div class="stat-label">Companies</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">2+</div>
-                    <div class="stat-label">Years Experience</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">100%</div>
-                    <div class="stat-label">Client Satisfaction</div>
-                </div>
-            </div>
+    <div class="hero" id="top">
+      <div class="hero-top">
+        <img class="avatar" src="marwan-photo.jpg" alt="Marwan Ali Elkony" width="88" height="88" decoding="async">
+        <div>
+          <h1>Marwan Ali Elkony</h1>
+          <p class="role"><b>Flutter Developer</b> · Cairo, Egypt</p>
         </div>
+      </div>
+      <p class="status"><i aria-hidden="true"></i>Flutter Developer at Orbits IT · since Feb 2026</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://drive.google.com/uc?export=download&amp;id=1nLEO0pYo6rtJ3mXihuSFB3Ihai41IJLf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Download CV (PDF)
+        </a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+
+      <div class="stats" aria-label="Highlights">
+        <div class="stat"><b>12+</b><span>Published apps</span></div>
+        <div class="stat"><b>~3 yrs</b><span>Professional experience</span></div>
+        <div class="stat"><b>20,000+</b><span>Users served</span></div>
+        <div class="stat"><b>3</b><span>Companies</span></div>
+        <div class="stat"><b>100%</b><span>Client satisfaction</span></div>
+      </div>
+    </div>
+
+    <section id="about" class="about">
+      <h2>about</h2>
+      <p>I'm a Flutter developer in Cairo with about three years of building apps and shipping them to Google Play and the App Store. I currently work remotely with Orbits IT on enterprise apps for the Royal Commission for Makkah City and Holy Sites, including on-device object detection with TensorFlow Lite. Before that I built ride-hailing, e-learning, booking and roadside-service apps at Brmja.Tech. I like clean architecture, apps that keep working on a bad network, and taking a feature from a Figma file all the way to the store.</p>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="fade-in-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Expertise</span>
-                <h2 class="section-title">Technical Skills</h2>
-                <p class="section-description">
-                    A comprehensive toolkit for building modern, scalable mobile applications
-                </p>
-            </div>
+    <section id="experience">
+      <h2>experience</h2>
 
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <div class="skill-icon">📱</div>
-                    <h3>Mobile Development</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Flutter</span>
-                        <span class="skill-tag">Dart</span>
-                        <span class="skill-tag">Android</span>
-                        <span class="skill-tag">iOS</span>
-                        <span class="skill-tag">Responsive UI</span>
-                    </div>
-                </div>
+      <div class="job current">
+        <h3>Flutter Developer · Orbits IT</h3>
+        <p class="job-meta">Saudi Arabia (Remote) · Feb 2026 – Present</p>
+        <ul>
+          <li>Worked on 4 enterprise mobile applications for the Royal Commission for Makkah City and Holy Sites (RCMC), Saudi Arabia, contributing 8+ production features.</li>
+          <li>Integrated on-device AI models (YOLO object detection on TensorFlow Lite with the GPU delegate) into a Flutter app through Kotlin platform channels and CameraX, running real-time inference in Dart isolates to keep the UI responsive.</li>
+          <li>Implemented an Offline-First architecture to improve reliability in low-network scenarios, reducing failed requests by 40%.</li>
+          <li>Refactored legacy modules and fixed 15+ critical production bugs.</li>
+        </ul>
+      </div>
 
-                <div class="skill-category">
-                    <div class="skill-icon">🏗️</div>
-                    <h3>Architecture & Patterns</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Clean Architecture</span>
-                        <span class="skill-tag">MVVM</span>
-                        <span class="skill-tag">Bloc</span>
-                        <span class="skill-tag">State Management</span>
-                    </div>
-                </div>
+      <div class="job">
+        <h3>Flutter Developer · Brmja.Tech LTD</h3>
+        <p class="job-meta">Cairo (On-site) · Jan 2025 – Jan 2026</p>
+        <ul>
+          <li>Developed and maintained 7+ production apps and delivered 100+ features and enhancements across ride-hailing, e-learning, gaming and roadside service platforms.</li>
+          <li>Followed Clean Architecture and BLoC state management; implemented native integration channels for background services and integrated payment gateways (Paymob, Opay).</li>
+          <li>Worked heavily with real-time tracking through native integration and background services, live streaming, payment integrations, multi-role architectures, and third-party SDKs such as Zoom, FCM and Google Maps.</li>
+          <li>Built multi-role platforms, including rider and driver ride-hailing apps and a student, parent, teacher and admin e-learning app with live classes over the Zoom SDK.</li>
+          <li>Managed releases end to end on Google Play Console and App Store Connect, including app signing, app transfers and store publishing.</li>
+        </ul>
+      </div>
 
-                <div class="skill-category">
-                    <div class="skill-icon">🔥</div>
-                    <h3>Backend & APIs</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Firebase</span>
-                        <span class="skill-tag">RESTful APIs</span>
-                        <span class="skill-tag">Realtime DB</span>
-                        <span class="skill-tag">FCM</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <div class="skill-icon">💳</div>
-                    <h3>Integrations</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Google Maps</span>
-                        <span class="skill-tag">Paymob</span>
-                        <span class="skill-tag">Opay</span>
-                        <span class="skill-tag">Zoom SDK</span>
-                        <span class="skill-tag">AdMob</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <div class="skill-icon">💾</div>
-                    <h3>Data Management</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Hive</span>
-                        <span class="skill-tag">Shared Preferences</span>
-                        <span class="skill-tag">Pagination</span>
-                        <span class="skill-tag">Caching</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <div class="skill-icon">🌐</div>
-                    <h3>Additional Skills</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Localization</span>
-                        <span class="skill-tag">Native Integration</span>
-                        <span class="skill-tag">Performance Optimization</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+      <div class="job">
+        <h3>Flutter Developer · Mega Dev</h3>
+        <p class="job-meta">Cairo (On-site) · Sep 2024 – Dec 2024</p>
+        <ul>
+          <li>Resolved 10+ production issues and reduced the crash rate by 35% using Firebase Crashlytics within the first month of monitoring production apps.</li>
+          <li>Shipped a Task Management app with 3 user roles (Admin, PM, Employee), RESTful API integration, and multi-language support (Arabic/English).</li>
+          <li>Improved performance by refactoring legacy code, modernizing UI/UX, and integrating third-party APIs.</li>
+          <li>Published the app on Google Play with a fully responsive and adaptive UI across phones and tablets.</li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="fade-in-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Portfolio</span>
-                <h2 class="section-title">Featured Projects</h2>
-                <p class="section-description">
-                    Real-world applications showcasing expertise in Flutter development
-                </p>
-            </div>
+    <section id="projects">
+      <h2>projects</h2>
 
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="https://play-lh.googleusercontent.com/p9S09FkpNXN2ryKdTXVS899nES1fSWATeqwYUFTV3Es9unFohfWfKsRu08nqeyzNl62culkqeSlbsFao-tboTb0=w480-h960-rw" alt="Blue Bird Rider" style="object-fit: contain; background: #fff;">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Blue Bird - Ride Hailing Platform</h3>
-                        <p class="project-description">
-                            Complete ride-booking platform with real-time tracking, in-app chat, fare bidding, 
-                            and payment integration. Separate apps for riders and drivers with Firebase sync.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">Flutter</span>
-                            <span class="tech-badge">Google Maps</span>
-                            <span class="tech-badge">Firebase</span>
-                            <span class="tech-badge">Opay</span>
-                            <span class="tech-badge">Paymob</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://play.google.com/store/apps/details?id=tech.brmja.bluebirdClient" class="project-link" target="_blank">
-                                Play Store →
-                            </a>
-                            <a href="https://apps.apple.com/eg/app/blue-bird-%D8%A8%D9%84%D9%88-%D8%A8%D9%8A%D8%B1%D8%AF/id6753672241" class="project-link" target="_blank">
-                                App Store →
-                            </a>
-                        </div>
-                    </div>
-                </div>
+      <div class="cards">
+        <article class="card">
+          <div class="kind">Orbits IT · RCMC</div>
+          <h3>Ertqaa Makkah: Incident Management Platform</h3>
+          <p>Government enterprise app for RCMC to report, manage and track incidents, with an offline-first data layer for low-network conditions and Google Maps for incident locations.</p>
+          <div class="tags"><span>Flutter</span><span>Cubit</span><span>Clean Architecture</span><span>Offline-first</span><span>Google Maps</span><span>CI/CD</span></div>
+          <div class="links"><a href="https://play.google.com/store/apps/details?id=com.orbitsfirmit.ertiqaa" target="_blank" rel="noopener">Google Play →</a></div>
+        </article>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="https://play-lh.googleusercontent.com/AJLAyuHPpWKlcAhgnzJxrlhSgJ65qW4G_xbX9BQfk6hHLDx9vLXhdsttvEZQFWzQhfrVnUuz01JuMFe1EtfFFXU=w480-h960-rw" alt="3almny" style="object-fit: contain; background: #fff;">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">3ALMNY - E-Learning Platform</h3>
-                        <p class="project-description">
-                            Multi-role educational app supporting 5 user types with live Zoom classes, 
-                            subject/level-based content, attendance tracking, and real-time progress monitoring.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">Flutter</span>
-                            <span class="tech-badge">Zoom SDK</span>
-                            <span class="tech-badge">Firebase</span>
-                            <span class="tech-badge">Clean Architecture</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://play.google.com/store/apps/details?id=tech.brmja.aalmny" class="project-link" target="_blank">
-                                Play Store →
-                            </a>
-                            <a href="https://apps.apple.com/eg/app/%D9%85%D9%86%D8%B5%D8%A9-%D8%B9%D9%84%D9%85%D9%86%D9%8A/id6749156990" class="project-link" target="_blank">
-                                App Store →
-                            </a>
-                        </div>
-                    </div>
-                </div>
+        <article class="card">
+          <div class="kind">Brmja.Tech · BlueBird</div>
+          <h3>BlueBird Company Bus: Employee Commute App</h3>
+          <p>Employee commute app for companies: shuttle trip tracking on Google Maps, arrival notifications for each stop, and an HR dashboard for managing trips.</p>
+          <div class="tags"><span>Flutter</span><span>BLoC</span><span>Clean Architecture</span><span>Google Maps</span><span>REST APIs</span></div>
+          <div class="links">
+            <a href="https://play.google.com/store/apps/details?id=tech.brmja.bluebirdFlutter" target="_blank" rel="noopener">Google Play →</a>
+            <a href="https://apps.apple.com/eg/app/id6753219776" target="_blank" rel="noopener">App Store →</a>
+          </div>
+        </article>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="https://play-lh.googleusercontent.com/HBq-qls1qH4y7ruz6OGa2vULsyt9LCCA12cXcxAzzOM4VuSR0S1XT_4KurkPUnsVrg=w480-h960-rw" alt="Rabeh" style="object-fit: contain; background: #fff;">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Rabeh - Quiz Game</h3>
-                        <p class="project-description">
-                            Competitive quiz game featuring fast-paced questions, real-time multiplayer mode, 
-                            point-based scoring, dynamic leaderboards, and engaging animations.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">Flutter</span>
-                            <span class="tech-badge">Firebase</span>
-                            <span class="tech-badge">Animations</span>
-                            <span class="tech-badge">Bloc</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://play.google.com/store/apps/details?id=tech.brmja.rabeh&pcampaignid=web_share" class="project-link" target="_blank">
-                                Play Store →
-                            </a>
-                        </div>
-                    </div>
-                </div>
+        <article class="card">
+          <div class="kind">Brmja.Tech · BlueBird</div>
+          <h3>BlueBird Rider: Trip Requesting App</h3>
+          <p>Ride-booking app serving 2,000+ users. Riders request trips, bid on fares and chat with drivers in-app, with live Google Maps tracking, background location, FCM notifications and Opay and Paymob payments.</p>
+          <div class="tags"><span>Flutter</span><span>BLoC</span><span>Firebase Realtime DB</span><span>WebSocket</span><span>Opay</span><span>Native Integration</span></div>
+          <div class="links">
+            <a href="https://play.google.com/store/apps/details?id=tech.brmja.bluebirdClient" target="_blank" rel="noopener">Google Play →</a>
+            <a href="https://apps.apple.com/eg/app/id6753672241" target="_blank" rel="noopener">App Store →</a>
+          </div>
+        </article>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="https://play-lh.googleusercontent.com/gPa4nzPuDtc1mQI8G4iJilKGLWkz9zZcrOE5LvcvbPY_n5McENuYzpP5Nn30zka5ksk=w480-h960-rw" alt="Meka" style="object-fit: contain; background: #fff;">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Meka - Ride & Car Accessories</h3>
-                        <p class="project-description">
-                            Hybrid app combining ride-hailing with e-commerce for car accessories. 
-                            Real-time trip booking with fare bidding and integrated store with delivery.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">Flutter</span>
-                            <span class="tech-badge">Google Maps</span>
-                            <span class="tech-badge">Firebase</span>
-                            <span class="tech-badge">E-commerce</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://play.google.com/store/apps/details?id=tech.brmja.meka" class="project-link" target="_blank">
-                                Play Store →
-                            </a>
-                            <a href="https://apps.apple.com/eg/app/mekaa/id6740202238" class="project-link" target="_blank">
-                                App Store →
-                            </a>
-                        </div>
-                    </div>
-                </div>
+        <article class="card">
+          <div class="kind">Brmja.Tech · BlueBird</div>
+          <h3>BlueBird Driver: Trip Receiving App</h3>
+          <p>Driver app for receiving trip requests, proposing fares and managing trips, kept in real-time sync with the rider app through Firebase Realtime Database streams.</p>
+          <div class="tags"><span>Flutter</span><span>Cubit</span><span>MVVM</span><span>Firebase Realtime DB</span><span>FCM</span><span>Google Maps</span></div>
+          <div class="links">
+            <a href="https://play.google.com/store/apps/details?id=tech.brmja.bluebirdDriver" target="_blank" rel="noopener">Google Play →</a>
+            <a href="https://apps.apple.com/eg/app/id6753678133" target="_blank" rel="noopener">App Store →</a>
+          </div>
+        </article>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="https://play-lh.googleusercontent.com/HknvOs5-B_3Zaw5wLWbrNWcVrmmCAO0mlv8irHj8MBaeScGgkB23GPJJyOojvHlYhg=w480-h960-rw" alt="Eltagweed Elmoyasser" style="object-fit: contain; background: #fff;">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Eltagweed Elmoyasser - التجويد الميسر</h3>
-                        <p class="project-description">
-                            Islamic educational app focused on teaching Quran recitation and Tajweed rules. 
-                            Features comprehensive lessons, audio guides, and interactive learning modules.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">Flutter</span>
-                            <span class="tech-badge">Audio Player</span>
-                            <span class="tech-badge">Firebase</span>
-                            <span class="tech-badge">Arabic UI</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://play.google.com/store/apps/details?id=com.eltagweed_elmoyasar" class="project-link" target="_blank">
-                                Play Store →
-                            </a>
-                        </div>
-                    </div>
-                </div>
+        <article class="card">
+          <div class="kind">Bus ticket booking</div>
+          <h3>Al Gharbia Transport</h3>
+          <p>Bus ticket booking for a land transport company: live interactive seat maps updated through Supabase Realtime, one-way or round trips, Paymob or cash payments, PDF e-tickets and over-the-air updates with Shorebird.</p>
+          <div class="tags"><span>Flutter</span><span>Cubit</span><span>Supabase</span><span>Paymob</span><span>Shorebird</span><span>PDF</span></div>
+          <div class="links">
+            <a href="https://play.google.com/store/apps/details?id=com.algharbia.aboabdallah" target="_blank" rel="noopener">Google Play →</a>
+            <a href="https://apps.apple.com/eg/app/id6822322318" target="_blank" rel="noopener">App Store →</a>
+          </div>
+        </article>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="https://play-lh.googleusercontent.com/YkBfvdnA_TNWLVezFowHADF-p7p094uufDntQszBs5_qmSbj0XJLynoJGwFOp7Pn-cNt9Av0-ahOrO7APsQ-SA=w480-h960-rw" alt="3aqar 3aen" style="object-fit: contain; background: #fff;">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">3aqar 3aen - عقار عين</h3>
-                        <p class="project-description">
-                            Real estate platform connecting property buyers, sellers, and renters. 
-                            Features property listings, search filters, favorites, and direct communication.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">Flutter</span>
-                            <span class="tech-badge">RESTful APIs</span>
-                            <span class="tech-badge">Firebase</span>
-                            <span class="tech-badge">Maps Integration</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://play.google.com/store/apps/details?id=com.tech.brmja.Aaen.app" class="project-link" target="_blank">
-                                Play Store →
-                            </a>
-                            <a href="https://apps.apple.com/eg/app/3aqar-3aen/id6754933430" class="project-link" target="_blank">
-                                App Store →
-                            </a>
-                        </div>
-                    </div>
-                </div>
+        <article class="card">
+          <div class="kind">Brmja.Tech · Services</div>
+          <h3>Service From Here (Instant Service)</h3>
+          <p>Unified platform for browsing, selecting and booking service providers, covering the full journey from discovery to booking, built from Figma designs.</p>
+          <div class="tags"><span>Flutter</span><span>Provider</span><span>MVVM</span><span>REST APIs</span><span>Figma</span></div>
+          <div class="links">
+            <a href="https://apps.apple.com/eg/app/id6746375367" target="_blank" rel="noopener">App Store →</a>
+          </div>
+        </article>
+      </div>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="https://play-lh.googleusercontent.com/ehwn7jIEmPsRHuYnLrUjqgz6Outh8Bvt4UVg4mLLMbEQIxqZcVTq4CUMgMuUUhoBVWAG6j_1hFyYOCHmhZ9q=w480-h960-rw" alt="Wensh Online" style="object-fit: contain; background: #fff;">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Wensh Online - ونش اونلاين</h3>
-                        <p class="project-description">
-                            On-demand towing service platform connecting vehicle owners with nearby tow truck operators. 
-                            Real-time location tracking, service requests, and rating system.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">Flutter</span>
-                            <span class="tech-badge">Google Maps</span>
-                            <span class="tech-badge">Firebase</span>
-                            <span class="tech-badge">Real-time Tracking</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://play.google.com/store/apps/details?id=tech.brmja.wench" class="project-link" target="_blank">
-                                Play Store →
-                            </a>
-                            <a href="https://apps.apple.com/eg/app/%D9%88%D9%86%D8%B4-%D8%A7%D9%88%D9%86%D9%84%D8%A7%D9%8A%D9%86/id6756924323" class="project-link" target="_blank">
-                                App Store →
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+      <p class="subhead">// more apps</p>
+      <ul class="list">
+        <li>
+          <div class="row"><strong>ARA-30 Road AI</strong></div>
+          <p>Edge-AI in-vehicle app that detects 42 road-element classes in real time with YOLO11 on TensorFlow Lite.</p>
+        </li>
+        <li>
+          <div class="row"><strong>Treva</strong><span class="links">
+            <a href="https://play.google.com/store/apps/details?id=tech.brmja.treva" target="_blank" rel="noopener">Google Play</a>
+            <a href="https://apps.apple.com/eg/app/id6753203841" target="_blank" rel="noopener">App Store</a></span></div>
+          <p>Educational platform for students, parents, teachers and admins, with live classes over the Zoom SDK.</p>
+        </li>
+        <li>
+          <div class="row"><strong>Moyasser · التجويد الميسر</strong><span class="links">
+            <a href="https://play.google.com/store/apps/details?id=com.eltagweed_elmoyasar" target="_blank" rel="noopener">Google Play</a></span></div>
+          <p>Quran tajweed learning app with 10K+ downloads: guided recitation, memorization plans, tafsir, lessons and quizzes.</p>
+        </li>
+        <li>
+          <div class="row"><strong>Meka</strong><span class="links">
+            <a href="https://play.google.com/store/apps/details?id=tech.brmja.meka" target="_blank" rel="noopener">Google Play</a>
+            <a href="https://apps.apple.com/eg/app/id6740202238" target="_blank" rel="noopener">App Store</a></span></div>
+          <p>Ride-hailing and e-commerce app with fare bidding, live WebSocket trip updates and a car-accessories store.</p>
+        </li>
+        <li>
+          <div class="row"><strong>Wensh Online · ونش اونلاين</strong><span class="links">
+            <a href="https://apps.apple.com/eg/app/id6756924323" target="_blank" rel="noopener">App Store</a></span></div>
+          <p>Roadside assistance app: request a tow truck instantly and follow it in real time on Google Maps.</p>
+        </li>
+        <li>
+          <div class="row"><strong>Rabeh · رابح</strong><span class="links">
+            <a href="https://play.google.com/store/apps/details?id=tech.brmja.rabeh" target="_blank" rel="noopener">Google Play</a>
+            <a href="https://apps.apple.com/eg/app/id6747086889" target="_blank" rel="noopener">App Store</a></span></div>
+          <p>Competitive quiz game with real-time multiplayer, point-based scoring and leaderboards.</p>
+        </li>
+        <li>
+          <div class="row"><strong>3aqar 3aen · عقار عين</strong><span class="links">
+            <a href="https://apps.apple.com/eg/app/id6754933430" target="_blank" rel="noopener">App Store</a></span></div>
+          <p>Real estate platform for buying, selling and renting property, with listings, search filters and favorites.</p>
+        </li>
+      </ul>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="fade-in-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Career</span>
-                <h2 class="section-title">Work Experience</h2>
-                <p class="section-description">
-                    Professional journey building impactful mobile applications
-                </p>
-            </div>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">January 2025 - Present</div>
-                        <div class="timeline-title">Flutter Developer</div>
-                        <div class="timeline-company">Brmja.Tech LTD • Giza, Egypt</div>
-                        <ul class="timeline-description">
-                            <li>Solely developed Blue Bird Rider & Driver - a real-time ride-hailing platform with Google Maps tracking, in-app chat, and payment integration (Opay, Paymob)</li>
-                            <li>Built 3almny e-learning app supporting 5 user roles with live Zoom classes and real-time progress tracking</li>
-                            <li>Delivered Rabeh competitive quiz game with multiplayer functionality and smooth animations</li>
-                            <li>Developed Meka hybrid app combining ride-hailing with car accessories e-commerce</li>
-                            <li>Created 3aqar 3aen real estate platform with property listings and search features</li>
-                            <li>Built Wensh Online towing service platform with real-time location tracking</li>
-                            <li>Implemented ride request flow with location-based trip matching</li>
-                            <li>Applied Clean Architecture and Bloc for maintainable, scalable codebases</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">April 2024 - December 2024</div>
-                        <div class="timeline-title">Flutter Developer</div>
-                        <div class="timeline-company">ArabApps Company • Tanta, Egypt</div>
-                        <ul class="timeline-description">
-                            <li>Enhanced Banker app by refactoring legacy code and modernizing UI/UX</li>
-                            <li>Integrated third-party APIs for extended functionality</li>
-                            <li>Shipped Task Management app with 3 user roles and RESTful API integration</li>
-                            <li>Implemented multi-language support (Arabic/English) for enhanced accessibility</li>
-                            <li>Debugged and resolved critical bugs in production apps, improving stability</li>
-                            <li>Published apps on Google Play with responsive UI across all device sizes</li>
-                            <li>Improved app performance and responsiveness through optimization</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section id="skills">
+      <h2>skills</h2>
+      <dl class="skills">
+        <div class="skill"><dt>Mobile Development</dt><dd>Flutter, Dart, Native Android/iOS Integration, Platform Channels, Background Services, App Store Connect, Google Play Console, App Transfers &amp; Signing, Freezed, Json Serializable, Build Runner, Code Generation, Responsive &amp; Adaptive UI, Custom Paint, Animations, Localization (Arabic/English, RTL), Flutter Desktop, Material 3 / Design Systems, In-App Purchases, Accessibility, Camera &amp; Media, Rive Animations, Flutter Web, Shorebird (Code Push / OTA Updates), PDF Generation &amp; Printing, WebView</dd></div>
+        <div class="skill"><dt>Architecture &amp; State Management</dt><dd>Clean Architecture, MVVM, MVC, BLoC/Cubit, Riverpod, GetX, SOLID Principles, Dependency Injection, Repository Pattern, Offline-First Architecture, Multi-role Architecture, Redux, Design Patterns (GoF), System Design (mobile)</dd></div>
+        <div class="skill"><dt>Backend &amp; Services</dt><dd>RESTful APIs, GraphQL, WebSocket, Firebase, Firebase Realtime Database, Firebase Cloud Messaging (FCM), Supabase (Postgres, RPC, Realtime), Dio, Retrofit, HTTP, JSON Serialization, Cloud Firestore, Firebase Auth, AI / LLM Integration</dd></div>
+        <div class="skill"><dt>Local Storage &amp; Performance</dt><dd>Hive, Shared Preferences, Flutter DevTools, Memory Management, Performance Optimization, Dart Isolates &amp; Concurrency, SQLite / sqflite, Offline Caching, SQL</dd></div>
+        <div class="skill"><dt>Maps &amp; Real-Time Systems</dt><dd>Google Maps API, Geolocation, Real-Time Tracking, Live Data Streaming, Live Streaming, In-app Chat, Supabase Realtime Subscriptions, Geospatial Indexing (H3 Hex Grid)</dd></div>
+        <div class="skill"><dt>AI &amp; Computer Vision</dt><dd>TensorFlow Lite, YOLO Object Detection, On-Device (Edge) Inference, GPU Delegate, Object Tracking, Camera Calibration &amp; Geometry</dd></div>
+        <div class="skill"><dt>Payments &amp; Third-Party Integrations</dt><dd>Paymob, Opay, Zoom SDK, AdMob</dd></div>
+        <div class="skill"><dt>Security</dt><dd>Secure Storage (flutter_secure_storage), Biometric Authentication (local_auth), OAuth / JWT, App Security</dd></div>
+        <div class="skill"><dt>Testing &amp; Monitoring</dt><dd>Unit Testing, Widget Testing, Integration Testing, Firebase Crashlytics, Sentry, Firebase Analytics</dd></div>
+        <div class="skill"><dt>DevOps &amp; Collaboration</dt><dd>Git, GitHub, Bitbucket, CI/CD, Fastlane, Azure, Agile, Code Review, Figma, GitHub Actions, Flavors / Environments, AI coding tools (Claude Code, Cursor), Jira, Trello, Time Doctor</dd></div>
+      </dl>
     </section>
 
-    <!-- Education Section -->
-    <section id="education" class="fade-in-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Academic Background</span>
-                <h2 class="section-title">Education</h2>
-                <p class="section-description">
-                    Strong academic foundation in Computer Science
-                </p>
-            </div>
-
-            <div class="education-card">
-                <div class="education-header">
-                    <div class="education-icon">🎓</div>
-                    <div class="education-info">
-                        <h3>BSc in Computer Science</h3>
-                        <div class="education-meta">Tanta University</div>
-                        <div class="education-date">August 2020 - June 2024</div>
-                    </div>
-                </div>
-                <div class="education-details">
-                    <div class="education-grade">Grade: 3.0 / 4.0</div>
-                    <p class="education-courses">
-                        <strong>Focused Coursework:</strong> Mobile App Development, Web Development, 
-                        Object-Oriented Programming (OOP), Data Structures, Algorithms, and SOLID Principles
-                    </p>
-                </div>
-            </div>
+    <section id="education">
+      <h2>education</h2>
+      <div class="edu">
+        <div>
+          <h3>BSc Computer Science</h3>
+          <p class="job-meta">Tanta University · 2020 – 2024</p>
+          <p class="muted">Grade: 3.0/4.0. Focused on Mobile App Development, Web Development, OOP, Data Structures, Algorithms and SOLID Principles.</p>
+          <p class="muted" style="margin-top:.75rem"><span class="mono">Languages:</span> Arabic (Native), English (Proficient)</p>
         </div>
+        <div>
+          <h3>Certifications</h3>
+          <p class="job-meta">Udemy</p>
+          <ul>
+            <li>Flutter Advanced Course: BLoC and MVVM Pattern</li>
+            <li>Deep Dive into Clean Architecture in Flutter</li>
+            <li>Flutter App Creation: Google Maps Insertion Guide</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <!-- Certificates Section -->
-    <section id="certificates" class="fade-in-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Professional Development</span>
-                <h2 class="section-title">Certificates</h2>
-                <p class="section-description">
-                    Continuous learning and skill enhancement through specialized courses
-                </p>
-            </div>
-
-            <div class="certificates-grid">
-                <div class="certificate-card">
-                    <div class="certificate-icon">🏆</div>
-                    <h3>Flutter Advanced Course - Bloc and MVVM Pattern</h3>
-                    <div class="certificate-provider">Udemy</div>
-                </div>
-
-                <div class="certificate-card">
-                    <div class="certificate-icon">🏆</div>
-                    <h3>Deep Dive into Clean Architecture in Flutter</h3>
-                    <div class="certificate-provider">Udemy</div>
-                </div>
-
-                <div class="certificate-card">
-                    <div class="certificate-icon">🏆</div>
-                    <h3>Flutter App Creation: Google Maps Insertion Guide</h3>
-                    <div class="certificate-provider">Udemy</div>
-                </div>
-            </div>
-        </div>
+    <section id="contact">
+      <h2>contact</h2>
+      <div class="contact">
+        <ul class="contact-list">
+          <li><a href="mailto:marwan.ali.elkony@gmail.com"><span class="k">email</span><span class="v">marwan.ali.elkony@gmail.com</span></a></li>
+          <li><a href="tel:+201125727329"><span class="k">phone</span><span class="v">+20 112 572 7329</span></a></li>
+          <li><a href="https://www.linkedin.com/in/marwan-ali-elkony/" target="_blank" rel="noopener"><span class="k">linkedin</span><span class="v">linkedin.com/in/marwan-ali-elkony</span></a></li>
+          <li><a href="https://github.com/Marwanali2" target="_blank" rel="noopener"><span class="k">github</span><span class="v">github.com/Marwanali2</span></a></li>
+          <li><a href="https://drive.google.com/uc?export=download&amp;id=1nLEO0pYo6rtJ3mXihuSFB3Ihai41IJLf" target="_blank" rel="noopener"><span class="k">cv</span><span class="v">Download PDF ↓</span></a></li>
+          <li><div><span class="k">location</span><span class="v">Cairo, Egypt</span></div></li>
+        </ul>
+<pre class="code" aria-label="Contact details as code"><span class="c">// let's build something</span>
+<span class="k">final</span> marwan = Developer(
+  role: <span class="s">'Flutter Developer'</span>,
+  company: <span class="s">'Orbits IT'</span>,
+  location: <span class="s">'Cairo, Egypt'</span>,
+  email: <span class="s">'marwan.ali.elkony@gmail.com'</span>,
+);</pre>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="fade-in-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Get In Touch</span>
-                <h2 class="section-title">Let's Work Together</h2>
-                <p class="section-description">
-                    Have a project in mind? Let's discuss how I can help bring your ideas to life
-                </p>
-            </div>
+  </div>
+</main>
 
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <h2>Ready to start<br>your next project?</h2>
-                    <p>I'm always interested in hearing about new opportunities and exciting projects.</p>
-                    
-                    <div class="contact-methods">
-                        <a href="mailto:marwan.ali.elkony@gmail.com" class="contact-method">
-                            <div class="contact-icon">✉️</div>
-                            <div class="contact-details">
-                                <h4>Email</h4>
-                                <p>marwan.ali.elkony@gmail.com</p>
-                            </div>
-                        </a>
-
-                        <a href="tel:+201125727329" class="contact-method">
-                            <div class="contact-icon">📱</div>
-                            <div class="contact-details">
-                                <h4>Phone</h4>
-                                <p>+20 112 572 7329</p>
-                            </div>
-                        </a>
-
-                        <div class="contact-method">
-                            <div class="contact-icon">📍</div>
-                            <div class="contact-details">
-                                <h4>Location</h4>
-                                <p>Giza, Egypt</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="social-links">
-                        <a href="https://github.com/Marwanali2" class="social-link" target="_blank" title="GitHub">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                            </svg>
-                        </a>
-                        <a href="https://www.linkedin.com/in/marwan-ali-elkony/" class="social-link" target="_blank" title="LinkedIn">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="contact-visual">
-                    <div class="code-window">
-                        <div class="code-dots">
-                            <div class="dot"></div>
-                            <div class="dot"></div>
-                            <div class="dot"></div>
-                        </div>
-                        <div class="code-content">
-                            <div class="code-line"><span class="comment">// Let's build something amazing</span></div>
-                            <div class="code-line"><span class="keyword">const</span> contact = {</div>
-                            <div class="code-line">  email: <span class="string">'marwan.ali.elkony@gmail.com'</span>,</div>
-                            <div class="code-line">  phone: <span class="string">'+20 112 572 7329'</span>,</div>
-                            <div class="code-line">  location: <span class="string">'Giza, Egypt'</span>,</div>
-                            <div class="code-line">  availability: <span class="string">'Open to opportunities'</span></div>
-                            <div class="code-line">};</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Marwan Ali Elkony. Built with passion and Flutter expertise.</p>
-        </div>
-    </footer>
-
-    <script>
-        // Mobile menu toggle
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navLinks = document.getElementById('navLinks');
-
-        if (mobileMenuBtn) {
-            mobileMenuBtn.addEventListener('click', () => {
-                mobileMenuBtn.classList.toggle('active');
-                navLinks.classList.toggle('active');
-            });
-
-            // Close menu when clicking on a link
-            navLinks.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenuBtn.classList.remove('active');
-                    navLinks.classList.remove('active');
-                });
-            });
-        }
-
-        // Scroll animation observer
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in-section').forEach(section => {
-            observer.observe(section);
-        });
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Marwan Ali Elkony</span>
+    <a href="https://github.com/Marwanali2/Marwan-Ali-Elkony" target="_blank" rel="noopener">source</a>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 </body>
 </html>
