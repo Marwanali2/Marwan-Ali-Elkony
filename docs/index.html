@@ -19,75 +19,100 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Marwan Ali Elkony","jobTitle":"Flutter Developer","worksFor":{"@type":"Organization","name":"Orbits IT"},"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"email":"mailto:marwan.ali.elkony@gmail.com","url":"https://marwanali2.github.io/Marwan-Ali-Elkony/","sameAs":["https://www.linkedin.com/in/marwan-ali-elkony/","https://github.com/Marwanali2"]}
 </script>
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
   --bg:#fafaf9;--surface:#ffffff;--text:#1c1917;--muted:#57534e;--line:#e7e5e4;
-  --accent:#0e7490;--accent-soft:#ecfeff;--ok:#15803d;
+  --accent:#0e7490;--accent-soft:#ecfeff;--ok:#15803d;--wa:#1faa59;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#0c0d10;--surface:#14161b;--text:#e7e9ee;--muted:#9aa1ad;--line:#262a33;
-    --accent:#22d3ee;--accent-soft:#0b2a31;--ok:#4ade80}
+    --accent:#22d3ee;--accent-soft:#0b2a31;--ok:#4ade80;--wa:#25d366}
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:4rem;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;font-size:1rem}
 a{color:var(--accent);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+svg.i{width:1.1em;height:1.1em;flex:none;fill:currentColor}
+.wrap{max-width:56rem;margin:0 auto;padding:0 1.25rem}
 .skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--bg);padding:.5rem 1rem}
 .skip:focus{left:1rem;z-index:10}
 
 /* header */
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);
   backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:1rem;height:3.25rem}
 .brand{font-family:var(--mono);font-weight:700;color:var(--text);text-decoration:none;white-space:nowrap}
 .brand span{color:var(--accent)}
-nav{overflow-x:auto;scrollbar-width:none;margin-left:auto;mask-image:linear-gradient(90deg,#000 85%,transparent)}
+nav{overflow-x:auto;scrollbar-width:none;margin-left:auto;mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
 nav::-webkit-scrollbar{display:none}
 nav ul{display:flex;gap:1.1rem;list-style:none;font-family:var(--mono);font-size:.85rem;padding-right:1.5rem}
-nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
-nav a:hover{color:var(--text)}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .2s}
+nav a:hover,nav a.on{color:var(--accent)}
 
 /* hero */
 .hero{padding:2.75rem 0 2rem}
 .hero-top{display:flex;gap:1.25rem;align-items:center}
-.avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid var(--line);flex:none;background:var(--surface);object-position:50% 12%}
-h1{font-size:clamp(1.75rem,6vw,2.6rem);line-height:1.15;letter-spacing:-.02em}
+.avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid var(--line);flex:none;background:var(--surface)}
+h1{font-size:clamp(1.75rem,6vw,2.7rem);line-height:1.15;letter-spacing:-.02em}
 .role{font-family:var(--mono);color:var(--muted);font-size:.95rem;margin-top:.25rem}
 .role b{color:var(--accent);font-weight:600}
 .status{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.25rem;font-family:var(--mono);font-size:.85rem;
-  border:1px solid var(--line);background:var(--surface);padding:.35rem .75rem;border-radius:999px;color:var(--muted)}
-.status i{width:.5rem;height:.5rem;border-radius:50%;background:var(--ok);display:block}
-.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.15rem;border-radius:8px;font-weight:600;
-  text-decoration:none;font-size:.95rem;border:1px solid var(--line);color:var(--text);background:var(--surface)}
-.btn:hover{border-color:var(--accent)}
+  border:1px solid var(--line);background:var(--surface);padding:.35rem .8rem;border-radius:999px;color:var(--muted)}
+.status i{width:.5rem;height:.5rem;border-radius:50%;background:var(--ok);display:block;animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
+.builds{margin-top:1.1rem;font-size:clamp(1.15rem,3.6vw,1.4rem);font-weight:600;letter-spacing:-.01em;min-height:2.2em}
+.builds .muted{font-weight:400}
+.rot{color:var(--accent);display:inline-block}
+.rot.out{animation:fadeOut .45s var(--ease) forwards}
+.rot.in{animation:fadeIn .6s var(--ease) both}
+@keyframes fadeOut{to{opacity:0;filter:blur(6px);transform:translateY(-8px)}}
+@keyframes fadeIn{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.15rem;border-radius:8px;font:inherit;font-weight:600;
+  text-decoration:none;font-size:.95rem;border:1px solid var(--line);color:var(--text);background:var(--surface);cursor:pointer;transition:border-color .2s,transform .2s var(--ease)}
+.btn:hover{border-color:var(--accent);transform:translateY(-2px)}
 .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.btn-primary:hover{filter:brightness(1.08)}
-.btn svg{width:1.05em;height:1.05em;flex:none}
+.socials{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.soc{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  transition:color .2s,border-color .2s,transform .2s var(--ease)}
+.soc:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-3px)}
+.soc.wa{color:var(--wa)}
+.soc.wa:hover{border-color:var(--wa)}
+.soc svg.i{width:20px;height:20px}
+
+/* hero entrance (faded text) */
+.js .hero .fx{opacity:0;animation:rise .8s var(--ease) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);
   border-radius:10px;overflow:hidden;margin-top:2rem}
 .stat{background:var(--surface);padding:.9rem 1rem}
-.stat b{display:block;font-family:var(--mono);font-size:1.35rem;color:var(--accent)}
+.stat b{display:block;font-family:var(--mono);font-size:1.35rem;color:var(--accent);font-variant-numeric:tabular-nums}
 .stat span{font-size:.85rem;color:var(--muted)}
 .stat:last-child{grid-column:1/-1}
 @media (min-width:640px){.stats{grid-template-columns:repeat(5,1fr)}.stat:last-child{grid-column:auto}}
 
 /* sections */
-section{padding:2.25rem 0;border-top:1px solid var(--line)}
-h2{font-family:var(--mono);font-size:1.05rem;margin-bottom:1.25rem;color:var(--text)}
-h2::before{content:"## ";color:var(--accent)}
+section{padding:2.5rem 0}
+h2{display:flex;align-items:center;gap:.75rem;font-size:1.35rem;letter-spacing:-.01em;margin-bottom:1.25rem}
+h2 .idx{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
+  background:var(--accent-soft);border-radius:6px;padding:.1rem .45rem}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 h3{font-size:1.05rem;line-height:1.35}
-.about p{max-width:40rem;font-size:1.05rem}
+.about p{max-width:42rem;font-size:1.05rem}
 .muted{color:var(--muted)}
 .mono{font-family:var(--mono)}
+
+/* scroll reveal */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
 
 /* experience */
 .job{padding:0 0 1.5rem 1.1rem;border-left:2px solid var(--line);position:relative}
@@ -102,24 +127,36 @@ h3{font-size:1.05rem;line-height:1.35}
 /* projects */
 .cards{display:grid;gap:1rem}
 @media (min-width:720px){.cards{grid-template-columns:1fr 1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.15rem;display:flex;flex-direction:column}
-.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-.card .kind{font-family:var(--mono);font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.3rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.js .card.reveal{transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .25s,box-shadow .35s var(--ease)}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 14px 34px -18px rgba(0,0,0,.45)}
+.poster{position:relative;height:190px;overflow:hidden;background:var(--line);isolation:isolate}
+.poster::before{content:"";position:absolute;inset:-30px;background:var(--art) center/cover;filter:blur(26px) saturate(1.35);opacity:.9;z-index:-1}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.28));z-index:-1}
+.poster .ic{position:absolute;left:1rem;bottom:1rem;width:58px;height:58px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.3);background:#fff}
+.poster .shot{position:absolute;right:1.4rem;top:1.1rem;width:118px;height:auto;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.35);
+  border:3px solid rgba(255,255,255,.85);transform:rotate(5deg);transition:transform .5s var(--ease)}
+.card:hover .shot{transform:rotate(0) translateY(-8px)}
+.poster.sm{height:150px}
+.poster.sm .shot{width:96px;top:.9rem}
+.poster.sm .ic{width:48px;height:48px;border-radius:12px}
+.poster.ai{background:
+  radial-gradient(circle at 75% 30%,rgba(34,211,238,.4),transparent 60%),
+  repeating-linear-gradient(0deg,transparent 0 23px,rgba(34,211,238,.14) 23px 24px),
+  repeating-linear-gradient(90deg,transparent 0 23px,rgba(34,211,238,.14) 23px 24px),#0b1418}
+.poster.ai::before,.poster.ai::after{display:none}
+.poster.ai .ic{display:grid;place-items:center;background:#0e7490;color:#fff;font:700 1rem var(--mono)}
+.box{position:absolute;right:1.5rem;top:1.2rem;font:600 .68rem var(--mono);color:#22d3ee;border:2px solid #22d3ee;border-radius:4px;padding:2.4rem 2.6rem .2rem .3rem}
+.box.b2{right:8rem;top:3.6rem;padding:1.2rem 1.6rem .15rem .3rem;color:#4ade80;border-color:#4ade80}
+.card-body{padding:1rem 1.15rem 1.1rem;display:flex;flex-direction:column;flex:1}
+.card .kind{font-family:var(--mono);font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.3rem}
 .card p{color:var(--muted);font-size:.95rem;margin:.45rem 0 .75rem}
 .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.85rem}
 .tags span{font-family:var(--mono);font-size:.72rem;padding:.12rem .45rem;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
 .links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:auto;font-family:var(--mono);font-size:.85rem}
 .links a{text-decoration:none}
 .links a:hover{text-decoration:underline}
-.links .none{color:var(--muted)}
-.subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:2rem 0 .75rem}
-.list{list-style:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
-.list li{padding:.8rem 1rem;border-top:1px solid var(--line);display:grid;gap:.2rem}
-.list li:first-child{border-top:0}
-.list .row{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;justify-content:space-between}
-.list strong{font-size:.98rem}
-.list p{color:var(--muted);font-size:.92rem}
-.list .links{margin:0;font-size:.8rem}
+.subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:2rem 0 .9rem}
 
 /* skills */
 .skills{display:grid;gap:1rem}
@@ -136,24 +173,55 @@ h3{font-size:1.05rem;line-height:1.35}
 .edu li::before{content:"›";position:absolute;left:0;color:var(--accent);font-family:var(--mono)}
 
 /* contact */
-.contact{display:grid;gap:1.25rem}
-@media (min-width:720px){.contact{grid-template-columns:1fr 1fr;align-items:start}}
-.contact-list{list-style:none;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
-.contact-list li{border-top:1px solid var(--line)}
-.contact-list li:first-child{border-top:0}
-.contact-list a,.contact-list div{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 1rem;text-decoration:none;color:var(--text);flex-wrap:wrap}
-.contact-list a:hover{background:var(--accent-soft)}
-.contact-list .k{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
-.contact-list .v{font-size:.95rem;word-break:break-word}
-pre.code{font-family:var(--mono);font-size:clamp(.7rem,2.9vw,.82rem);line-height:1.7;background:var(--surface);border:1px solid var(--line);
-  border-radius:10px;padding:1rem 1.1rem;overflow-x:auto;color:var(--text)}
-.code .c{color:var(--muted)} .code .k{color:var(--accent)} .code .s{color:var(--ok)}
+.contact{display:grid;gap:.75rem}
+@media (min-width:640px){.contact{grid-template-columns:1fr 1fr}}
+.ct{display:flex;align-items:center;gap:.9rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  text-decoration:none;color:var(--text);min-width:0}
+.js .ct.reveal{transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .2s}
+a.ct:hover{border-color:var(--accent)}
+.ct .ico{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
+.ct.wa .ico{background:color-mix(in srgb,var(--wa) 14%,transparent);color:var(--wa)}
+a.ct.wa:hover{border-color:var(--wa)}
+.ct .ico svg.i{width:20px;height:20px}
+.ct .k{display:block;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.ct .v{display:block;font-size:.95rem;overflow-wrap:anywhere}
+.ct-cv{grid-column:1/-1;flex-wrap:wrap;justify-content:space-between}
+.ct-cv .btns{display:flex;flex-wrap:wrap;gap:.6rem}
+
+/* cv dialog */
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:0;
+  width:min(900px,96vw);height:min(90vh,1100px);max-width:none;max-height:none;margin:auto;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:pop .35s var(--ease)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.dlg-head{display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem .6rem 1rem;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.85rem}
+.dlg-head .sp{flex:1}
+.dlg-head .btn{padding:.45rem .8rem;font-size:.85rem}
+.x{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:1.3rem;line-height:1;cursor:pointer}
+dialog iframe{flex:1;width:100%;border:0;background:#fff}
 
 footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal,.js .hero .fx{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.6-8-5.6ZM5.3 7 12 11.7 18.7 7H5.3Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41Z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M19 0H5a5 5 0 0 0-5 5v14a5 5 0 0 0 5 5h14a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5ZM8 19H5V8h3v11ZM6.5 6.73a1.76 1.76 0 1 1 0-3.53 1.76 1.76 0 0 1 0 3.53ZM20 19h-3v-5.6c0-3.37-4-3.12-4 0V19h-3V8h3v1.77c1.4-2.59 7-2.78 7 2.47V19Z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-3.8 23.39c.6.11.8-.26.8-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58A12 12 0 0 0 12 0Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7Zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M11 3h2v9.17l3.59-3.58L18 10l-6 6-6-6 1.41-1.41L11 12.17V3ZM4 18h16v2H4v-2Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7Zm0 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5ZM8 13h8v1.6H8V13Zm0 3.4h8V18H8v-1.6Z"/></symbol>
+</svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header>
@@ -176,40 +244,49 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
   <div class="wrap">
 
     <div class="hero" id="top">
-      <div class="hero-top">
-        <img class="avatar" src="marwan-photo.jpg" alt="Marwan Ali Elkony" width="88" height="88" decoding="async">
+      <div class="hero-top fx">
+        <img class="avatar" src="marwan-photo.jpg" alt="Marwan Ali Elkony" width="92" height="92" decoding="async">
         <div>
           <h1>Marwan Ali Elkony</h1>
           <p class="role"><b>Flutter Developer</b> · Cairo, Egypt</p>
         </div>
       </div>
-      <p class="status"><i aria-hidden="true"></i>Flutter Developer at Orbits IT · since Feb 2026</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://drive.google.com/uc?export=download&amp;id=1nLEO0pYo6rtJ3mXihuSFB3Ihai41IJLf" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          Download CV (PDF)
-        </a>
-        <a class="btn" href="#contact">Get in touch</a>
+      <div class="fx" style="animation-delay:.15s">
+        <p class="status"><i aria-hidden="true"></i>Currently at Orbits IT</p>
+        <p class="builds"><span class="muted">I build </span><span class="rot" id="rot">real-time tracking apps</span></p>
+      </div>
+      <div class="fx" style="animation-delay:.3s">
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-cv><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg>Preview CV</button>
+          <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1nLEO0pYo6rtJ3mXihuSFB3Ihai41IJLf" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>Download CV</a>
+        </div>
+        <div class="socials" aria-label="Contact">
+          <a class="soc wa" href="https://wa.me/201125727329" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg class="i"><use href="#i-wa"/></svg></a>
+          <a class="soc" href="mailto:marwan.ali.elkony@gmail.com" title="Email" aria-label="Email"><svg class="i"><use href="#i-mail"/></svg></a>
+          <a class="soc" href="https://www.linkedin.com/in/marwan-ali-elkony/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg class="i"><use href="#i-in"/></svg></a>
+          <a class="soc" href="https://github.com/Marwanali2" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg class="i"><use href="#i-gh"/></svg></a>
+          <a class="soc" href="tel:+201125727329" title="Call" aria-label="Phone"><svg class="i"><use href="#i-phone"/></svg></a>
+        </div>
       </div>
 
-      <div class="stats" aria-label="Highlights">
-        <div class="stat"><b>12+</b><span>Published apps</span></div>
+      <div class="stats fx" style="animation-delay:.45s" aria-label="Highlights">
+        <div class="stat"><b data-count="12" data-suffix="+">12+</b><span>Published apps</span></div>
         <div class="stat"><b>~3 yrs</b><span>Professional experience</span></div>
-        <div class="stat"><b>20,000+</b><span>Users served</span></div>
-        <div class="stat"><b>3</b><span>Companies</span></div>
-        <div class="stat"><b>100%</b><span>Client satisfaction</span></div>
+        <div class="stat"><b data-count="20000" data-suffix="+">20,000+</b><span>Users served</span></div>
+        <div class="stat"><b data-count="3">3</b><span>Companies</span></div>
+        <div class="stat"><b data-count="100" data-suffix="%">100%</b><span>Client satisfaction</span></div>
       </div>
     </div>
 
     <section id="about" class="about">
-      <h2>about</h2>
-      <p>I'm a Flutter developer in Cairo with about three years of building apps and shipping them to Google Play and the App Store. I currently work remotely with Orbits IT on enterprise apps for the Royal Commission for Makkah City and Holy Sites, including on-device object detection with TensorFlow Lite. Before that I built ride-hailing, e-learning, booking and roadside-service apps at Brmja.Tech. I like clean architecture, apps that keep working on a bad network, and taking a feature from a Figma file all the way to the store.</p>
+      <h2 class="reveal"><span class="idx">01</span>About</h2>
+      <p class="reveal">I'm a Flutter developer in Cairo with about three years of building apps and shipping them to Google Play and the App Store. I currently work remotely with Orbits IT on enterprise apps for the Royal Commission for Makkah City and Holy Sites, including on-device object detection with TensorFlow Lite. Before that I built ride-hailing, e-learning, booking and roadside-service apps at Brmja.Tech. I like clean architecture, apps that keep working on a bad network, and taking a feature from a Figma file all the way to the store.</p>
     </section>
 
     <section id="experience">
-      <h2>experience</h2>
+      <h2 class="reveal"><span class="idx">02</span>Experience</h2>
 
-      <div class="job current">
+      <div class="job current reveal">
         <h3>Flutter Developer · Orbits IT</h3>
         <p class="job-meta">Saudi Arabia (Remote) · Feb 2026 – Present</p>
         <ul>
@@ -220,7 +297,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
         </ul>
       </div>
 
-      <div class="job">
+      <div class="job reveal">
         <h3>Flutter Developer · Brmja.Tech LTD</h3>
         <p class="job-meta">Cairo (On-site) · Jan 2025 – Jan 2026</p>
         <ul>
@@ -232,7 +309,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
         </ul>
       </div>
 
-      <div class="job">
+      <div class="job reveal">
         <h3>Flutter Developer · Mega Dev</h3>
         <p class="job-meta">Cairo (On-site) · Sep 2024 – Dec 2024</p>
         <ul>
@@ -245,140 +322,231 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
     </section>
 
     <section id="projects">
-      <h2>projects</h2>
+      <h2 class="reveal"><span class="idx">03</span>Projects</h2>
 
       <div class="cards">
-        <article class="card">
-          <div class="kind">Orbits IT · RCMC</div>
-          <h3>Ertqaa Makkah: Incident Management Platform</h3>
-          <p>Government enterprise app for RCMC to report, manage and track incidents, with an offline-first data layer for low-network conditions and Google Maps for incident locations.</p>
-          <div class="tags"><span>Flutter</span><span>Cubit</span><span>Clean Architecture</span><span>Offline-first</span><span>Google Maps</span><span>CI/CD</span></div>
-          <div class="links"><a href="https://play.google.com/store/apps/details?id=com.orbitsfirmit.ertiqaa" target="_blank" rel="noopener">Google Play →</a></div>
-        </article>
-
-        <article class="card">
-          <div class="kind">Brmja.Tech · BlueBird</div>
-          <h3>BlueBird Company Bus: Employee Commute App</h3>
-          <p>Employee commute app for companies: shuttle trip tracking on Google Maps, arrival notifications for each stop, and an HR dashboard for managing trips.</p>
-          <div class="tags"><span>Flutter</span><span>BLoC</span><span>Clean Architecture</span><span>Google Maps</span><span>REST APIs</span></div>
-          <div class="links">
-            <a href="https://play.google.com/store/apps/details?id=tech.brmja.bluebirdFlutter" target="_blank" rel="noopener">Google Play →</a>
-            <a href="https://apps.apple.com/eg/app/id6753219776" target="_blank" rel="noopener">App Store →</a>
+        <article class="card reveal">
+          <div class="poster" style="--art:url(img/ertqaa-icon.png)">
+            <img class="shot" src="img/ertqaa.jpg" alt="Ertqaa Makkah app screen" loading="lazy" decoding="async" width="320" height="694">
+            <img class="ic" src="img/ertqaa-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <div class="kind">Orbits IT · RCMC</div>
+            <h3>Ertqaa Makkah: Incident Management Platform</h3>
+            <p>Government enterprise app for RCMC to report, manage and track incidents, with an offline-first data layer for low-network conditions and Google Maps for incident locations.</p>
+            <div class="tags"><span>Flutter</span><span>Cubit</span><span>Clean Architecture</span><span>Offline-first</span><span>Google Maps</span><span>CI/CD</span></div>
+            <div class="links"><a href="https://play.google.com/store/apps/details?id=com.orbitsfirmit.ertiqaa" target="_blank" rel="noopener">Google Play →</a></div>
           </div>
         </article>
 
-        <article class="card">
-          <div class="kind">Brmja.Tech · BlueBird</div>
-          <h3>BlueBird Rider: Trip Requesting App</h3>
-          <p>Ride-booking app serving 2,000+ users. Riders request trips, bid on fares and chat with drivers in-app, with live Google Maps tracking, background location, FCM notifications and Opay and Paymob payments.</p>
-          <div class="tags"><span>Flutter</span><span>BLoC</span><span>Firebase Realtime DB</span><span>WebSocket</span><span>Opay</span><span>Native Integration</span></div>
-          <div class="links">
-            <a href="https://play.google.com/store/apps/details?id=tech.brmja.bluebirdClient" target="_blank" rel="noopener">Google Play →</a>
-            <a href="https://apps.apple.com/eg/app/id6753672241" target="_blank" rel="noopener">App Store →</a>
+        <article class="card reveal">
+          <div class="poster" style="--art:url(img/bb-company-icon.png)">
+            <img class="shot" src="img/bb-company.jpg" alt="BlueBird Company Bus app screen" loading="lazy" decoding="async" width="320" height="693">
+            <img class="ic" src="img/bb-company-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <div class="kind">Brmja.Tech · BlueBird</div>
+            <h3>BlueBird Company Bus: Employee Commute App</h3>
+            <p>Employee commute app for companies: shuttle trip tracking on Google Maps, arrival notifications for each stop, and an HR dashboard for managing trips.</p>
+            <div class="tags"><span>Flutter</span><span>BLoC</span><span>Clean Architecture</span><span>Google Maps</span><span>REST APIs</span></div>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=tech.brmja.bluebirdFlutter" target="_blank" rel="noopener">Google Play →</a>
+              <a href="https://apps.apple.com/eg/app/id6753219776" target="_blank" rel="noopener">App Store →</a>
+            </div>
           </div>
         </article>
 
-        <article class="card">
-          <div class="kind">Brmja.Tech · BlueBird</div>
-          <h3>BlueBird Driver: Trip Receiving App</h3>
-          <p>Driver app for receiving trip requests, proposing fares and managing trips, kept in real-time sync with the rider app through Firebase Realtime Database streams.</p>
-          <div class="tags"><span>Flutter</span><span>Cubit</span><span>MVVM</span><span>Firebase Realtime DB</span><span>FCM</span><span>Google Maps</span></div>
-          <div class="links">
-            <a href="https://play.google.com/store/apps/details?id=tech.brmja.bluebirdDriver" target="_blank" rel="noopener">Google Play →</a>
-            <a href="https://apps.apple.com/eg/app/id6753678133" target="_blank" rel="noopener">App Store →</a>
+        <article class="card reveal">
+          <div class="poster" style="--art:url(img/bb-rider-icon.png)">
+            <img class="shot" src="img/bb-rider.jpg" alt="BlueBird Rider app screen" loading="lazy" decoding="async" width="320" height="693">
+            <img class="ic" src="img/bb-rider-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <div class="kind">Brmja.Tech · BlueBird</div>
+            <h3>BlueBird Rider: Trip Requesting App</h3>
+            <p>Ride-booking app serving 2,000+ users. Riders request trips, bid on fares and chat with drivers in-app, with live Google Maps tracking, background location, FCM notifications and Opay and Paymob payments.</p>
+            <div class="tags"><span>Flutter</span><span>BLoC</span><span>Firebase Realtime DB</span><span>WebSocket</span><span>Opay</span><span>Native Integration</span></div>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=tech.brmja.bluebirdClient" target="_blank" rel="noopener">Google Play →</a>
+              <a href="https://apps.apple.com/eg/app/id6753672241" target="_blank" rel="noopener">App Store →</a>
+            </div>
           </div>
         </article>
 
-        <article class="card">
-          <div class="kind">Bus ticket booking</div>
-          <h3>Al Gharbia Transport</h3>
-          <p>Bus ticket booking for a land transport company: live interactive seat maps updated through Supabase Realtime, one-way or round trips, Paymob or cash payments, PDF e-tickets and over-the-air updates with Shorebird.</p>
-          <div class="tags"><span>Flutter</span><span>Cubit</span><span>Supabase</span><span>Paymob</span><span>Shorebird</span><span>PDF</span></div>
-          <div class="links">
-            <a href="https://play.google.com/store/apps/details?id=com.algharbia.aboabdallah" target="_blank" rel="noopener">Google Play →</a>
-            <a href="https://apps.apple.com/eg/app/id6822322318" target="_blank" rel="noopener">App Store →</a>
+        <article class="card reveal">
+          <div class="poster" style="--art:url(img/bb-driver-icon.png)">
+            <img class="shot" src="img/bb-driver.jpg" alt="BlueBird Driver app screen" loading="lazy" decoding="async" width="320" height="693">
+            <img class="ic" src="img/bb-driver-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <div class="kind">Brmja.Tech · BlueBird</div>
+            <h3>BlueBird Driver: Trip Receiving App</h3>
+            <p>Driver app for receiving trip requests, proposing fares and managing trips, kept in real-time sync with the rider app through Firebase Realtime Database streams.</p>
+            <div class="tags"><span>Flutter</span><span>Cubit</span><span>MVVM</span><span>Firebase Realtime DB</span><span>FCM</span><span>Google Maps</span></div>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=tech.brmja.bluebirdDriver" target="_blank" rel="noopener">Google Play →</a>
+              <a href="https://apps.apple.com/eg/app/id6753678133" target="_blank" rel="noopener">App Store →</a>
+            </div>
           </div>
         </article>
 
-        <article class="card">
-          <div class="kind">Brmja.Tech · Services</div>
-          <h3>Service From Here (Instant Service)</h3>
-          <p>Unified platform for browsing, selecting and booking service providers, covering the full journey from discovery to booking, built from Figma designs.</p>
-          <div class="tags"><span>Flutter</span><span>Provider</span><span>MVVM</span><span>REST APIs</span><span>Figma</span></div>
-          <div class="links">
-            <a href="https://apps.apple.com/eg/app/id6746375367" target="_blank" rel="noopener">App Store →</a>
+        <article class="card reveal">
+          <div class="poster" style="--art:url(img/gharbia-icon.png)">
+            <img class="shot" src="img/gharbia.jpg" alt="Al Gharbia Transport app screen" loading="lazy" decoding="async" width="320" height="569">
+            <img class="ic" src="img/gharbia-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <div class="kind">Bus ticket booking</div>
+            <h3>Al Gharbia Transport</h3>
+            <p>Bus ticket booking for a land transport company: live interactive seat maps updated through Supabase Realtime, one-way or round trips, Paymob or cash payments, PDF e-tickets and over-the-air updates with Shorebird.</p>
+            <div class="tags"><span>Flutter</span><span>Cubit</span><span>Supabase</span><span>Paymob</span><span>Shorebird</span><span>PDF</span></div>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=com.algharbia.aboabdallah" target="_blank" rel="noopener">Google Play →</a>
+              <a href="https://apps.apple.com/eg/app/id6822322318" target="_blank" rel="noopener">App Store →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="poster" style="--art:url(img/service-icon.png)">
+            <img class="shot" src="img/service.jpg" alt="Service From Here app screen" loading="lazy" decoding="async" width="320" height="569">
+            <img class="ic" src="img/service-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <div class="kind">Brmja.Tech · Services</div>
+            <h3>Service From Here (Instant Service)</h3>
+            <p>Unified platform for browsing, selecting and booking service providers, covering the full journey from discovery to booking, built from Figma designs.</p>
+            <div class="tags"><span>Flutter</span><span>Provider</span><span>MVVM</span><span>REST APIs</span><span>Figma</span></div>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=tech.brmja.servicefromhereee" target="_blank" rel="noopener">Google Play →</a>
+              <a href="https://apps.apple.com/eg/app/id6746375367" target="_blank" rel="noopener">App Store →</a>
+            </div>
           </div>
         </article>
       </div>
 
-      <p class="subhead">// more apps</p>
-      <ul class="list">
-        <li>
-          <div class="row"><strong>ARA-30 Road AI</strong></div>
-          <p>Edge-AI in-vehicle app that detects 42 road-element classes in real time with YOLO11 on TensorFlow Lite.</p>
-        </li>
-        <li>
-          <div class="row"><strong>Treva</strong><span class="links">
-            <a href="https://play.google.com/store/apps/details?id=tech.brmja.treva" target="_blank" rel="noopener">Google Play</a>
-            <a href="https://apps.apple.com/eg/app/id6753203841" target="_blank" rel="noopener">App Store</a></span></div>
-          <p>Educational platform for students, parents, teachers and admins, with live classes over the Zoom SDK.</p>
-        </li>
-        <li>
-          <div class="row"><strong>Moyasser · التجويد الميسر</strong><span class="links">
-            <a href="https://play.google.com/store/apps/details?id=com.eltagweed_elmoyasar" target="_blank" rel="noopener">Google Play</a></span></div>
-          <p>Quran tajweed learning app with 10K+ downloads: guided recitation, memorization plans, tafsir, lessons and quizzes.</p>
-        </li>
-        <li>
-          <div class="row"><strong>Meka</strong><span class="links">
-            <a href="https://play.google.com/store/apps/details?id=tech.brmja.meka" target="_blank" rel="noopener">Google Play</a>
-            <a href="https://apps.apple.com/eg/app/id6740202238" target="_blank" rel="noopener">App Store</a></span></div>
-          <p>Ride-hailing and e-commerce app with fare bidding, live WebSocket trip updates and a car-accessories store.</p>
-        </li>
-        <li>
-          <div class="row"><strong>Wensh Online · ونش اونلاين</strong><span class="links">
-            <a href="https://apps.apple.com/eg/app/id6756924323" target="_blank" rel="noopener">App Store</a></span></div>
-          <p>Roadside assistance app: request a tow truck instantly and follow it in real time on Google Maps.</p>
-        </li>
-        <li>
-          <div class="row"><strong>Rabeh · رابح</strong><span class="links">
-            <a href="https://play.google.com/store/apps/details?id=tech.brmja.rabeh" target="_blank" rel="noopener">Google Play</a>
-            <a href="https://apps.apple.com/eg/app/id6747086889" target="_blank" rel="noopener">App Store</a></span></div>
-          <p>Competitive quiz game with real-time multiplayer, point-based scoring and leaderboards.</p>
-        </li>
-        <li>
-          <div class="row"><strong>3aqar 3aen · عقار عين</strong><span class="links">
-            <a href="https://apps.apple.com/eg/app/id6754933430" target="_blank" rel="noopener">App Store</a></span></div>
-          <p>Real estate platform for buying, selling and renting property, with listings, search filters and favorites.</p>
-        </li>
-      </ul>
+      <p class="subhead reveal">More apps</p>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="poster sm ai" aria-hidden="true">
+            <span class="box">road_sign 0.94</span><span class="box b2">lane 0.88</span>
+            <span class="ic">AI</span>
+          </div>
+          <div class="card-body">
+            <h3>ARA-30 Road AI</h3>
+            <p>Edge-AI in-vehicle app that detects 42 road-element classes in real time with YOLO11 on TensorFlow Lite.</p>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="poster sm" style="--art:url(img/treva-icon.png)">
+            <img class="shot" src="img/treva.jpg" alt="Treva app screen" loading="lazy" decoding="async" width="320" height="693">
+            <img class="ic" src="img/treva-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <h3>Treva</h3>
+            <p>Educational platform for students, parents, teachers and admins, with live classes over the Zoom SDK.</p>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=tech.brmja.treva" target="_blank" rel="noopener">Google Play →</a>
+              <a href="https://apps.apple.com/eg/app/id6753203841" target="_blank" rel="noopener">App Store →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="poster sm" style="--art:url(img/moyasser-icon.png)">
+            <img class="shot" src="img/moyasser.jpg" alt="Moyasser app screen" loading="lazy" decoding="async" width="320" height="573">
+            <img class="ic" src="img/moyasser-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <h3>Moyasser · التجويد الميسر</h3>
+            <p>Quran tajweed learning app with 10K+ downloads: guided recitation, memorization plans, tafsir, lessons and quizzes.</p>
+            <div class="links"><a href="https://play.google.com/store/apps/details?id=com.eltagweed_elmoyasar" target="_blank" rel="noopener">Google Play →</a></div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="poster sm" style="--art:url(img/meka-icon.png)">
+            <img class="shot" src="img/meka.jpg" alt="Meka app screen" loading="lazy" decoding="async" width="320" height="695">
+            <img class="ic" src="img/meka-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <h3>Meka</h3>
+            <p>Ride-hailing and e-commerce app with fare bidding, live WebSocket trip updates and a car-accessories store.</p>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=tech.brmja.meka" target="_blank" rel="noopener">Google Play →</a>
+              <a href="https://apps.apple.com/eg/app/id6740202238" target="_blank" rel="noopener">App Store →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="poster sm" style="--art:url(img/wensh-icon.png)">
+            <img class="shot" src="img/wensh.jpg" alt="Wensh Online app screen" loading="lazy" decoding="async" width="320" height="692">
+            <img class="ic" src="img/wensh-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <h3>Wensh Online · ونش اونلاين</h3>
+            <p>Roadside assistance app: request a tow truck instantly and follow it in real time on Google Maps.</p>
+            <div class="links"><a href="https://apps.apple.com/eg/app/id6756924323" target="_blank" rel="noopener">App Store →</a></div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="poster sm" style="--art:url(img/rabeh-icon.png)">
+            <img class="shot" src="img/rabeh.jpg" alt="Rabeh app screen" loading="lazy" decoding="async" width="320" height="693">
+            <img class="ic" src="img/rabeh-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <h3>Rabeh · رابح</h3>
+            <p>Competitive quiz game with real-time multiplayer, point-based scoring and leaderboards.</p>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=tech.brmja.rabeh" target="_blank" rel="noopener">Google Play →</a>
+              <a href="https://apps.apple.com/eg/app/id6747086889" target="_blank" rel="noopener">App Store →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="poster sm" style="--art:url(img/aqar-icon.png)">
+            <img class="shot" src="img/aqar.jpg" alt="3aqar 3aen app screen" loading="lazy" decoding="async" width="320" height="692">
+            <img class="ic" src="img/aqar-icon.png" alt="" loading="lazy" width="112" height="112">
+          </div>
+          <div class="card-body">
+            <h3>3aqar 3aen · عقار عين</h3>
+            <p>Real estate platform for buying, selling and renting property, with listings, search filters and favorites.</p>
+            <div class="links"><a href="https://apps.apple.com/eg/app/id6754933430" target="_blank" rel="noopener">App Store →</a></div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="skills">
-      <h2>skills</h2>
+      <h2 class="reveal"><span class="idx">04</span>Skills</h2>
       <dl class="skills">
-        <div class="skill"><dt>Mobile Development</dt><dd>Flutter, Dart, Native Android/iOS Integration, Platform Channels, Background Services, App Store Connect, Google Play Console, App Transfers &amp; Signing, Freezed, Json Serializable, Build Runner, Code Generation, Responsive &amp; Adaptive UI, Custom Paint, Animations, Localization (Arabic/English, RTL), Flutter Desktop, Material 3 / Design Systems, In-App Purchases, Accessibility, Camera &amp; Media, Rive Animations, Flutter Web, Shorebird (Code Push / OTA Updates), PDF Generation &amp; Printing, WebView</dd></div>
-        <div class="skill"><dt>Architecture &amp; State Management</dt><dd>Clean Architecture, MVVM, MVC, BLoC/Cubit, Riverpod, GetX, SOLID Principles, Dependency Injection, Repository Pattern, Offline-First Architecture, Multi-role Architecture, Redux, Design Patterns (GoF), System Design (mobile)</dd></div>
-        <div class="skill"><dt>Backend &amp; Services</dt><dd>RESTful APIs, GraphQL, WebSocket, Firebase, Firebase Realtime Database, Firebase Cloud Messaging (FCM), Supabase (Postgres, RPC, Realtime), Dio, Retrofit, HTTP, JSON Serialization, Cloud Firestore, Firebase Auth, AI / LLM Integration</dd></div>
-        <div class="skill"><dt>Local Storage &amp; Performance</dt><dd>Hive, Shared Preferences, Flutter DevTools, Memory Management, Performance Optimization, Dart Isolates &amp; Concurrency, SQLite / sqflite, Offline Caching, SQL</dd></div>
-        <div class="skill"><dt>Maps &amp; Real-Time Systems</dt><dd>Google Maps API, Geolocation, Real-Time Tracking, Live Data Streaming, Live Streaming, In-app Chat, Supabase Realtime Subscriptions, Geospatial Indexing (H3 Hex Grid)</dd></div>
-        <div class="skill"><dt>AI &amp; Computer Vision</dt><dd>TensorFlow Lite, YOLO Object Detection, On-Device (Edge) Inference, GPU Delegate, Object Tracking, Camera Calibration &amp; Geometry</dd></div>
-        <div class="skill"><dt>Payments &amp; Third-Party Integrations</dt><dd>Paymob, Opay, Zoom SDK, AdMob</dd></div>
-        <div class="skill"><dt>Security</dt><dd>Secure Storage (flutter_secure_storage), Biometric Authentication (local_auth), OAuth / JWT, App Security</dd></div>
-        <div class="skill"><dt>Testing &amp; Monitoring</dt><dd>Unit Testing, Widget Testing, Integration Testing, Firebase Crashlytics, Sentry, Firebase Analytics</dd></div>
-        <div class="skill"><dt>DevOps &amp; Collaboration</dt><dd>Git, GitHub, Bitbucket, CI/CD, Fastlane, Azure, Agile, Code Review, Figma, GitHub Actions, Flavors / Environments, AI coding tools (Claude Code, Cursor), Jira, Trello, Time Doctor</dd></div>
+        <div class="skill reveal"><dt>Mobile Development</dt><dd>Flutter, Dart, Native Android/iOS Integration, Platform Channels, Background Services, App Store Connect, Google Play Console, App Transfers &amp; Signing, Freezed, Json Serializable, Build Runner, Code Generation, Responsive &amp; Adaptive UI, Custom Paint, Animations, Localization (Arabic/English, RTL), Flutter Desktop, Material 3 / Design Systems, In-App Purchases, Accessibility, Camera &amp; Media, Rive Animations, Flutter Web, Shorebird (Code Push / OTA Updates), PDF Generation &amp; Printing, WebView</dd></div>
+        <div class="skill reveal"><dt>Architecture &amp; State Management</dt><dd>Clean Architecture, MVVM, MVC, BLoC/Cubit, Riverpod, GetX, SOLID Principles, Dependency Injection, Repository Pattern, Offline-First Architecture, Multi-role Architecture, Redux, Design Patterns (GoF), System Design (mobile)</dd></div>
+        <div class="skill reveal"><dt>Backend &amp; Services</dt><dd>RESTful APIs, GraphQL, WebSocket, Firebase, Firebase Realtime Database, Firebase Cloud Messaging (FCM), Supabase (Postgres, RPC, Realtime), Dio, Retrofit, HTTP, JSON Serialization, Cloud Firestore, Firebase Auth, AI / LLM Integration</dd></div>
+        <div class="skill reveal"><dt>Local Storage &amp; Performance</dt><dd>Hive, Shared Preferences, Flutter DevTools, Memory Management, Performance Optimization, Dart Isolates &amp; Concurrency, SQLite / sqflite, Offline Caching, SQL</dd></div>
+        <div class="skill reveal"><dt>Maps &amp; Real-Time Systems</dt><dd>Google Maps API, Geolocation, Real-Time Tracking, Live Data Streaming, Live Streaming, In-app Chat, Supabase Realtime Subscriptions, Geospatial Indexing (H3 Hex Grid)</dd></div>
+        <div class="skill reveal"><dt>AI &amp; Computer Vision</dt><dd>TensorFlow Lite, YOLO Object Detection, On-Device (Edge) Inference, GPU Delegate, Object Tracking, Camera Calibration &amp; Geometry</dd></div>
+        <div class="skill reveal"><dt>Payments &amp; Third-Party Integrations</dt><dd>Paymob, Opay, Zoom SDK, AdMob</dd></div>
+        <div class="skill reveal"><dt>Security</dt><dd>Secure Storage (flutter_secure_storage), Biometric Authentication (local_auth), OAuth / JWT, App Security</dd></div>
+        <div class="skill reveal"><dt>Testing &amp; Monitoring</dt><dd>Unit Testing, Widget Testing, Integration Testing, Firebase Crashlytics, Sentry, Firebase Analytics</dd></div>
+        <div class="skill reveal"><dt>DevOps &amp; Collaboration</dt><dd>Git, GitHub, Bitbucket, CI/CD, Fastlane, Azure, Agile, Code Review, Figma, GitHub Actions, Flavors / Environments, AI coding tools (Claude Code, Cursor), Jira, Trello, Time Doctor</dd></div>
       </dl>
     </section>
 
     <section id="education">
-      <h2>education</h2>
+      <h2 class="reveal"><span class="idx">05</span>Education</h2>
       <div class="edu">
-        <div>
+        <div class="reveal">
           <h3>BSc Computer Science</h3>
           <p class="job-meta">Tanta University · 2020 – 2024</p>
           <p class="muted">Grade: 3.0/4.0. Focused on Mobile App Development, Web Development, OOP, Data Structures, Algorithms and SOLID Principles.</p>
           <p class="muted" style="margin-top:.75rem"><span class="mono">Languages:</span> Arabic (Native), English (Proficient)</p>
         </div>
-        <div>
+        <div class="reveal">
           <h3>Certifications</h3>
           <p class="job-meta">Udemy</p>
           <ul>
@@ -391,28 +559,41 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
     </section>
 
     <section id="contact">
-      <h2>contact</h2>
+      <h2 class="reveal"><span class="idx">06</span>Contact</h2>
       <div class="contact">
-        <ul class="contact-list">
-          <li><a href="mailto:marwan.ali.elkony@gmail.com"><span class="k">email</span><span class="v">marwan.ali.elkony@gmail.com</span></a></li>
-          <li><a href="tel:+201125727329"><span class="k">phone</span><span class="v">+20 112 572 7329</span></a></li>
-          <li><a href="https://www.linkedin.com/in/marwan-ali-elkony/" target="_blank" rel="noopener"><span class="k">linkedin</span><span class="v">linkedin.com/in/marwan-ali-elkony</span></a></li>
-          <li><a href="https://github.com/Marwanali2" target="_blank" rel="noopener"><span class="k">github</span><span class="v">github.com/Marwanali2</span></a></li>
-          <li><a href="https://drive.google.com/uc?export=download&amp;id=1nLEO0pYo6rtJ3mXihuSFB3Ihai41IJLf" target="_blank" rel="noopener"><span class="k">cv</span><span class="v">Download PDF ↓</span></a></li>
-          <li><div><span class="k">location</span><span class="v">Cairo, Egypt</span></div></li>
-        </ul>
-<pre class="code" aria-label="Contact details as code"><span class="c">// let's build something</span>
-<span class="k">final</span> marwan = Developer(
-  role: <span class="s">'Flutter Developer'</span>,
-  company: <span class="s">'Orbits IT'</span>,
-  location: <span class="s">'Cairo, Egypt'</span>,
-  email: <span class="s">'marwan.ali.elkony@gmail.com'</span>,
-);</pre>
+        <a class="ct wa reveal" href="https://wa.me/201125727329" target="_blank" rel="noopener">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></span><span><span class="k">WhatsApp</span><span class="v">+20 112 572 7329</span></span></a>
+        <a class="ct reveal" href="mailto:marwan.ali.elkony@gmail.com">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><span><span class="k">Email</span><span class="v">marwan.ali.elkony@gmail.com</span></span></a>
+        <a class="ct reveal" href="tel:+201125727329">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span><span class="k">Phone</span><span class="v">+20 112 572 7329</span></span></a>
+        <a class="ct reveal" href="https://www.linkedin.com/in/marwan-ali-elkony/" target="_blank" rel="noopener">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-in"/></svg></span><span><span class="k">LinkedIn</span><span class="v">linkedin.com/in/marwan-ali-elkony</span></span></a>
+        <a class="ct reveal" href="https://github.com/Marwanali2" target="_blank" rel="noopener">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg></span><span><span class="k">GitHub</span><span class="v">github.com/Marwanali2</span></span></a>
+        <div class="ct reveal">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><span><span class="k">Location</span><span class="v">Cairo, Egypt</span></span></div>
+        <div class="ct ct-cv reveal">
+          <span style="display:flex;align-items:center;gap:.9rem;min-width:0"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span><span><span class="k">CV</span><span class="v">Marwan Ali Elkony · Flutter Developer · PDF</span></span></span>
+          <span class="btns">
+            <button class="btn" type="button" data-cv><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg>Preview</button>
+            <a class="btn btn-primary" href="https://drive.google.com/uc?export=download&amp;id=1nLEO0pYo6rtJ3mXihuSFB3Ihai41IJLf" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>Download</a>
+          </span>
+        </div>
       </div>
     </section>
 
   </div>
 </main>
+
+<dialog id="cv" aria-label="CV preview">
+  <div class="dlg-head">
+    <span>CV.pdf</span><span class="sp"></span>
+    <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1nLEO0pYo6rtJ3mXihuSFB3Ihai41IJLf" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>Download</a>
+    <button class="x" type="button" aria-label="Close" data-close>×</button>
+  </div>
+  <iframe title="CV preview" data-src="https://drive.google.com/file/d/1nLEO0pYo6rtJ3mXihuSFB3Ihai41IJLf/preview"></iframe>
+</dialog>
 
 <footer>
   <div class="wrap">
@@ -420,6 +601,69 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
     <a href="https://github.com/Marwanali2/Marwan-Ali-Elkony" target="_blank" rel="noopener">source</a>
   </div>
 </footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+
+<script>
+(() => {
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll reveal; cards in the same row are staggered
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach((el) => {
+    if (el.classList.contains('card')) {
+      const sib = [...el.parentElement.children];
+      el.style.transitionDelay = (sib.indexOf(el) % 2) * 90 + 'ms';
+    }
+    io.observe(el);
+  });
+
+  // Rotating "I build ..." line (faded text)
+  const words = ['real-time tracking apps', 'e-learning platforms', 'booking & payment flows', 'on-device AI features', 'offline-first apps'];
+  const rot = document.getElementById('rot');
+  if (!still) {
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      rot.className = 'rot out';
+      setTimeout(() => { i = (i + 1) % words.length; rot.textContent = words[i]; rot.className = 'rot in'; }, 450);
+    }, 2800);
+  }
+
+  // Count-up stats
+  if (!still) {
+    const fmt = new Intl.NumberFormat('en-US');
+    const run = (el) => {
+      const to = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), d = 1200;
+      const step = (t) => {
+        const p = Math.min((t - t0) / d, 1), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+        el.textContent = fmt.format(v) + suf;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); so.unobserve(e.target); } }));
+    document.querySelectorAll('[data-count]').forEach((el) => so.observe(el));
+  }
+
+  // Highlight the nav link of the section on screen
+  const links = [...document.querySelectorAll('nav a')];
+  const no = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach((s) => no.observe(s));
+
+  // CV preview dialog (iframe loads only when opened)
+  const dlg = document.getElementById('cv'), frame = dlg.querySelector('iframe');
+  document.querySelectorAll('[data-cv]').forEach((b) => b.addEventListener('click', () => {
+    if (!frame.getAttribute('src')) frame.src = frame.dataset.src;
+    dlg.showModal();
+  }));
+  dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+})();
+</script>
 </body>
 </html>
