@@ -340,6 +340,77 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal,.js .hero .fx{opacity:1;transform:none}
 }
+
+/* ===== Liquid glass ===== */
+:root{
+  --g-fill:linear-gradient(150deg,rgba(255,255,255,.66),rgba(255,255,255,.34));
+  --g-edge:linear-gradient(150deg,#fff 0%,rgba(255,255,255,.35) 35%,rgba(255,255,255,.2) 65%,rgba(255,255,255,.9) 100%);
+  --g-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.35),0 12px 34px -16px rgba(30,41,40,.28);
+  --g-blur:blur(24px) saturate(1.8);
+  --r-lg:26px;--r-md:20px;
+}
+:root[data-theme="dark"]{
+  --g-fill:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
+  --g-edge:linear-gradient(150deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.07) 35%,rgba(255,255,255,.03) 65%,rgba(255,255,255,.22) 100%);
+  --g-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04),0 14px 38px -14px rgba(0,0,0,.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --g-fill:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
+  --g-edge:linear-gradient(150deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.07) 35%,rgba(255,255,255,.03) 65%,rgba(255,255,255,.22) 100%);
+  --g-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04),0 14px 38px -14px rgba(0,0,0,.6)}}
+@media (max-width:640px){:root{--g-blur:blur(18px) saturate(1.7)}}
+
+/* wallpaper the glass sits on */
+.aura .a1{background:radial-gradient(circle,color-mix(in srgb,var(--accent) 55%,transparent),transparent 62%)}
+.aura .a2{background:radial-gradient(circle,rgba(217,164,65,.38),transparent 62%)}
+.aura .a3{background:radial-gradient(circle,color-mix(in srgb,var(--accent) 38%,transparent),transparent 62%)}
+.aura .a4{width:28rem;height:28rem;top:62%;inset-inline-end:-8rem;border-radius:50%;
+  background:radial-gradient(circle,rgba(120,150,190,.26),transparent 62%);animation:drift2 30s ease-in-out infinite alternate-reverse}
+
+/* the material */
+.panel,.card,.svc-item,.ct,.stats,.status,.soc,.btn,.chip,.theme,.lang,dialog,header{
+  background:var(--g-fill) padding-box,var(--g-edge) border-box;border:1px solid transparent;box-shadow:var(--g-shadow);
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+.panel{border-radius:var(--r-lg);padding:1.25rem 1.35rem}
+@media (min-width:720px){.panel{padding:1.6rem 1.75rem}}
+.card,.svc-item,.ct{border-radius:var(--r-md)}
+.card:hover,.svc-item:hover,a.ct:hover{border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.card:hover{box-shadow:var(--g-shadow),0 22px 50px -24px rgba(0,0,0,.5)}
+
+/* hero card */
+.hero.panel{margin-top:1.25rem;padding:1.5rem 1.35rem}
+@media (min-width:720px){.hero.panel{margin-top:2rem;padding:2.25rem 2.25rem 2rem}}
+.hero .stats{background:rgba(255,255,255,.04);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 1px 0 var(--hi);border:1px solid var(--line);border-radius:18px;gap:0}
+.stat{background:transparent;box-shadow:inset 0 0 0 .5px var(--line)}
+
+/* sections */
+section{padding:2rem 0}
+.about p.panel{max-width:none}
+.skills.panel{gap:1.1rem}
+.edu{gap:1rem}
+
+/* floating capsule header */
+header{position:sticky;top:.6rem;margin:.6rem .6rem 0;border-radius:999px;overflow:hidden;z-index:20}
+@media (min-width:920px){header{margin:.75rem auto 0;max-width:55rem}}
+header .wrap{height:3.25rem;padding-inline:1.1rem .45rem;max-width:none}
+header.scrolled{box-shadow:var(--g-shadow),0 16px 36px -18px rgba(0,0,0,.45)}
+header::after{bottom:0;height:2px;border-radius:2px}
+.theme,.lang{border-radius:999px;height:38px;min-width:38px}
+.theme{width:38px}
+
+/* pill controls */
+.btn{border-radius:999px;padding:.72rem 1.25rem}
+.btn-primary{background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 92%,#fff),color-mix(in srgb,var(--accent) 80%,transparent)) padding-box,var(--g-edge) border-box;color:var(--bg)}
+.soc{border-radius:50%;width:46px;height:46px}
+.status{border-radius:999px}
+.open span{border-style:solid;border-color:color-mix(in srgb,var(--accent) 35%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.chip{padding:.45rem .9rem}
+.chip[aria-pressed="true"]{background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 92%,#fff),color-mix(in srgb,var(--accent) 78%,transparent)) padding-box,var(--g-edge) border-box;color:var(--bg)}
+.tags span{border-radius:999px;padding:.14rem .55rem}
+h2 .idx{border-radius:999px;padding:.1rem .55rem}
+.svc-ico,.ct .ico{border-radius:14px;box-shadow:inset 0 1px 0 var(--hi)}
+.poster{border-radius:0}
+dialog{border-radius:24px}
+.dlg-head{border-bottom-color:var(--line)}
 </style>
 </head>
 <body>
@@ -360,7 +431,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
   <symbol id="s-off" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.4a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".8"/></symbol>
   <symbol id="s-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.2 14.2a5 5 0 0 1 5 5"/></symbol>
 </svg>
-<div class="aura" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="aura" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 
 <header>
@@ -390,7 +461,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
 <main id="main">
   <div class="wrap">
 
-    <div class="hero" id="top">
+    <div class="hero panel" id="top">
       <div class="hero-top fx">
         <img class="avatar" src="../marwan-photo.jpg" alt="مروان علي القوني" width="92" height="92" decoding="async">
         <div>
@@ -430,7 +501,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
 
     <section id="about" class="about">
       <h2 class="reveal"><span class="idx">01</span>نبذة عني</h2>
-      <p class="reveal">أنا مطوّر Flutter من القاهرة، عندي حوالي ثلاث سنوات خبرة في بناء التطبيقات ونشرها على Google Play وApp Store. أعمل حاليًا عن بُعد مع Orbits IT على تطبيقات مؤسسية للهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة، منها كشف الأجسام على الجهاز باستخدام TensorFlow Lite. قبل ذلك بنيت في Brmja.Tech تطبيقات لطلب الرحلات والتعليم الإلكتروني والحجز وخدمات الطريق. أهتم بالمعمارية النظيفة، وبالتطبيقات التي تعمل جيدًا حتى مع ضعف الإنترنت، وبأخذ الميزة من ملف Figma حتى نشرها على المتجر.</p>
+      <p class="reveal panel">أنا مطوّر Flutter من القاهرة، عندي حوالي ثلاث سنوات خبرة في بناء التطبيقات ونشرها على Google Play وApp Store. أعمل حاليًا عن بُعد مع Orbits IT على تطبيقات مؤسسية للهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة، منها كشف الأجسام على الجهاز باستخدام TensorFlow Lite. قبل ذلك بنيت في Brmja.Tech تطبيقات لطلب الرحلات والتعليم الإلكتروني والحجز وخدمات الطريق. أهتم بالمعمارية النظيفة، وبالتطبيقات التي تعمل جيدًا حتى مع ضعف الإنترنت، وبأخذ الميزة من ملف Figma حتى نشرها على المتجر.</p>
     </section>
 
     <section id="services">
@@ -448,6 +519,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
     <section id="experience">
       <h2 class="reveal"><span class="idx">03</span>الخبرات</h2>
 
+      <div class="panel">
       <div class="job current reveal">
         <h3>مطوّر Flutter · Orbits IT</h3>
         <p class="job-meta">السعودية (عن بُعد) · فبراير 2026 – حتى الآن</p>
@@ -480,6 +552,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
           <li>حسّنت الأداء بإعادة هيكلة الكود القديم وتحديث الواجهة وتجربة المستخدم ودمج واجهات برمجية خارجية.</li>
           <li>نشرت التطبيق على Google Play بواجهة متجاوبة بالكامل على الهواتف والأجهزة اللوحية.</li>
         </ul>
+      </div>
       </div>
     </section>
 
@@ -704,7 +777,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
 
     <section id="skills">
       <h2 class="reveal"><span class="idx">05</span>المهارات</h2>
-      <dl class="skills">
+      <dl class="skills panel">
         <div class="skill reveal"><dt>تطوير تطبيقات الموبايل</dt><dd>Flutter, Dart, Native Android/iOS Integration, Platform Channels, Background Services, App Store Connect, Google Play Console, App Transfers &amp; Signing, Freezed, Json Serializable, Build Runner, Code Generation, Responsive &amp; Adaptive UI, Custom Paint, Animations, Localization (Arabic/English, RTL), Flutter Desktop, Material 3 / Design Systems, In-App Purchases, Accessibility, Camera &amp; Media, Rive Animations, Flutter Web, Shorebird (Code Push / OTA Updates), PDF Generation &amp; Printing, WebView</dd></div>
         <div class="skill reveal"><dt>المعمارية وإدارة الحالة</dt><dd>Clean Architecture, MVVM, MVC, BLoC/Cubit, Riverpod, GetX, SOLID Principles, Dependency Injection, Repository Pattern, Offline-First Architecture, Multi-role Architecture, Redux, Design Patterns (GoF), System Design (mobile)</dd></div>
         <div class="skill reveal"><dt>الخدمات الخلفية</dt><dd>RESTful APIs, GraphQL, WebSocket, Firebase, Firebase Realtime Database, Firebase Cloud Messaging (FCM), Supabase (Postgres, RPC, Realtime), Dio, Retrofit, HTTP, JSON Serialization, Cloud Firestore, Firebase Auth, AI / LLM Integration</dd></div>
@@ -721,13 +794,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
     <section id="education">
       <h2 class="reveal"><span class="idx">06</span>التعليم</h2>
       <div class="edu">
-        <div class="reveal">
+        <div class="reveal panel">
           <h3>بكالوريوس علوم الحاسب</h3>
           <p class="job-meta">جامعة طنطا · 2020 – 2024</p>
           <p class="muted">المعدل: 3.0 من 4.0. التركيز على تطوير تطبيقات الموبايل، وتطوير الويب، والبرمجة كائنية التوجه، وهياكل البيانات، والخوارزميات، ومبادئ SOLID.</p>
           <p class="muted" style="margin-top:.75rem"><span class="mono">اللغات:</span> العربية (اللغة الأم)، الإنجليزية (متقدم)</p>
         </div>
-        <div class="reveal">
+        <div class="reveal panel">
           <h3>الشهادات</h3>
           <p class="job-meta">Udemy</p>
           <ul>
