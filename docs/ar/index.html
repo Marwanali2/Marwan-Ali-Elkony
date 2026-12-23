@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مروان علي القوني · مطوّر Flutter</title>
 <meta name="description" content="مروان علي القوني، مطوّر Flutter في القاهرة، مصر. أكثر من 12 تطبيقًا منشورًا على Google Play وApp Store. يعمل حاليًا في Orbits IT.">
 <link rel="canonical" href="https://marwanali2.github.io/Marwan-Ali-Elkony/ar/">
@@ -411,6 +411,144 @@ h2 .idx{border-radius:999px;padding:.1rem .55rem}
 .poster{border-radius:0}
 dialog{border-radius:24px}
 .dlg-head{border-bottom-color:var(--line)}
+
+/* ===== v6: light glass, UX, motion ===== */
+:root{
+  --bg:#e9efed;--text:#121c1b;--muted:#4b5856;--line:rgba(18,28,27,.11);--accent:#0b6c64;--accent-soft:rgba(11,108,100,.09);
+  --bg-img:linear-gradient(165deg,#e4eeeb 0%,#f2ece4 48%,#e5ebf3 100%);
+  --b1:rgba(16,163,143,.42);--b2:rgba(255,160,98,.5);--b3:rgba(92,160,232,.42);--b4:rgba(16,163,143,.28);
+  --g-fill:linear-gradient(150deg,rgba(255,255,255,.78),rgba(255,255,255,.46));
+  --g-edge:linear-gradient(150deg,#fff 0%,rgba(255,255,255,.55) 38%,rgba(18,28,27,.09) 72%,rgba(255,255,255,.85) 100%);
+  --g-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(18,28,27,.04),0 1px 2px rgba(18,40,38,.06),0 18px 40px -20px rgba(18,70,64,.38);
+  --hi:rgba(255,255,255,.9);
+}
+:root[data-theme="dark"]{--bg-img:none;--b1:color-mix(in srgb,var(--accent) 55%,transparent);--b2:rgba(217,164,65,.36);--b3:color-mix(in srgb,var(--accent) 36%,transparent);--b4:rgba(120,150,190,.26)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg-img:none;--b1:color-mix(in srgb,var(--accent) 55%,transparent);--b2:rgba(217,164,65,.36);--b3:color-mix(in srgb,var(--accent) 36%,transparent);--b4:rgba(120,150,190,.26)}}
+.aura{background:var(--bg-img)}
+.aura .a1{background:radial-gradient(circle,var(--b1),transparent 62%)}
+.aura .a2{background:radial-gradient(circle,var(--b2),transparent 62%)}
+.aura .a3{background:radial-gradient(circle,var(--b3),transparent 62%)}
+.aura .a4{background:radial-gradient(circle,var(--b4),transparent 62%)}
+body::before{opacity:.55}
+.hero .stats{background:color-mix(in srgb,var(--text) 3%,transparent)}
+.tags span{background:var(--accent-soft)}
+
+/* type */
+h1{font-size:clamp(2rem,6.4vw,3.1rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.35rem,3.4vw,1.7rem);letter-spacing:-.02em}
+
+/* header entrance + sliding pill */
+header{animation:drop .8s var(--ease) both}
+@keyframes drop{from{opacity:0;translate:0 -18px}}
+header nav{position:relative}
+nav ul{gap:.15rem;padding-inline-end:.5rem}
+header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:relative;z-index:1}
+.nav-ind{position:absolute;top:50%;left:0;height:2rem;margin-top:-1rem;border-radius:999px;pointer-events:none;opacity:0;
+  background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent);
+  transition:transform .5s var(--ease),width .5s var(--ease),opacity .3s}
+@media (min-width:720px){header nav{mask-image:none;-webkit-mask-image:none}}
+.lang{display:inline-flex;gap:.35rem;padding:0 .8rem;font:600 .82rem var(--sans)}
+.lang .g{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+[dir="rtl"] .lang{font-family:var(--sans)}
+.theme.spin svg{animation:spin1 .6s var(--ease)}
+@keyframes spin1{from{rotate:-180deg;scale:.4;opacity:0}}
+
+/* theme switch: circular reveal */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:vt .65s var(--ease)}
+@keyframes vt{from{clip-path:circle(0 at var(--vx,90%) var(--vy,0))}to{clip-path:circle(150vmax at var(--vx,90%) var(--vy,0))}}
+
+/* avatar ring */
+.ava{position:relative;flex:none;display:grid;border-radius:50%;padding:3px;isolation:isolate}
+.ava::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;
+  background:conic-gradient(from 0deg,var(--accent),#e0a85a,transparent 45%,var(--accent) 70%,#e0a85a);animation:spin 7s linear infinite}
+.ava::after{content:"";position:absolute;inset:-6px;border-radius:50%;z-index:-2;background:inherit;filter:blur(10px);opacity:.5}
+@keyframes spin{to{rotate:360deg}}
+.avatar{border:3px solid color-mix(in srgb,var(--bg) 85%,transparent)}
+
+/* primary button shine + press */
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);translate:-130% 0;animation:shine 5s 1.8s ease-in-out infinite}
+@keyframes shine{0%{translate:-130% 0}28%,100%{translate:130% 0}}
+.btn:active,.soc:active,.chip:active,.copy:active,.tabbar a:active{scale:.95}
+.chip,.btn,.soc{transition:translate .25s var(--ease),scale .15s,border-color .2s,color .2s,background-color .25s}
+
+/* tech marquee */
+.marquee{margin:1.4rem 0 .2rem;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;width:max-content;gap:.6rem;animation:marq 38s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{flex:none;font:500 .8rem var(--mono);padding:.42rem .85rem;border-radius:999px;color:var(--muted);
+  background:var(--g-fill) padding-box,var(--g-edge) border-box;border:1px solid transparent;box-shadow:var(--g-shadow)}
+.track span::before{content:"";display:inline-block;width:.4rem;height:.4rem;border-radius:50%;background:var(--accent);margin-inline-end:.5rem;vertical-align:.1em;opacity:.8}
+@keyframes marq{to{transform:translateX(calc(-50% - .3rem))}}
+
+/* section reveals: line draws in, number pops */
+.js h2.reveal::after{transform:scaleX(0);transform-origin:left;transition:transform 1.1s .15s var(--ease)}
+[dir="rtl"].js h2.reveal::after,[dir="rtl"] .js h2.reveal::after{transform-origin:right}
+.js h2.reveal.in::after{transform:none}
+.js h2.reveal .idx{display:inline-block;scale:.5;opacity:0;transition:scale .6s .1s cubic-bezier(.3,1.6,.5,1),opacity .4s .1s}
+.js h2.reveal.in .idx{scale:1;opacity:1}
+.js .reveal{transform:translateY(26px) scale(.985)}
+.js .reveal.in{transform:none}
+
+/* experience timeline */
+.xp{position:relative}
+.xp::before{content:"";position:absolute;inset-inline-start:1.35rem;top:1.25rem;bottom:1.25rem;width:2px;border-radius:2px;z-index:0;
+  background:linear-gradient(180deg,var(--accent),#e0a85a);transform-origin:top;transform:scaleY(var(--tl,0))}
+@media (min-width:720px){.xp::before{inset-inline-start:1.75rem;top:1.6rem;bottom:1.6rem}}
+.job::before{z-index:1;transition:background-color .4s,border-color .4s,box-shadow .4s}
+.job.lit::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 20%,transparent)}
+.js .job li{opacity:0;translate:0 10px;transition:opacity .55s var(--ease),translate .55s var(--ease);transition-delay:calc(var(--i,0)*70ms + .15s)}
+.js .job.in li{opacity:1;translate:0 0}
+
+/* contact copy buttons */
+.ct-wrap{position:relative;display:grid;min-width:0}
+.ct-wrap .ct{padding-inline-end:3.6rem}
+.copy{position:absolute;inset-inline-end:.65rem;top:50%;margin-top:-19px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  color:var(--muted);cursor:pointer;z-index:3;transition:color .2s,scale .15s}
+.copy:hover{color:var(--accent)}
+.copy svg{grid-area:1/1;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s,scale .35s var(--ease)}
+.copy .c2{opacity:0;scale:.4}
+.copy.done{color:var(--ok)}
+.copy.done .c1{opacity:0;scale:.4}.copy.done .c2{opacity:1;scale:1}
+
+/* floating extras share the glass */
+.tabbar,.totop,.toast,.copy{background:var(--g-fill) padding-box,var(--g-edge) border-box;border:1px solid transparent;box-shadow:var(--g-shadow);
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+.totop{position:fixed;z-index:30;inset-inline-end:1.25rem;bottom:1.25rem;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--text);cursor:pointer;
+  opacity:0;translate:0 14px;pointer-events:none;transition:opacity .3s,translate .4s var(--ease),scale .15s}
+.totop.show{opacity:1;translate:0 0;pointer-events:auto}
+.totop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;z-index:40;left:50%;bottom:1.5rem;transform:translate(-50%,24px);opacity:0;pointer-events:none;padding:.6rem 1.1rem;border-radius:999px;
+  font-size:.88rem;font-weight:600;color:var(--text);transition:transform .45s var(--ease),opacity .3s;white-space:nowrap}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* mobile: iOS-style bottom tab bar instead of the cramped top nav */
+.tabbar{display:none}
+@media (max-width:719px){
+  header nav{display:none}
+  .tools{margin-inline-start:auto}
+  header .wrap{padding-inline:1rem .4rem}
+  .tabbar{position:fixed;z-index:30;left:.75rem;right:.75rem;bottom:calc(.7rem + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);
+    padding:.3rem;border-radius:999px;animation:tabIn .7s .5s var(--ease) both}
+  .tabbar a{display:grid;justify-items:center;gap:.05rem;padding:.42rem 0 .34rem;border-radius:999px;color:var(--muted);text-decoration:none;
+    font:600 .64rem var(--sans);transition:color .25s,background-color .3s,scale .15s}
+  .tabbar a.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+  .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:translate .3s var(--ease)}
+  .tabbar a.on svg{translate:0 -1px}
+  body{padding-bottom:5.6rem}
+  .totop{display:none}
+  .toast{bottom:calc(5.6rem + env(safe-area-inset-bottom))}
+  .ava{padding:2.5px}.avatar{width:78px;height:78px}
+}
+@keyframes tabIn{from{opacity:0;translate:0 140%}}
+
+@media (prefers-reduced-motion:reduce){
+  .js .job li{opacity:1;translate:none}
+  .js h2.reveal::after{transform:none}.js h2.reveal .idx{scale:1;opacity:1}
+  .track{animation:none;flex-wrap:wrap;width:auto}.marquee{mask-image:none;-webkit-mask-image:none}
+}
 </style>
 </head>
 <body>
@@ -430,6 +568,15 @@ dialog{border-radius:24px}
   <symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 9.5h5v5h-5zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></symbol>
   <symbol id="s-off" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.4a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".8"/></symbol>
   <symbol id="s-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.2 14.2a5 5 0 0 1 5 5"/></symbol>
+  <symbol id="t-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="t-bag" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></symbol>
+  <symbol id="t-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+  <symbol id="t-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+  <symbol id="t-chat" viewBox="0 0 24 24"><path d="M4 5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 17H9.5L5 20.5V17H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 5Z"/></symbol>
+  <symbol id="t-up" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
+  <symbol id="t-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="t-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="t-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></symbol>
 </svg>
 <div class="aura" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -449,7 +596,7 @@ dialog{border-radius:24px}
       </ul>
     </nav>
     <div class="tools">
-    <a class="lang" href="../" hreflang="en" lang="en" title="English">EN</a>
+    <a class="lang" href="../" hreflang="en" lang="en" title="English"><svg class="g" aria-hidden="true"><use href="#t-globe"/></svg><span>EN</span></a>
     <button class="theme" type="button" id="theme" aria-label="تبديل المظهر" title="تبديل المظهر">
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -463,7 +610,7 @@ dialog{border-radius:24px}
 
     <div class="hero panel" id="top">
       <div class="hero-top fx">
-        <img class="avatar" src="../marwan-photo.jpg" alt="مروان علي القوني" width="92" height="92" decoding="async">
+        <span class="ava"><img class="avatar" src="../marwan-photo.jpg" alt="مروان علي القوني" width="92" height="92" decoding="async"></span>
         <div>
           <h1>مروان علي القوني</h1>
           <p class="role"><b>مطوّر Flutter</b> · القاهرة، مصر</p>
@@ -498,6 +645,7 @@ dialog{border-radius:24px}
         <div class="stat"><b data-count="100" data-suffix="%">100%</b><span>رضا العملاء</span></div>
       </div>
     </div>
+    <div class="marquee" aria-hidden="true" dir="ltr"><div class="track"><span>Flutter</span><span>Dart</span><span>BLoC / Cubit</span><span>Clean Architecture</span><span>Firebase</span><span>Google Maps</span><span>WebSocket</span><span>TensorFlow Lite</span><span>Kotlin</span><span>REST APIs</span><span>Paymob</span><span>Zoom SDK</span><span>CI/CD</span><span>Offline-first</span><span>Flutter</span><span>Dart</span><span>BLoC / Cubit</span><span>Clean Architecture</span><span>Firebase</span><span>Google Maps</span><span>WebSocket</span><span>TensorFlow Lite</span><span>Kotlin</span><span>REST APIs</span><span>Paymob</span><span>Zoom SDK</span><span>CI/CD</span><span>Offline-first</span></div></div>
 
     <section id="about" class="about">
       <h2 class="reveal"><span class="idx">01</span>نبذة عني</h2>
@@ -519,7 +667,7 @@ dialog{border-radius:24px}
     <section id="experience">
       <h2 class="reveal"><span class="idx">03</span>الخبرات</h2>
 
-      <div class="panel">
+      <div class="panel xp">
       <div class="job current reveal">
         <h3>مطوّر Flutter · Orbits IT</h3>
         <p class="job-meta">السعودية (عن بُعد) · فبراير 2026 – حتى الآن</p>
@@ -818,10 +966,10 @@ dialog{border-radius:24px}
       <div class="contact">
         <a class="ct wa reveal" href="https://wa.me/201125727329" target="_blank" rel="noopener">
           <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></span><span><span class="k">واتساب</span><span class="v" dir="ltr">+20 112 572 7329</span></span></a>
-        <a class="ct reveal" href="mailto:marwan.ali.elkony@gmail.com">
-          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><span><span class="k">البريد الإلكتروني</span><span class="v" dir="ltr">marwan.ali.elkony@gmail.com</span></span></a>
-        <a class="ct reveal" href="tel:+201125727329">
-          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span><span class="k">الهاتف</span><span class="v" dir="ltr">+20 112 572 7329</span></span></a>
+        <div class="ct-wrap reveal"><a class="ct" href="mailto:marwan.ali.elkony@gmail.com">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><span><span class="k">البريد الإلكتروني</span><span class="v" dir="ltr">marwan.ali.elkony@gmail.com</span></span></a><button class="copy" type="button" data-copy="marwan.ali.elkony@gmail.com" aria-label="نسخ البريد الإلكتروني" title="نسخ"><svg class="c1" aria-hidden="true"><use href="#t-copy"/></svg><svg class="c2" aria-hidden="true"><use href="#t-check"/></svg></button></div>
+        <div class="ct-wrap reveal"><a class="ct" href="tel:+201125727329">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span><span class="k">الهاتف</span><span class="v" dir="ltr">+20 112 572 7329</span></span></a><button class="copy" type="button" data-copy="+201125727329" aria-label="نسخ رقم الهاتف" title="نسخ"><svg class="c1" aria-hidden="true"><use href="#t-copy"/></svg><svg class="c2" aria-hidden="true"><use href="#t-check"/></svg></button></div>
         <a class="ct reveal" href="https://www.linkedin.com/in/marwan-ali-elkony/" target="_blank" rel="noopener">
           <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-in"/></svg></span><span><span class="k">LinkedIn</span><span class="v" dir="ltr">linkedin.com/in/marwan-ali-elkony</span></span></a>
         <a class="ct reveal" href="https://github.com/Marwanali2" target="_blank" rel="noopener">
@@ -849,6 +997,16 @@ dialog{border-radius:24px}
   </div>
   <iframe title="معاينة السيرة الذاتية" data-src="https://drive.google.com/file/d/1nLEO0pYo6rtJ3mXihuSFB3Ihai41IJLf/preview"></iframe>
 </dialog>
+
+<nav class="tabbar" aria-label="تنقّل سريع">
+  <a href="#about"><svg aria-hidden="true"><use href="#t-user"/></svg><span class="tl">نبذة</span></a>
+  <a href="#experience"><svg aria-hidden="true"><use href="#t-bag"/></svg><span class="tl">الخبرات</span></a>
+  <a href="#projects"><svg aria-hidden="true"><use href="#t-grid"/></svg><span class="tl">المشاريع</span></a>
+  <a href="#skills"><svg aria-hidden="true"><use href="#t-code"/></svg><span class="tl">المهارات</span></a>
+  <a href="#contact"><svg aria-hidden="true"><use href="#t-chat"/></svg><span class="tl">تواصل</span></a>
+</nav>
+<button class="totop" type="button" aria-label="العودة إلى الأعلى"><svg aria-hidden="true"><use href="#t-up"/></svg></button>
+<div class="toast" role="status" aria-live="polite"></div>
 
 <footer>
   <div class="wrap">
@@ -903,9 +1061,9 @@ dialog{border-radius:24px}
   }
 
   // Highlight the nav link of the section on screen
-  const links = [...document.querySelectorAll('nav a')];
+  const links = [...document.querySelectorAll('nav a')]; let curSec = '';
   const no = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id));
+    if (e.isIntersecting) { curSec = e.target.id; links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id)); moveInd(); }
   }), { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('section[id]').forEach((s) => no.observe(s));
 
@@ -916,8 +1074,14 @@ dialog{border-radius:24px}
   const paint = () => document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.content = cur() === 'dark' ? '#121211' : '#fafaf9');
   tbtn.addEventListener('click', () => {
     const next = cur() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next; paint();
+    const apply = () => { root.dataset.theme = next; paint(); };
     try { localStorage.setItem('theme', next); } catch (e) {}
+    tbtn.classList.remove('spin'); void tbtn.offsetWidth; tbtn.classList.add('spin');
+    if (document.startViewTransition && !still) {
+      const r = tbtn.getBoundingClientRect();
+      root.style.setProperty('--vx', r.left + r.width / 2 + 'px'); root.style.setProperty('--vy', r.top + r.height / 2 + 'px');
+      document.startViewTransition(apply);
+    } else apply();
   });
   sysDark.addEventListener('change', paint); paint();
 
@@ -994,12 +1158,60 @@ dialog{border-radius:24px}
     hero.addEventListener('pointerleave', () => { av.style.transform = ''; });
   }
 
+
+  // ---- UX extras ----
+  const isAr = root.lang === 'ar';
+  // sliding pill behind the active header link
+  const hnav = document.querySelector('header nav'), ind = document.createElement('span');
+  ind.className = 'nav-ind'; ind.setAttribute('aria-hidden', 'true'); hnav.appendChild(ind);
+  function moveInd() {
+    const a = hnav.querySelector('a.on');
+    if (!a) { ind.style.opacity = 0; return; }
+    ind.style.opacity = 1; ind.style.width = a.offsetWidth + 'px'; ind.style.transform = `translateX(${a.offsetLeft - hnav.scrollLeft}px)`;
+  }
+  addEventListener('resize', moveInd);
+
+  // experience timeline fills while scrolling, dots light up
+  const xp = document.querySelector('.xp'), jobs = [...document.querySelectorAll('.job')];
+  jobs.forEach((j) => j.querySelectorAll('li').forEach((li, k) => li.style.setProperty('--i', k)));
+  const totop = document.querySelector('.totop');
+  function onScroll2() {
+    if (xp) {
+      const r = xp.getBoundingClientRect(), line = innerHeight * 0.62;
+      xp.style.setProperty('--tl', Math.max(0, Math.min(1, (line - r.top) / r.height)).toFixed(3));
+      jobs.forEach((j) => j.classList.toggle('lit', j.getBoundingClientRect().top < line));
+    }
+    totop.classList.toggle('show', scrollY > innerHeight * 1.2);
+  }
+  totop.addEventListener('click', () => scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }));
+  onScroll2();
+
+  // stagger cards in grids
+  document.querySelectorAll('.svc-item.reveal').forEach((el, k) => el.style.transitionDelay = (k % 3) * 80 + 'ms');
+  document.querySelectorAll('.contact > .reveal').forEach((el, k) => el.style.transitionDelay = (k % 2) * 70 + 'ms');
+  document.querySelectorAll('.skill.reveal').forEach((el, k) => el.style.transitionDelay = (k % 4) * 50 + 'ms');
+
+  // copy email / phone
+  const toast = document.querySelector('.toast'); let tt;
+  const say = (m) => { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 1800); };
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const v = b.dataset.copy;
+    try { await navigator.clipboard.writeText(v); }
+    catch (e) { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1600);
+    say((isAr ? 'تم النسخ: ' : 'Copied: ') + v);
+  }));
+
+  // language switch keeps you on the same section
+  const lang = document.querySelector('.lang');
+  lang.addEventListener('click', () => { const base = lang.getAttribute('href').split('#')[0]; lang.href = curSec ? base + '#' + curSec : base; });
+
   // Header: shadow and reading progress
   const hdr = document.querySelector('header'); let tick = false;
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     hdr.style.setProperty('--p', max > 0 ? Math.min(scrollY / max, 1) : 0);
-    hdr.classList.toggle('scrolled', scrollY > 8); tick = false;
+    hdr.classList.toggle('scrolled', scrollY > 8); tick = false; onScroll2();
   };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
