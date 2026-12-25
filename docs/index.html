@@ -545,6 +545,41 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
   .js h2.reveal::after{transform:none}.js h2.reveal .idx{scale:1;opacity:1}
   .track{animation:none;flex-wrap:wrap;width:auto}.marquee{mask-image:none;-webkit-mask-image:none}
 }
+
+/* ===== v7: dark contrast, contact form ===== */
+:root[data-theme="dark"]{--muted:#c3bfb6;--g-fill:linear-gradient(150deg,rgba(62,62,58,.52),rgba(26,26,24,.46))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--muted:#c3bfb6;--g-fill:linear-gradient(150deg,rgba(62,62,58,.52),rgba(26,26,24,.46))}}
+.job ul,.card p,.svc-item p,.skill dd,.about p{color:color-mix(in srgb,var(--text) 84%,var(--bg))}
+.job-meta{color:color-mix(in srgb,var(--accent) 75%,var(--text))}
+::selection{background:color-mix(in srgb,var(--accent) 35%,transparent);color:var(--text)}
+
+.cform{margin-bottom:1rem}
+.cform-head{display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem}
+.cform-head .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 1px 0 var(--hi)}
+.cform-head svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.cform-t{display:block;font-size:1.08rem}
+.cform-s{display:block;color:var(--muted);font-size:.9rem}
+.fields{display:grid;gap:.85rem}
+@media (min-width:640px){.fields{grid-template-columns:1fr 1fr}.f.full{grid-column:1/-1}}
+.f{display:grid;gap:.35rem;position:relative}
+.f .lb{font-size:.82rem;font-weight:600}
+.f em{font-style:normal;font-weight:400;color:var(--muted)}
+.f input,.f textarea{width:100%;font:inherit;font-size:16px;color:var(--text);padding:.75rem .95rem;border-radius:14px;resize:vertical;min-height:2.9rem;
+  background:color-mix(in srgb,var(--text) 5%,transparent);border:1px solid var(--line);box-shadow:inset 0 1px 2px rgba(0,0,0,.08);
+  transition:border-color .2s,box-shadow .25s,background-color .25s}
+.f textarea{min-height:8.5rem;padding-bottom:1.6rem}
+.f input::placeholder,.f textarea::placeholder{color:color-mix(in srgb,var(--muted) 75%,transparent)}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--accent);background:color-mix(in srgb,var(--text) 3%,transparent);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.f .bad{border-color:#d9534f;box-shadow:0 0 0 4px rgba(217,83,79,.15)}
+.count{position:absolute;inset-inline-end:.8rem;bottom:.55rem;font:500 .72rem var(--mono);color:var(--muted);font-style:normal;pointer-events:none}
+.cform-err{margin-top:.8rem;color:#e06b66;font-size:.88rem;font-weight:600}
+.cform-btns{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.1rem}
+.cform-btns .btn{flex:1 1 12rem;justify-content:center}
+.wa-btn{color:#fff;background:linear-gradient(150deg,#2fcf74,#1c9e55) padding-box,var(--g-edge) border-box}
+.wa-btn:hover{border-color:transparent}
+.cform.shake{animation:shake .45s}
+@keyframes shake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
 </style>
 </head>
 <body>
@@ -957,8 +992,21 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
     </section>
 
     <section id="contact">
-      <h2 class="reveal"><span class="idx">07</span>Contact</h2>
+      <h2 class="reveal"><span class="idx">07</span>Contact me</h2>
       <p class="contact-note reveal">Available for remote, hybrid and on-site roles, and open to relocating for the right opportunity.</p>
+      <form class="panel cform reveal" id="cform" novalidate data-hi="Hi Marwan, I'm {name}." data-reply="Reply to: {c}" data-subj="Portfolio message from {name}" data-err="Please add your name and a message." data-ok-wa="Opening WhatsApp…" data-ok-mail="Opening your email app…">
+        <div class="cform-head"><span class="ico"><svg class="i" aria-hidden="true"><use href="#t-chat"/></svg></span><span><b class="cform-t">Send me a message</b><span class="cform-s">Write it here, then send it on WhatsApp or by email. Your app opens with the message ready.</span></span></div>
+        <div class="fields">
+          <label class="f"><span class="lb">Your name</span><input name="name" type="text" required autocomplete="name" maxlength="80" placeholder="Your full name"></label>
+          <label class="f"><span class="lb">Email or phone <em>(optional)</em></span><input name="contact" type="text" autocomplete="email" maxlength="120" placeholder="So I can reply to you"></label>
+          <label class="f full"><span class="lb">Message</span><textarea name="msg" required rows="5" maxlength="1500" placeholder="Tell me about the project or the role…"></textarea><i class="count" dir="ltr" aria-hidden="true">0 / 1500</i></label>
+        </div>
+        <p class="cform-err" role="alert" hidden></p>
+        <div class="cform-btns">
+          <button class="btn wa-btn" type="submit" value="wa"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp</button>
+          <button class="btn btn-primary" type="submit" value="mail"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Send by email</button>
+        </div>
+      </form>
       <div class="contact">
         <a class="ct wa reveal" href="https://wa.me/201125727329" target="_blank" rel="noopener">
           <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></span><span><span class="k">WhatsApp</span><span class="v">+20 112 572 7329</span></span></a>
@@ -1057,11 +1105,23 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
   }
 
   // Highlight the nav link of the section on screen
-  const links = [...document.querySelectorAll('nav a')]; let curSec = '';
-  const no = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { curSec = e.target.id; links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id)); moveInd(); }
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('section[id]').forEach((s) => no.observe(s));
+  const links = [...document.querySelectorAll('nav a')]; let curSec = '', forced = '', settle;
+  const secs = [document.getElementById('top'), ...document.querySelectorAll('section[id]')];
+  const setActive = (id) => {
+    if (id === curSec) return;
+    curSec = id; links.forEach((a) => a.classList.toggle('on', a.hash === '#' + id)); moveInd();
+  };
+  function spy() {
+    if (forced) return setActive(forced);
+    const y = Math.min(innerHeight * 0.32, 260); let id = 'top';
+    secs.forEach((el) => { if (el.getBoundingClientRect().top <= y) id = el.id; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = secs[secs.length - 1].id;
+    setActive(id);
+  }
+  // a clicked link stays active while the page scrolls to it
+  links.forEach((a) => a.addEventListener('click', () => { forced = a.hash.slice(1); setActive(forced); }));
+  addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { forced = ''; }, 180); }, { passive: true });
+  ['wheel', 'touchstart', 'keydown'].forEach((t) => addEventListener(t, () => { forced = ''; }, { passive: true }));
 
   // Theme toggle: remembers the choice, otherwise follows the device
   const root = document.documentElement, tbtn = document.getElementById('theme');
@@ -1166,6 +1226,7 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
     ind.style.opacity = 1; ind.style.width = a.offsetWidth + 'px'; ind.style.transform = `translateX(${a.offsetLeft - hnav.scrollLeft}px)`;
   }
   addEventListener('resize', moveInd);
+  addEventListener('load', moveInd);
 
   // experience timeline fills while scrolling, dots light up
   const xp = document.querySelector('.xp'), jobs = [...document.querySelectorAll('.job')];
@@ -1200,14 +1261,42 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
 
   // language switch keeps you on the same section
   const lang = document.querySelector('.lang');
-  lang.addEventListener('click', () => { const base = lang.getAttribute('href').split('#')[0]; lang.href = curSec ? base + '#' + curSec : base; });
+  lang.addEventListener('click', () => { const base = lang.getAttribute('href').split('#')[0]; lang.href = curSec && curSec !== 'top' ? base + '#' + curSec : base; });
+
+  // contact form: builds the message and opens WhatsApp or the mail app
+  const cf = document.getElementById('cform');
+  if (cf) {
+    const err = cf.querySelector('.cform-err'), cnt = cf.querySelector('.count'), ta = cf.elements.msg;
+    ta.addEventListener('input', () => { cnt.textContent = ta.value.length + ' / 1500'; });
+    cf.addEventListener('input', (e) => { e.target.classList.remove('bad'); err.hidden = true; });
+    cf.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = cf.elements.name.value.trim(), c = cf.elements.contact.value.trim(), msg = ta.value.trim();
+      const miss = [!name && cf.elements.name, !msg && ta].filter(Boolean);
+      if (miss.length) {
+        miss.forEach((m) => m.classList.add('bad')); miss[0].focus();
+        err.textContent = cf.dataset.err; err.hidden = false;
+        cf.classList.remove('shake'); void cf.offsetWidth; cf.classList.add('shake'); return;
+      }
+      cf.querySelectorAll('.bad').forEach((m) => m.classList.remove('bad')); err.hidden = true;
+      const fill = (t) => t.replace('{name}', name).replace('{c}', c);
+      const text = fill(cf.dataset.hi) + '\n\n' + msg + (c ? '\n\n' + fill(cf.dataset.reply) : '');
+      if ((e.submitter && e.submitter.value) === 'mail') {
+        location.href = 'mailto:marwan.ali.elkony@gmail.com?subject=' + encodeURIComponent(fill(cf.dataset.subj)) + '&body=' + encodeURIComponent(text);
+        say(cf.dataset.okMail);
+      } else {
+        window.open('https://wa.me/201125727329?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        say(cf.dataset.okWa);
+      }
+    });
+  }
 
   // Header: shadow and reading progress
   const hdr = document.querySelector('header'); let tick = false;
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     hdr.style.setProperty('--p', max > 0 ? Math.min(scrollY / max, 1) : 0);
-    hdr.classList.toggle('scrolled', scrollY > 8); tick = false; onScroll2();
+    hdr.classList.toggle('scrolled', scrollY > 8); tick = false; onScroll2(); spy();
   };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
