@@ -585,41 +585,77 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
 .cform.shake{animation:shake .45s}
 @keyframes shake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
 
-
-/* ===== v9: 3D globe hero ===== */
+/* ===== v8: 3D phone hero ===== */
 .hero-main{min-width:0}
 @media (min-width:880px){
-  .hero.panel{display:grid;grid-template-columns:minmax(0,1fr) 330px;column-gap:1.5rem;align-items:center}
+  .hero.panel{display:grid;grid-template-columns:minmax(0,1fr) 270px;column-gap:1.75rem;align-items:center}
   .hero .stats{grid-column:1/-1}
   .hero h1{font-size:clamp(2rem,4.2vw,2.9rem)}
 }
-@media (min-width:1120px){.hero.panel{margin-inline:-4.5rem;padding-inline:2.75rem;grid-template-columns:minmax(0,1fr) 400px}}
-.globe-stage{position:relative;width:100%;max-width:400px;aspect-ratio:1/1;margin:1rem auto 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;
-  cursor:grab;-webkit-tap-highlight-color:transparent}
-.globe-stage.drag{cursor:grabbing}
-@media (min-width:880px){.globe-stage{margin:0}}
-.gl{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
-.orbit{position:absolute;inset:0;pointer-events:none}
-.orb{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;padding:0;border:0;border-radius:11px;background:#fff;cursor:pointer;
-  box-shadow:0 6px 16px rgba(0,0,0,.35),0 0 0 1.5px rgba(255,255,255,.7);transition:opacity .25s,box-shadow .2s;will-change:transform}
-.orb{--o:36px}
-@media (max-width:879px){.orb{width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:9px}}
-.orb img{width:100%;height:100%;border-radius:inherit;display:block}
-.orb:hover,.orb:focus-visible{box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 0 2px var(--accent);outline:none}
-.gl-tag,.orb-tip{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:.4rem;padding:.32rem .65rem;border-radius:999px;white-space:nowrap;
-  font:600 .72rem var(--sans);color:var(--text);pointer-events:none;
-  background:var(--g-fill) padding-box,var(--g-edge) border-box;border:1px solid transparent;box-shadow:var(--g-shadow)}
-.gl-tag{z-index:3;opacity:0;transition:opacity .35s}
-.gl-tag i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
-.t-ksa i{background:#e0a85a;box-shadow:0 0 0 3px rgba(224,168,90,.28)}
-.orb-tip{z-index:5;border-radius:10px;opacity:0;transition:opacity .2s}
-.orb-tip.show{opacity:1}
-.ph-hint{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:center;align-items:center;gap:.4rem;font:500 .72rem var(--mono);color:var(--muted);
+.stage{--w:220px;--h:452px;--r:44px;position:relative;height:calc(var(--h) + 84px);width:100%;max-width:340px;margin:.5rem auto 0;
+  perspective:1200px;perspective-origin:50% 42%;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+@media (min-width:880px){.stage{margin:0}}
+@media (max-width:879px){.stage{--w:196px;--h:404px;--r:39px;margin-top:1.25rem}}
+.ph{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);transform-style:preserve-3d;
+  transform:rotateY(-16deg) rotateX(5deg);cursor:grab;will-change:transform}
+.ph.drag{cursor:grabbing}
+.ph-front,.ph-back,.ph-edge{position:absolute;inset:0;border-radius:var(--r)}
+.ph-edge{transform:translateZ(var(--z));background:linear-gradient(90deg,#3b4145,#8d969c 16%,#596065 50%,#9ba4aa 84%,#3b4145)}
+.ph-edge.btns::before{content:"";position:absolute;left:-2.5px;top:20%;width:3px;height:8%;border-radius:2px;background:#737b80;box-shadow:0 calc(var(--h)*.105) 0 #737b80}
+.ph-edge.btns::after{content:"";position:absolute;right:-2.5px;top:26%;width:3px;height:12%;border-radius:2px;background:#737b80}
+.ph-front{backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:3px;
+  background:linear-gradient(145deg,#e6eaec,#8b939a 26%,#40464a 55%,#bac2c7 84%,#6c7479)}
+.ph-bezel{height:100%;border-radius:calc(var(--r) - 3px);background:#0a0a0b;padding:7px}
+.ph-screen{position:relative;height:100%;border-radius:calc(var(--r) - 10px);overflow:hidden;background:#101112;isolation:isolate}
+.ph-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08) translateY(12px);
+  transition:opacity .7s var(--ease),transform 1s var(--ease)}
+.ph-screen img.on{opacity:1;transform:none}
+.ph-island{position:absolute;z-index:3;top:9px;left:50%;width:34%;height:20px;transform:translateX(-50%);border-radius:20px;background:#000}
+.ph-glare{position:absolute;inset:0 -40%;z-index:4;pointer-events:none;transform:translateX(var(--gx,0px));
+  background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.2) 44%,rgba(255,255,255,.05) 51%,transparent 58%)}
+.ph-back{transform:translateZ(-9px) rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;
+  background:radial-gradient(120% 80% at 30% 10%,#5d6468,#2c3135 60%,#1c2023);box-shadow:inset 0 0 0 3px #80898e}
+.cam{position:absolute;top:14px;left:14px;width:42%;aspect-ratio:1;border-radius:26%;background:rgba(255,255,255,.07);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 4px 10px rgba(0,0,0,.4)}
+.cam i{position:absolute;width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#4c6f90,#0a0e13 55%);box-shadow:0 0 0 3px #2a2f33,0 0 0 4px #5f686d}
+.cam i:nth-child(1){top:10%;left:10%}.cam i:nth-child(2){bottom:10%;left:10%}.cam i:nth-child(3){top:31%;right:9%}
+.ph-logo{font:700 1rem var(--mono);color:rgba(255,255,255,.5)}
+.ph-chip{position:absolute;z-index:5;display:flex;align-items:center;gap:.6rem;padding:.55rem .85rem .55rem .55rem;border-radius:16px;text-decoration:none;color:var(--text);white-space:nowrap;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--bg) 70%,#fff 12%),color-mix(in srgb,var(--bg) 82%,transparent)) padding-box,var(--g-edge) border-box;
+  border:1px solid transparent;box-shadow:var(--g-shadow),0 18px 34px -14px rgba(0,0,0,.5);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ph-chip.c1{left:-70px;bottom:20%;transform:translateZ(70px);transition:scale .2s}
+.ph-chip.c1:hover{scale:1.04}
+.ph-chip.c2{right:-48px;top:12%;transform:translateZ(46px);flex-direction:column;align-items:flex-start;gap:0;padding:.5rem .9rem}
+.ph-chip img{width:34px;height:34px;border-radius:10px;flex:none;background:#fff}
+.ph-chip .cap b{display:block;font-size:.86rem;line-height:1.25;max-width:11rem;overflow:hidden;text-overflow:ellipsis}
+.ph-chip .cap small{display:block;font:500 .7rem var(--mono);color:var(--muted)}
+.c1 .cap,.c1 img{transition:opacity .25s,transform .4s var(--ease)}
+.c1.swap .cap,.c1.swap img{opacity:0;transform:translateY(6px)}
+.c2 b{font:700 1.25rem var(--mono);color:var(--accent);line-height:1.1}
+.c2 .cl{font-size:.72rem;color:var(--muted)}
+.ph-glow{position:absolute;left:50%;top:50%;width:320px;height:320px;margin:-190px 0 0 -160px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 48%,transparent),transparent 66%);filter:blur(8px);animation:glowPulse 6s ease-in-out infinite}
+@keyframes glowPulse{50%{opacity:.55;scale:.9}}
+.ph-ring{position:absolute;left:50%;top:calc(50% + var(--h)/2 - 125px);width:250px;height:250px;margin-left:-125px;border-radius:50%;pointer-events:none;
+  border:1.5px solid color-mix(in srgb,var(--accent) 60%,transparent);
+  box-shadow:0 0 34px color-mix(in srgb,var(--accent) 30%,transparent),inset 0 0 30px color-mix(in srgb,var(--accent) 22%,transparent);
+  transform:rotateX(78deg);animation:ringSpin 9s linear infinite}
+.ph-ring::before,.ph-ring::after{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px 3px var(--accent)}
+.ph-ring::after{top:auto;bottom:-4px;width:7px;height:7px;background:#e0a85a;box-shadow:0 0 12px 2px #e0a85a}
+@keyframes ringSpin{to{transform:rotateX(78deg) rotateZ(360deg)}}
+.ph-shadow{position:absolute;left:50%;top:calc(50% + var(--h)/2 - 4px);width:170px;height:22px;margin-left:-85px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(3px)}
+.ph-dots{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:5px;z-index:6}
+.ph-dots button{width:7px;height:19px;padding:6px 0;border:0;border-radius:99px;background:color-mix(in srgb,var(--text) 28%,transparent);background-clip:content-box;
+  cursor:pointer;transition:width .4s var(--ease),background-color .3s}
+.ph-dots button.on{width:22px;background-color:var(--accent)}
+.ph-hint{position:absolute;left:0;right:0;top:4px;display:flex;justify-content:center;align-items:center;gap:.4rem;font:500 .72rem var(--mono);color:var(--muted);
   pointer-events:none;transition:opacity .6s;animation:hintIn .6s 2.4s both}
 .ph-hint svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ph-hint.gone{opacity:0}
 @keyframes hintIn{from{opacity:0;translate:0 6px}}
 .card.flash{box-shadow:var(--g-shadow),0 0 0 2px var(--accent),0 0 46px color-mix(in srgb,var(--accent) 40%,transparent)}
+@media (max-width:420px){.ph-chip.c1{left:-34px}.ph-chip.c2{right:-26px}}
 </style>
 </head>
 <body>
@@ -711,13 +747,19 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
       </div>
 
       </div>
-      <div class="globe-stage fx" style="animation-delay:.25s" role="group" aria-label="أين أعمل، والتطبيقات التي أطلقتها" dir="ltr">
-        <canvas class="gl" aria-hidden="true"></canvas>
-        <span class="gl-tag t-cai" aria-hidden="true"><i></i>القاهرة، مصر</span>
-        <span class="gl-tag t-ksa" aria-hidden="true"><i></i>Orbits IT · السعودية</span>
-        <div class="orbit"></div>
-        <span class="orb-tip" aria-hidden="true"></span>
-        <p class="ph-hint" aria-hidden="true"><svg aria-hidden="true"><use href="#t-spin"/></svg><span>اسحب لتدوير الكرة</span></p>
+      <div class="stage fx" style="animation-delay:.25s" role="group" aria-label="لقطات من التطبيقات" dir="ltr">
+        <i class="ph-glow" aria-hidden="true"></i>
+        <i class="ph-ring" aria-hidden="true"></i>
+        <i class="ph-shadow" aria-hidden="true"></i>
+        <p class="ph-hint" aria-hidden="true"><svg aria-hidden="true"><use href="#t-spin"/></svg><span>اسحب لتدوير الهاتف</span></p>
+        <div class="ph" id="phone">
+          <i class="ph-edge" style="--z:-1px"></i><i class="ph-edge" style="--z:-2px"></i><i class="ph-edge" style="--z:-3px"></i><i class="ph-edge" style="--z:-4px"></i><i class="ph-edge btns" style="--z:-5px"></i><i class="ph-edge" style="--z:-6px"></i><i class="ph-edge" style="--z:-7px"></i><i class="ph-edge" style="--z:-8px"></i>
+          <div class="ph-back" aria-hidden="true"><div class="cam"><i></i><i></i><i></i></div><span class="ph-logo">~/marwan</span></div>
+          <div class="ph-front"><div class="ph-bezel"><div class="ph-screen"><img class="on" src="../img/ertqaa.jpg" alt="ارتقاء مكة" width="320" height="694" decoding="async"><i class="ph-island"></i><i class="ph-glare"></i></div></div></div>
+          <a class="ph-chip c1" href="#projects"><img src="../img/ertqaa-icon.png" alt="" width="34" height="34"><span class="cap" dir="auto"><b>ارتقاء مكة</b><small>Orbits IT</small></span></a>
+          <div class="ph-chip c2" dir="auto"><b>12+</b><span class="cl">تطبيق منشور</span></div>
+        </div>
+        <div class="ph-dots"></div>
       </div>
 
       <div class="stats fx" style="animation-delay:.45s" aria-label="أبرز الأرقام">
@@ -1343,151 +1385,93 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
     });
   }
 
-  // 3D globe: dotted land, Cairo to Saudi Arabia arc, app icons in orbit
-  const gStage = document.querySelector('.globe-stage');
-  if (gStage) {
-    const cv = gStage.querySelector('canvas'), ctx = cv.getContext('2d'), orbitEl = gStage.querySelector('.orbit'), tip = gStage.querySelector('.orb-tip');
-    const tagC = gStage.querySelector('.t-cai'), tagK = gStage.querySelector('.t-ksa'), hint = gStage.querySelector('.ph-hint');
-    const D = Math.PI / 180, TAU = Math.PI * 2;
-    const LAND = 'AfwAAADfEBAAET8AAAAATHwAQ4gAEQfgAh8AABZx+AAj/mAcBrj4AwH//wH/wyPgD4////8//+c8AP37///6///3HDA//////8P//4QYAHf/////+H//8MDAA9/////+YDD/+DQAADn/////1AAAf/g8AAEI/////8GACAf/4+AACEf/////gwAAB//9/AACj//////+DAAAA//9/AAC3///////wQAAAH///6AAAf///////wAAAAA///84AAP////////gAAAAAf///AAAA////////+AAAAAAf//+gAAAffj//////gAAAAAB///wAAAH1vB//////zAAAAAAf//+AAAAfDez/////+AAAAAAAP//+AAAAHgC//////9wQAAAAAAf//8AAAAHgzf/////+MIAAAAAAD///gAAAAJ8AH/////+IwAAAAAAA///gAAAAH+AB//////woAAAAAAAB//8AAAAAf/ED//////wAAAAAAAAAP/+AAAAAH//////////AAAAAAAAAAf4EAAAAAP//+/v/////gAAAAAAAAAL8BAAAAAH///7+/////8AAAAAAAAAAX4AAAAAAP///7+Sf///4AAAAAAAAAAA8AAAAAAD////P/B////QAAAAAAAAAAB4AgAAAAP////f/B/x/4AAAAAAAAAAAB8QAAAAAH////n/AP4fkAAAAAAAAAAAAH8CAAAAA////+f4A+B+AQAAAAAAAAAAAC4AAAAAB////+fAB4C/AgAAAAAAAAAAAAfAAAAAA/////vAAcAPwIAAAAAAAAAAAAAwAAAAAP////+AADgBeAAAAAAAAAAAAAACDwAAAAf////7gAMABwGAAAAAAAAAAAAACv+AAAAf/////AAKAIAAAAAAAAAAAAAAAAf/AAAAf////+AACAAADAAAAAAAAAAAAAAP/4AAAHx///+AAAASAwAAAAAAAAAAAAAAH//AAAAAH///AAAACgYAAAAAAAAAAAAAAD//wAAAAB///gAAAAcPAAAAAAAAAAAAAAB//8AAAAAf//wAAAAHHgAAAAAAAAAAAAAAf//4AAAAH//4AAAAAx7BoAAAAAAAAAAAAH///4AAAA//8AAAAAGCyvwAAAAAAAAAAAB////AAAAP/+AAAAABAEA8wAAAAAAAAAAA////gAAAH//AAAAAAcAA+CAAAAAAAAAAAf///gAAAH//AAAAAAAgAZAgAAAAAAAAAAf//+AAAAP/+AAAAAAAAAAAAAAAAAAAAAB///wAAAA//wAAAAAAAHkAAAAAAAAAAAAP//8AAAAP/+EAAAAAAFxgAAAAAAAAAAAB//+AAAAP/+OAAAAAAP5wAAAAAAAAAAAA//8AAAAf/44AAAAAA//AAAAAAAAAAAAH//gAAAB/8GAAAAAAf/4AAAAAAAAAAAB//wAAAA/+HAAAAAB//8AgAAAAAAAAAD/+AAAAB/8MAAAAAP//4AAAAAAAAAAAf/AAAAAP+BAAAAAD//+AAAAAAAAAAAf/AAAAAP8AAAAAAP//8AAAAAAAAAAD/4AAAAB/AAAAAAD//+AAAAAAAAAAD/wAAAAD+AAAAAAH//4AAAAAAAAAAf8AAAAAfAAAAAAB8f8AAAAAAAAAAf4AAAAAgAAAAAAMBfgAAAAAAAAAP4AAAAAAAAAAAAAAPgBAAAAAAAAfwAAAAAAAAAAAAABwAAAAAAAAAPAAAAAAAAAAAAAAAABgAAAAAADwAAAAAAAAAAAAABgBAAAAAAAHgAAAAAAAAAAAAAIAgAAAAAAHgAAAAAAAAAAAAAAMAAAAAABwAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA', ROWS = [31,37,44,50,56,62,68,74,79,85,91,96,102,107,112,118,123,127,132,137,141,146,150,154,158,162,165,169,172,175,178,181,184,186,188,190,192,194,195,196,198,198,199,200,200,200,200,200,199,198,198,196,195,194,192,190,188,186,184,181,178,175,172,169,165,162,158,154,150,146,141,137,132,127,123,118,112,107];
-    const raw = atob(LAND), la = [], lo = [];
-    for (let r = 0, k = 0; r < ROWS.length; r++) {
-      const lat = (81 - r * 1.8) * D, n = ROWS[r];
-      for (let j = 0; j < n; j++, k++) if ((raw.charCodeAt(k >> 3) >> (7 - (k & 7))) & 1) { la.push(lat); lo.push((-180 + (j + 0.5) * 360 / n) * D); }
-    }
-    const N = la.length, CL = new Float32Array(N), SL = new Float32Array(N), SN = new Float32Array(N), CN = new Float32Array(N);
-    for (let i = 0; i < N; i++) { CL[i] = Math.cos(la[i]); SL[i] = Math.sin(la[i]); SN[i] = Math.sin(lo[i]); CN[i] = Math.cos(lo[i]); }
-    const vec = (lat, lon) => [Math.cos(lat * D) * Math.sin(lon * D), Math.sin(lat * D), Math.cos(lat * D) * Math.cos(lon * D)];
-    const CAI = vec(30.04, 31.24), KSA = vec(21.42, 39.83);
-    const om = Math.acos(CAI[0] * KSA[0] + CAI[1] * KSA[1] + CAI[2] * KSA[2]);
-    const arcPt = (t) => { const a = Math.sin((1 - t) * om) / Math.sin(om), b = Math.sin(t * om) / Math.sin(om), h = 1 + 0.24 * Math.sin(Math.PI * t);
-      return [(a * CAI[0] + b * KSA[0]) * h, (a * CAI[1] + b * KSA[1]) * h, (a * CAI[2] + b * KSA[2]) * h]; };
-    const rgba = (hex, a) => { const n = parseInt(hex.replace('#', ''), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
-
-    let C = {}, W = 0, H = 0, Rr = 0, dpr = 1, tw = [0, 0], tipW = 0;
-    const pal = () => {
-      const dark = (root.dataset.theme || (sysDark.matches ? 'dark' : 'light')) === 'dark';
-      const ac = getComputedStyle(root).getPropertyValue('--accent').trim() || '#0b6c64';
-      C = dark ? { dot: ac, b0: '#2b3231', b1: '#0e1111', arc: '#e0a85a', rim: 'rgba(255,255,255,.14)', glow: ac }
-               : { dot: ac, b0: '#ffffff', b1: '#d3e3df', arc: '#cf8a2c', rim: 'rgba(255,255,255,.95)', glow: ac };
-      draw();
-    };
-    const size = () => {
-      const r = gStage.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2);
-      W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); Rr = Math.min(W, H) * (W < 380 ? 0.35 : 0.3);
-      tw = [tagC.offsetWidth, tagK.offsetWidth]; draw();
-    };
-
-    // app icons from the project cards
+  // 3D phone: real app screens, drag to spin, leans with the mouse
+  const stage = document.querySelector('.stage'), ph = document.getElementById('phone');
+  if (stage && ph) {
+    const scr = ph.querySelector('.ph-screen'), chip = ph.querySelector('.c1'), dotsEl = stage.querySelector('.ph-dots');
+    const hint = stage.querySelector('.ph-hint'), shadow = stage.querySelector('.ph-shadow'), island = scr.querySelector('.ph-island');
+    const catName = (c) => { const ch = document.querySelector('.chip[data-f="' + c + '"]'); return ch ? ch.firstChild.textContent.trim() : ''; };
     const apps = [...document.querySelectorAll('#projects .card')].map((c) => {
-      const ic = c.querySelector('img.ic'); return ic && { icon: ic.getAttribute('src'), name: c.querySelector('h3').textContent.split(':')[0].trim(), card: c };
+      const shot = c.querySelector('.shot'); if (!shot) return null;
+      const ic = c.querySelector('.poster .ic'), k = c.querySelector('.kind');
+      return { src: shot.getAttribute('src'), icon: ic ? ic.getAttribute('src') : '', name: c.querySelector('h3').textContent.split(':')[0].trim(),
+        co: k ? k.textContent.split('·')[0].trim() : catName(c.dataset.cat), card: c };
     }).filter(Boolean);
-    let hover = -1;
-    const showTip = (i) => { hover = i; tip.textContent = apps[i].name; tipW = tip.offsetWidth; tip.classList.add('show'); draw(); };
-    const hideTip = () => { hover = -1; tip.classList.remove('show'); };
-    const orbs = apps.map((a, i) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'orb'; b.setAttribute('aria-label', a.name);
-      const im = new Image(36, 36); im.alt = ''; im.decoding = 'async'; im.src = a.icon; b.appendChild(im);
-      b.addEventListener('pointerenter', () => showTip(i)); b.addEventListener('focus', () => showTip(i));
-      b.addEventListener('pointerleave', hideTip); b.addEventListener('blur', hideTip);
-      b.addEventListener('click', () => {
-        if (a.card.hidden) document.querySelector('.chip[data-f="all"]').click();
-        a.card.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
-        a.card.classList.add('flash'); setTimeout(() => a.card.classList.remove('flash'), 1800);
-      });
-      orbitEl.appendChild(b); return b;
+    const imgs = [scr.querySelector('img')]; let cur = 0, lastUser = 0;
+    imgs[0].alt = apps[0].name;
+    const getImg = (i) => {
+      if (!imgs[i]) { const im = new Image(); im.decoding = 'async'; im.width = 320; im.height = 694; im.alt = apps[i].name; im.src = apps[i].src; scr.insertBefore(im, island); imgs[i] = im; }
+      return imgs[i];
+    };
+    const caption = () => {
+      const a = apps[cur]; chip.classList.add('swap');
+      setTimeout(() => { chip.querySelector('img').src = a.icon; chip.querySelector('b').textContent = a.name; chip.querySelector('small').textContent = a.co; chip.classList.remove('swap'); }, 260);
+    };
+    const dots = apps.map((a, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', (isAr ? 'عرض ' : 'Show ') + a.name);
+      b.addEventListener('click', () => show(i, true)); dotsEl.appendChild(b); return b;
+    });
+    function show(i, user) {
+      i = (i + apps.length) % apps.length; if (user) lastUser = performance.now();
+      const im = getImg(i);
+      const go = () => {
+        imgs.forEach((x, k) => x && x.classList.toggle('on', k === i)); cur = i;
+        dots.forEach((d, k) => d.classList.toggle('on', k === i)); caption(); getImg((i + 1) % apps.length);
+      };
+      if (im.complete) go(); else { im.addEventListener('load', go, { once: true }); im.addEventListener('error', go, { once: true }); }
+    }
+    dots[0].classList.add('on'); caption();
+    chip.addEventListener('click', (e) => {
+      e.preventDefault(); const card = apps[cur].card;
+      if (card.hidden) document.querySelector('.chip[data-f="all"]').click();
+      card.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+      card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 1800);
     });
 
-    let rot = -36 * D, tilt = 0.36, tTilt = 0.36, vel = 0, orbA = 0.4, dragging = false, px = 0, py = 0, moved = 0;
-    let mx = 0, my = 0, smx = 0, smy = 0, visible = false, raf = 0, last = 0;
-    function draw() {
-      if (!W) return;
-      const now = performance.now(), cx = W / 2, cy = H / 2, R = Rr;
-      const r0 = rot + smx * 0.5, cr = Math.cos(r0), sr = Math.sin(r0), tl = tilt + smy * 0.2, ct = Math.cos(tl), st = Math.sin(tl);
-      const P = (v) => { const x = v[0] * cr + v[2] * sr, z0 = v[2] * cr - v[0] * sr; return [cx + x * R, cy - (v[1] * ct - z0 * st) * R, z0 * ct + v[1] * st]; };
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      let g = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.34);
-      g.addColorStop(0, rgba(C.glow, 0.38)); g.addColorStop(1, rgba(C.glow, 0));
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.34, 0, TAU); ctx.fill();
-      g = ctx.createRadialGradient(cx - R * 0.38, cy - R * 0.42, R * 0.08, cx, cy, R * 1.02);
-      g.addColorStop(0, C.b0); g.addColorStop(1, C.b1);
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
-      // land, in depth buckets so the edge fades
-      const B = 6, paths = [], ds = Math.max(0.75, R / 150);
-      for (let b = 0; b < B; b++) paths.push(new Path2D());
-      for (let i = 0; i < N; i++) {
-        const x = CL[i] * (SN[i] * cr + CN[i] * sr), z0 = CL[i] * (CN[i] * cr - SN[i] * sr), z = z0 * ct + SL[i] * st;
-        if (z <= 0.03) continue;
-        const X = cx + x * R, Y = cy - (SL[i] * ct - z0 * st) * R, rr = ds * (0.6 + 0.4 * z);
-        const p = paths[Math.min(B - 1, (z * B) | 0)]; p.moveTo(X + rr, Y); p.arc(X, Y, rr, 0, TAU);
+    let visible = false, raf = 0, ry = -16, rx = 5, spin = 0, vel = 0, dragging = false, mx = 0, my = 0, sx = 0, moved = 0;
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function tick(t) {
+      raf = 0; if (!visible || document.hidden) return;
+      const sway = Math.sin(t / 1900) * 9, fy = Math.sin(t / 1300) * 7;
+      if (!dragging) {
+        spin += vel; vel *= 0.94;
+        if (Math.abs(vel) < 0.08) { vel = 0; spin += (Math.round(spin / 360) * 360 - spin) * 0.06; }
       }
-      ctx.fillStyle = C.dot;
-      for (let b = 0; b < B; b++) { ctx.globalAlpha = 0.22 + 0.78 * (b + 1) / B; ctx.fill(paths[b]); }
-      ctx.globalAlpha = 1; ctx.strokeStyle = C.rim; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, R - 0.5, 0, TAU); ctx.stroke();
-      // Cairo to Saudi Arabia
-      const pc = P(CAI), pk = P(KSA), front = P(arcPt(0.5))[2] > 0;
-      if (front) {
-        const gr = ctx.createLinearGradient(pc[0], pc[1], pk[0], pk[1]); gr.addColorStop(0, C.dot); gr.addColorStop(1, C.arc);
-        ctx.strokeStyle = gr; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.beginPath();
-        for (let k = 0; k <= 32; k++) { const q = P(arcPt(k / 32)); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
-        ctx.stroke();
-        const f = (now % 2400) / 2400, q = P(arcPt(f));
-        ctx.save(); ctx.shadowColor = C.arc; ctx.shadowBlur = 12; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(q[0], q[1], 2.6, 0, TAU); ctx.fill(); ctx.restore();
-      }
-      const ph = (now % 2000) / 2000;
-      [[pc, C.dot], [pk, C.arc]].forEach(([q, col]) => {
-        if (q[2] <= 0.05) return;
-        ctx.strokeStyle = col; ctx.globalAlpha = 1 - ph; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(q[0], q[1], 3 + ph * 11, 0, TAU); ctx.stroke();
-        ctx.globalAlpha = 1; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(q[0], q[1], 3.4, 0, TAU); ctx.fill();
-      });
-      tagC.style.transform = `translate(${(pc[0] - tw[0] - 12).toFixed(1)}px,${(pc[1] - 30).toFixed(1)}px)`; tagC.style.opacity = pc[2] > 0.2 ? 1 : 0;
-      tagK.style.transform = `translate(${(pk[0] + 12).toFixed(1)}px,${(pk[1] + 8).toFixed(1)}px)`; tagK.style.opacity = pk[2] > 0.2 ? 1 : 0;
-      // icons in an inclined orbit
-      const n = orbs.length, Ro = W < 380 ? 1.34 : 1.47, oi = 0.42, oz = -0.24, ci = Math.cos(oi), si = Math.sin(oi), cz = Math.cos(oz), sz = Math.sin(oz);
-      for (let i = 0; i < n; i++) {
-        const a = orbA + i * TAU / n, x = Ro * Math.cos(a), z = Ro * Math.sin(a), y1 = -z * si, z1 = z * ci;
-        const x2 = x * cz - y1 * sz, y2 = x * sz + y1 * cz, X = cx + x2 * R, Y = cy - y2 * R;
-        const behind = z1 < 0, inDisk = x2 * x2 + y2 * y2 < 1.02, sc = 0.7 + 0.32 * (z1 / Ro + 1) / 2;
-        const o = orbs[i].style;
-        o.transform = `translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0) scale(${sc.toFixed(3)})`;
-        o.zIndex = behind ? 0 : 3; o.opacity = behind ? (inDisk ? 0 : 0.45) : 1; o.pointerEvents = behind && inDisk ? 'none' : 'auto';
-        if (i === hover) tip.style.transform = `translate(${(X - tipW / 2).toFixed(1)}px,${(Y - 46).toFixed(1)}px)`;
-      }
+      ry += (-14 + sway + mx * 30 + spin - ry) * (dragging ? 0.5 : 0.08); rx += (5 - my * 16 - rx) * 0.08;
+      ph.style.transform = `translateY(${fy.toFixed(2)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      const a = ((ry % 360) + 540) % 360 - 180;
+      ph.style.setProperty('--gx', (-a * 1.4).toFixed(1) + 'px');
+      shadow.style.transform = `scale(${(1 - fy / 50).toFixed(3)})`;
+      raf = requestAnimationFrame(tick);
     }
-    function frame(t) {
-      raf = 0; if (!visible || document.hidden) { last = 0; return; }
-      const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
-      if (!dragging) { rot += vel + 0.1 * dt; vel *= 0.95; if (Math.abs(vel) < 0.0003) vel = 0; }
-      if (hover < 0) orbA += 0.16 * dt;
-      tilt += (tTilt - tilt) * 0.08; smx += (mx - smx) * 0.06; smy += (my - smy) * 0.06;
-      draw(); raf = requestAnimationFrame(frame);
-    }
-    const wake = () => { if (visible && !still && !document.hidden && !raf) raf = requestAnimationFrame(frame); };
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(gStage);
+    const wake = () => { if (visible && !still && !document.hidden && !raf) raf = requestAnimationFrame(tick); };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(stage);
     document.addEventListener('visibilitychange', wake);
-    new ResizeObserver(size).observe(gStage);
-    new MutationObserver(pal).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-    sysDark.addEventListener('change', pal);
-    pal(); size();
+    if (still) ph.style.transform = 'rotateY(-16deg) rotateX(5deg)';
 
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (fine) {
       const heroEl = document.querySelector('.hero');
       heroEl.addEventListener('pointermove', (e) => { const r = heroEl.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5; });
       heroEl.addEventListener('pointerleave', () => { mx = 0; my = 0; });
     }
-    gStage.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.orb')) return;
-      dragging = true; moved = 0; px = e.clientX; py = e.clientY; vel = 0; gStage.classList.add('drag'); gStage.setPointerCapture(e.pointerId);
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.ph-dots, .c1')) return;
+      dragging = true; moved = 0; sx = e.clientX; vel = 0; ph.classList.add('drag'); stage.setPointerCapture(e.pointerId);
     });
-    gStage.addEventListener('pointermove', (e) => {
+    stage.addEventListener('pointermove', (e) => {
       if (!dragging) return;
-      const dx = e.clientX - px, dy = e.clientY - py, k = 1 / Rr; px = e.clientX; py = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
-      rot += dx * k; vel = Math.max(-0.12, Math.min(0.12, dx * k)); tTilt = Math.max(-0.25, Math.min(0.95, tTilt + dy * k));
+      const dx = e.clientX - sx; sx = e.clientX; moved += Math.abs(dx);
+      spin += dx * 0.6; vel = Math.max(-25, Math.min(25, dx * 0.6));
       if (moved > 6) hint.classList.add('gone');
-      if (still) { tilt = tTilt; draw(); }
+      if (still) ph.style.transform = `rotateY(${-16 + spin}deg) rotateX(5deg)`;
     });
-    const end = () => { dragging = false; gStage.classList.remove('drag'); };
-    gStage.addEventListener('pointerup', end); gStage.addEventListener('pointercancel', end);
+    const end = (e) => {
+      if (!dragging) return; dragging = false; ph.classList.remove('drag');
+      if (still) { spin = 0; ph.style.transform = 'rotateY(-16deg) rotateX(5deg)'; }
+      if (moved < 6 && e.type === 'pointerup') show(cur + 1, true);
+    };
+    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+    if (!still) setInterval(() => { if (visible && !document.hidden && !dragging && performance.now() - lastUser > 6000) show(cur + 1); }, 3400);
   }
 
   // Header: shadow and reading progress
