@@ -584,6 +584,78 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
 .wa-btn:hover{border-color:transparent}
 .cform.shake{animation:shake .45s}
 @keyframes shake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
+
+/* ===== v8: 3D phone hero ===== */
+.hero-main{min-width:0}
+@media (min-width:880px){
+  .hero.panel{display:grid;grid-template-columns:minmax(0,1fr) 270px;column-gap:1.75rem;align-items:center}
+  .hero .stats{grid-column:1/-1}
+  .hero h1{font-size:clamp(2rem,4.2vw,2.9rem)}
+}
+.stage{--w:220px;--h:452px;--r:44px;position:relative;height:calc(var(--h) + 84px);width:100%;max-width:340px;margin:.5rem auto 0;
+  perspective:1200px;perspective-origin:50% 42%;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+@media (min-width:880px){.stage{margin:0}}
+@media (max-width:879px){.stage{--w:196px;--h:404px;--r:39px;margin-top:1.25rem}}
+.ph{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);transform-style:preserve-3d;
+  transform:rotateY(-16deg) rotateX(5deg);cursor:grab;will-change:transform}
+.ph.drag{cursor:grabbing}
+.ph-front,.ph-back,.ph-edge{position:absolute;inset:0;border-radius:var(--r)}
+.ph-edge{transform:translateZ(var(--z));background:linear-gradient(90deg,#3b4145,#8d969c 16%,#596065 50%,#9ba4aa 84%,#3b4145)}
+.ph-edge.btns::before{content:"";position:absolute;left:-2.5px;top:20%;width:3px;height:8%;border-radius:2px;background:#737b80;box-shadow:0 calc(var(--h)*.105) 0 #737b80}
+.ph-edge.btns::after{content:"";position:absolute;right:-2.5px;top:26%;width:3px;height:12%;border-radius:2px;background:#737b80}
+.ph-front{backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:3px;
+  background:linear-gradient(145deg,#e6eaec,#8b939a 26%,#40464a 55%,#bac2c7 84%,#6c7479)}
+.ph-bezel{height:100%;border-radius:calc(var(--r) - 3px);background:#0a0a0b;padding:7px}
+.ph-screen{position:relative;height:100%;border-radius:calc(var(--r) - 10px);overflow:hidden;background:#101112;isolation:isolate}
+.ph-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08) translateY(12px);
+  transition:opacity .7s var(--ease),transform 1s var(--ease)}
+.ph-screen img.on{opacity:1;transform:none}
+.ph-island{position:absolute;z-index:3;top:9px;left:50%;width:34%;height:20px;transform:translateX(-50%);border-radius:20px;background:#000}
+.ph-glare{position:absolute;inset:0 -40%;z-index:4;pointer-events:none;transform:translateX(var(--gx,0px));
+  background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.2) 44%,rgba(255,255,255,.05) 51%,transparent 58%)}
+.ph-back{transform:translateZ(-9px) rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;
+  background:radial-gradient(120% 80% at 30% 10%,#5d6468,#2c3135 60%,#1c2023);box-shadow:inset 0 0 0 3px #80898e}
+.cam{position:absolute;top:14px;left:14px;width:42%;aspect-ratio:1;border-radius:26%;background:rgba(255,255,255,.07);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 4px 10px rgba(0,0,0,.4)}
+.cam i{position:absolute;width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#4c6f90,#0a0e13 55%);box-shadow:0 0 0 3px #2a2f33,0 0 0 4px #5f686d}
+.cam i:nth-child(1){top:10%;left:10%}.cam i:nth-child(2){bottom:10%;left:10%}.cam i:nth-child(3){top:31%;right:9%}
+.ph-logo{font:700 1rem var(--mono);color:rgba(255,255,255,.5)}
+.ph-chip{position:absolute;z-index:5;display:flex;align-items:center;gap:.6rem;padding:.55rem .85rem .55rem .55rem;border-radius:16px;text-decoration:none;color:var(--text);white-space:nowrap;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--bg) 70%,#fff 12%),color-mix(in srgb,var(--bg) 82%,transparent)) padding-box,var(--g-edge) border-box;
+  border:1px solid transparent;box-shadow:var(--g-shadow),0 18px 34px -14px rgba(0,0,0,.5);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ph-chip.c1{left:-70px;bottom:20%;transform:translateZ(70px);transition:scale .2s}
+.ph-chip.c1:hover{scale:1.04}
+.ph-chip.c2{right:-48px;top:12%;transform:translateZ(46px);flex-direction:column;align-items:flex-start;gap:0;padding:.5rem .9rem}
+.ph-chip img{width:34px;height:34px;border-radius:10px;flex:none;background:#fff}
+.ph-chip .cap b{display:block;font-size:.86rem;line-height:1.25;max-width:11rem;overflow:hidden;text-overflow:ellipsis}
+.ph-chip .cap small{display:block;font:500 .7rem var(--mono);color:var(--muted)}
+.c1 .cap,.c1 img{transition:opacity .25s,transform .4s var(--ease)}
+.c1.swap .cap,.c1.swap img{opacity:0;transform:translateY(6px)}
+.c2 b{font:700 1.25rem var(--mono);color:var(--accent);line-height:1.1}
+.c2 .cl{font-size:.72rem;color:var(--muted)}
+.ph-glow{position:absolute;left:50%;top:50%;width:320px;height:320px;margin:-190px 0 0 -160px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 48%,transparent),transparent 66%);filter:blur(8px);animation:glowPulse 6s ease-in-out infinite}
+@keyframes glowPulse{50%{opacity:.55;scale:.9}}
+.ph-ring{position:absolute;left:50%;top:calc(50% + var(--h)/2 - 125px);width:250px;height:250px;margin-left:-125px;border-radius:50%;pointer-events:none;
+  border:1.5px solid color-mix(in srgb,var(--accent) 60%,transparent);
+  box-shadow:0 0 34px color-mix(in srgb,var(--accent) 30%,transparent),inset 0 0 30px color-mix(in srgb,var(--accent) 22%,transparent);
+  transform:rotateX(78deg);animation:ringSpin 9s linear infinite}
+.ph-ring::before,.ph-ring::after{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px 3px var(--accent)}
+.ph-ring::after{top:auto;bottom:-4px;width:7px;height:7px;background:#e0a85a;box-shadow:0 0 12px 2px #e0a85a}
+@keyframes ringSpin{to{transform:rotateX(78deg) rotateZ(360deg)}}
+.ph-shadow{position:absolute;left:50%;top:calc(50% + var(--h)/2 - 4px);width:170px;height:22px;margin-left:-85px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(3px)}
+.ph-dots{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:5px;z-index:6}
+.ph-dots button{width:7px;height:19px;padding:6px 0;border:0;border-radius:99px;background:color-mix(in srgb,var(--text) 28%,transparent);background-clip:content-box;
+  cursor:pointer;transition:width .4s var(--ease),background-color .3s}
+.ph-dots button.on{width:22px;background-color:var(--accent)}
+.ph-hint{position:absolute;left:0;right:0;top:4px;display:flex;justify-content:center;align-items:center;gap:.4rem;font:500 .72rem var(--mono);color:var(--muted);
+  pointer-events:none;transition:opacity .6s;animation:hintIn .6s 2.4s both}
+.ph-hint svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ph-hint.gone{opacity:0}
+@keyframes hintIn{from{opacity:0;translate:0 6px}}
+.card.flash{box-shadow:var(--g-shadow),0 0 0 2px var(--accent),0 0 46px color-mix(in srgb,var(--accent) 40%,transparent)}
+@media (max-width:420px){.ph-chip.c1{left:-34px}.ph-chip.c2{right:-26px}}
 </style>
 </head>
 <body>
@@ -612,6 +684,7 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
   <symbol id="t-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
   <symbol id="t-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="t-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></symbol>
+  <symbol id="t-spin" viewBox="0 0 24 24"><path d="M3 12a9 4 0 0 0 16.2 2.4M21 12a9 4 0 0 0-16.2-2.4"/><path d="m17 16.8 2.2-2.4-3-.8M7 7.2 4.8 9.6l3 .8"/></symbol>
 </svg>
 <div class="aura" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -644,6 +717,7 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
   <div class="wrap">
 
     <div class="hero panel" id="top">
+      <div class="hero-main">
       <div class="hero-top fx">
         <span class="ava"><img class="avatar" src="../marwan-photo.jpg" alt="مروان علي القوني" width="92" height="92" decoding="async"></span>
         <div>
@@ -670,6 +744,22 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
           <a class="soc" href="https://github.com/Marwanali2" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg class="i"><use href="#i-gh"/></svg></a>
           <a class="soc" href="tel:+201125727329" title="اتصال" aria-label="الهاتف"><svg class="i"><use href="#i-phone"/></svg></a>
         </div>
+      </div>
+
+      </div>
+      <div class="stage fx" style="animation-delay:.25s" role="group" aria-label="لقطات من التطبيقات" dir="ltr">
+        <i class="ph-glow" aria-hidden="true"></i>
+        <i class="ph-ring" aria-hidden="true"></i>
+        <i class="ph-shadow" aria-hidden="true"></i>
+        <p class="ph-hint" aria-hidden="true"><svg aria-hidden="true"><use href="#t-spin"/></svg><span>اسحب لتدوير الهاتف</span></p>
+        <div class="ph" id="phone">
+          <i class="ph-edge" style="--z:-1px"></i><i class="ph-edge" style="--z:-2px"></i><i class="ph-edge" style="--z:-3px"></i><i class="ph-edge" style="--z:-4px"></i><i class="ph-edge btns" style="--z:-5px"></i><i class="ph-edge" style="--z:-6px"></i><i class="ph-edge" style="--z:-7px"></i><i class="ph-edge" style="--z:-8px"></i>
+          <div class="ph-back" aria-hidden="true"><div class="cam"><i></i><i></i><i></i></div><span class="ph-logo">~/marwan</span></div>
+          <div class="ph-front"><div class="ph-bezel"><div class="ph-screen"><img class="on" src="../img/ertqaa.jpg" alt="ارتقاء مكة" width="320" height="694" decoding="async"><i class="ph-island"></i><i class="ph-glare"></i></div></div></div>
+          <a class="ph-chip c1" href="#projects"><img src="../img/ertqaa-icon.png" alt="" width="34" height="34"><span class="cap" dir="auto"><b>ارتقاء مكة</b><small>Orbits IT</small></span></a>
+          <div class="ph-chip c2" dir="auto"><b>12+</b><span class="cl">تطبيق منشور</span></div>
+        </div>
+        <div class="ph-dots"></div>
       </div>
 
       <div class="stats fx" style="animation-delay:.45s" aria-label="أبرز الأرقام">
@@ -1293,6 +1383,95 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
         say(cf.dataset.okWa);
       }
     });
+  }
+
+  // 3D phone: real app screens, drag to spin, leans with the mouse
+  const stage = document.querySelector('.stage'), ph = document.getElementById('phone');
+  if (stage && ph) {
+    const scr = ph.querySelector('.ph-screen'), chip = ph.querySelector('.c1'), dotsEl = stage.querySelector('.ph-dots');
+    const hint = stage.querySelector('.ph-hint'), shadow = stage.querySelector('.ph-shadow'), island = scr.querySelector('.ph-island');
+    const catName = (c) => { const ch = document.querySelector('.chip[data-f="' + c + '"]'); return ch ? ch.firstChild.textContent.trim() : ''; };
+    const apps = [...document.querySelectorAll('#projects .card')].map((c) => {
+      const shot = c.querySelector('.shot'); if (!shot) return null;
+      const ic = c.querySelector('.poster .ic'), k = c.querySelector('.kind');
+      return { src: shot.getAttribute('src'), icon: ic ? ic.getAttribute('src') : '', name: c.querySelector('h3').textContent.split(':')[0].trim(),
+        co: k ? k.textContent.split('·')[0].trim() : catName(c.dataset.cat), card: c };
+    }).filter(Boolean);
+    const imgs = [scr.querySelector('img')]; let cur = 0, lastUser = 0;
+    imgs[0].alt = apps[0].name;
+    const getImg = (i) => {
+      if (!imgs[i]) { const im = new Image(); im.decoding = 'async'; im.width = 320; im.height = 694; im.alt = apps[i].name; im.src = apps[i].src; scr.insertBefore(im, island); imgs[i] = im; }
+      return imgs[i];
+    };
+    const caption = () => {
+      const a = apps[cur]; chip.classList.add('swap');
+      setTimeout(() => { chip.querySelector('img').src = a.icon; chip.querySelector('b').textContent = a.name; chip.querySelector('small').textContent = a.co; chip.classList.remove('swap'); }, 260);
+    };
+    const dots = apps.map((a, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', (isAr ? 'عرض ' : 'Show ') + a.name);
+      b.addEventListener('click', () => show(i, true)); dotsEl.appendChild(b); return b;
+    });
+    function show(i, user) {
+      i = (i + apps.length) % apps.length; if (user) lastUser = performance.now();
+      const im = getImg(i);
+      const go = () => {
+        imgs.forEach((x, k) => x && x.classList.toggle('on', k === i)); cur = i;
+        dots.forEach((d, k) => d.classList.toggle('on', k === i)); caption(); getImg((i + 1) % apps.length);
+      };
+      if (im.complete) go(); else { im.addEventListener('load', go, { once: true }); im.addEventListener('error', go, { once: true }); }
+    }
+    dots[0].classList.add('on'); caption();
+    chip.addEventListener('click', (e) => {
+      e.preventDefault(); const card = apps[cur].card;
+      if (card.hidden) document.querySelector('.chip[data-f="all"]').click();
+      card.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+      card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 1800);
+    });
+
+    let visible = false, raf = 0, ry = -16, rx = 5, spin = 0, vel = 0, dragging = false, mx = 0, my = 0, sx = 0, moved = 0;
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function tick(t) {
+      raf = 0; if (!visible || document.hidden) return;
+      const sway = Math.sin(t / 1900) * 9, fy = Math.sin(t / 1300) * 7;
+      if (!dragging) {
+        spin += vel; vel *= 0.94;
+        if (Math.abs(vel) < 0.08) { vel = 0; spin += (Math.round(spin / 360) * 360 - spin) * 0.06; }
+      }
+      ry += (-14 + sway + mx * 30 + spin - ry) * (dragging ? 0.5 : 0.08); rx += (5 - my * 16 - rx) * 0.08;
+      ph.style.transform = `translateY(${fy.toFixed(2)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      const a = ((ry % 360) + 540) % 360 - 180;
+      ph.style.setProperty('--gx', (-a * 1.4).toFixed(1) + 'px');
+      shadow.style.transform = `scale(${(1 - fy / 50).toFixed(3)})`;
+      raf = requestAnimationFrame(tick);
+    }
+    const wake = () => { if (visible && !still && !document.hidden && !raf) raf = requestAnimationFrame(tick); };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(stage);
+    document.addEventListener('visibilitychange', wake);
+    if (still) ph.style.transform = 'rotateY(-16deg) rotateX(5deg)';
+
+    if (fine) {
+      const heroEl = document.querySelector('.hero');
+      heroEl.addEventListener('pointermove', (e) => { const r = heroEl.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5; });
+      heroEl.addEventListener('pointerleave', () => { mx = 0; my = 0; });
+    }
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.ph-dots, .c1')) return;
+      dragging = true; moved = 0; sx = e.clientX; vel = 0; ph.classList.add('drag'); stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - sx; sx = e.clientX; moved += Math.abs(dx);
+      spin += dx * 0.6; vel = Math.max(-25, Math.min(25, dx * 0.6));
+      if (moved > 6) hint.classList.add('gone');
+      if (still) ph.style.transform = `rotateY(${-16 + spin}deg) rotateX(5deg)`;
+    });
+    const end = (e) => {
+      if (!dragging) return; dragging = false; ph.classList.remove('drag');
+      if (still) { spin = 0; ph.style.transform = 'rotateY(-16deg) rotateX(5deg)'; }
+      if (moved < 6 && e.type === 'pointerup') show(cur + 1, true);
+    };
+    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+    if (!still) setInterval(() => { if (visible && !document.hidden && !dragging && performance.now() - lastUser > 6000) show(cur + 1); }, 3400);
   }
 
   // Header: shadow and reading progress
