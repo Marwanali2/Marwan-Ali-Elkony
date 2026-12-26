@@ -676,23 +676,27 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
 .tile:hover::after{transform:scale(1.4)}
 [dir="rtl"] .tile::after{inset:auto auto -60% -30%}
 
-/* custom cursor */
+/* custom cursor: glass pointer that wraps buttons and links */
 .cur{display:none}
 .has-cur .cur{display:block}
 .has-cur,.has-cur *{cursor:none!important}
-.has-cur input,.has-cur textarea{cursor:text!important}
 .has-cur dialog,.has-cur dialog *{cursor:auto!important}
 .has-cur dialog a,.has-cur dialog button,.has-cur dialog li{cursor:pointer!important}
-.cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:100;pointer-events:none;border-radius:50%}
-.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--accent);transition:opacity .2s}
-.cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--accent) 70%,transparent);
-  transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background-color .3s,border-color .3s,opacity .25s,scale .15s}
-.cur.link .cur-ring{width:52px;height:52px;margin:-26px 0 0 -26px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
-.cur.label .cur-ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--accent);border-color:transparent}
-.cur-lb{font:700 .74rem var(--sans);color:var(--bg);opacity:0;transition:opacity .2s}
-.cur.label .cur-lb{opacity:1}
-.cur.label .cur-dot,.cur.text .cur-dot,.cur.text .cur-ring,.cur.hide .cur-dot,.cur.hide .cur-ring{opacity:0}
-.cur.down .cur-ring{scale:.82}
+.cur-dot{display:none}
+.cur-ring{position:fixed;left:0;top:0;z-index:100;pointer-events:none;width:20px;height:20px;border-radius:999px;display:grid;place-items:center;overflow:hidden;
+  background:color-mix(in srgb,var(--text) 18%,transparent);border:1px solid color-mix(in srgb,var(--text) 26%,transparent);
+  box-shadow:0 3px 12px -3px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.3);
+  -webkit-backdrop-filter:saturate(1.8) brightness(1.08);backdrop-filter:saturate(1.8) brightness(1.08);
+  transition:border-radius .3s var(--ease),background-color .25s,border-color .25s,box-shadow .3s,opacity .2s,scale .18s var(--ease)}
+.cur[data-m="snap"] .cur-ring{border-radius:var(--r,14px);background:color-mix(in srgb,var(--accent) 13%,transparent);
+  border-color:color-mix(in srgb,var(--accent) 38%,transparent);box-shadow:0 10px 28px -12px color-mix(in srgb,var(--accent) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.22)}
+.cur[data-m="big"] .cur-ring{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.cur[data-m="label"] .cur-ring{background:var(--accent);border-color:transparent;box-shadow:0 10px 26px -10px color-mix(in srgb,var(--accent) 80%,transparent)}
+.cur-lb{font:700 .76rem var(--sans);color:var(--bg);white-space:nowrap;opacity:0;transition:opacity .2s}
+.cur[data-m="label"] .cur-lb{opacity:1}
+.cur[data-m="text"] .cur-ring{border-radius:2px;background:var(--accent);border:0;box-shadow:none}
+.cur.hide .cur-ring{opacity:0}
+.cur.down .cur-ring{scale:.88}
 
 /* kinetic band */
 .kin{position:relative;width:100vw;margin:1.5rem calc(50% - 50vw) 0;padding:2.2rem 0 1.6rem;overflow:hidden;pointer-events:none}
@@ -1933,30 +1937,54 @@ html:has(dialog[open]) .cur{display:none}
     try { const z = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', timeZoneName: 'shortOffset' }).formatToParts(new Date()).find((x) => x.type === 'timeZoneName'); if (z) document.getElementById('tz').textContent = z.value; } catch (e) {}
   }
 
-  // custom cursor (mouse only)
+  // custom cursor (mouse only): a glass pointer that wraps buttons and links, iPad style
   const stageEl = document.querySelector('.stage');
   if (stageEl) stageEl.dataset.cur = isAr ? 'اسحب' : 'Drag';
   if (fineP && !still) {
     root.classList.add('has-cur');
-    const cur = document.querySelector('.cur'), cdot = cur.querySelector('.cur-dot'), cring = cur.querySelector('.cur-ring'), clb = cur.querySelector('.cur-lb');
-    let cx = -100, cy = -100, rx2 = -100, ry2 = -100, craf = 0;
-    const cloop = () => {
-      rx2 += (cx - rx2) * 0.2; ry2 += (cy - ry2) * 0.2; cring.style.transform = `translate3d(${rx2.toFixed(1)}px,${ry2.toFixed(1)}px,0)`;
-      craf = Math.abs(cx - rx2) + Math.abs(cy - ry2) > 0.2 ? requestAnimationFrame(cloop) : 0;
+    const cur = document.querySelector('.cur'), cring = cur.querySelector('.cur-ring'), clb = cur.querySelector('.cur-lb');
+    const P = { x: -100, y: -100, w: 20, h: 20 }, M = { x: -100, y: -100 };
+    let tgt = null, mode = '', craf = 0;
+    const goal = () => {
+      if (mode === 'snap' && tgt && tgt.isConnected) {
+        const r = tgt.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        return { x: cx + (M.x - cx) * 0.12, y: cy + (M.y - cy) * 0.12, w: r.width + 12, h: r.height + 10 };
+      }
+      if (mode === 'label') return { x: M.x, y: M.y, w: Math.max(64, clb.offsetWidth + 30), h: 36 };
+      if (mode === 'text') return { x: M.x, y: M.y, w: 3, h: 24 };
+      if (mode === 'big') return { x: M.x, y: M.y, w: 46, h: 46 };
+      return { x: M.x, y: M.y, w: 20, h: 20 };
     };
+    const cloop = () => {
+      const g = goal(), k = mode === 'snap' ? 0.26 : 0.34;
+      P.x += (g.x - P.x) * k; P.y += (g.y - P.y) * k; P.w += (g.w - P.w) * 0.24; P.h += (g.h - P.h) * 0.24;
+      cring.style.transform = `translate3d(${(P.x - P.w / 2).toFixed(1)}px,${(P.y - P.h / 2).toFixed(1)}px,0)`;
+      cring.style.width = P.w.toFixed(1) + 'px'; cring.style.height = P.h.toFixed(1) + 'px';
+      craf = Math.abs(g.x - P.x) + Math.abs(g.y - P.y) + Math.abs(g.w - P.w) + Math.abs(g.h - P.h) > 0.3 ? requestAnimationFrame(cloop) : 0;
+    };
+    const kick = () => { if (!craf) craf = requestAnimationFrame(cloop); };
     addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
-      cx = e.clientX; cy = e.clientY; cdot.style.transform = `translate3d(${cx}px,${cy}px,0)`; cur.classList.remove('hide');
-      if (!craf) craf = requestAnimationFrame(cloop);
+      M.x = e.clientX; M.y = e.clientY;
+      if (cur.classList.contains('hide')) { cur.classList.remove('hide'); if (P.x < 0) { P.x = M.x; P.y = M.y; } }
+      kick();
     }, { passive: true });
+    addEventListener('scroll', kick, { passive: true });
     document.addEventListener('pointerover', (e) => {
-      const t = e.target, field = t.closest('input, textarea, select, iframe'), lnk = t.closest('a, button, label, .chip, [data-copy]'), lab = t.closest('[data-cur]');
-      const labelOn = !!lab && !field && !(lnk && lab.contains(lnk));
-      cur.classList.toggle('text', !!field); cur.classList.toggle('label', labelOn); cur.classList.toggle('link', !labelOn && !!lnk && !field);
-      if (labelOn) clb.textContent = lab.dataset.cur;
+      const t = e.target, field = t.closest('input, textarea, select'), lnk = t.closest('a, button, .chip, [data-copy]'), lab = t.closest('[data-cur]');
+      tgt = null;
+      if (field) mode = 'text';
+      else if (lab && !(lnk && lab.contains(lnk))) { mode = 'label'; clb.textContent = lab.dataset.cur; }
+      else if (lnk) {
+        const r = lnk.getBoundingClientRect();
+        if (r.width <= 340 && r.height <= 90) { mode = 'snap'; tgt = lnk; cring.style.setProperty('--r', ((parseFloat(getComputedStyle(lnk).borderTopLeftRadius) || 8) + 5) + 'px'); }
+        else mode = 'big';
+      } else mode = '';
+      cur.dataset.m = mode; kick();
     });
     addEventListener('pointerdown', () => cur.classList.add('down')); addEventListener('pointerup', () => cur.classList.remove('down'));
     document.addEventListener('mouseleave', () => cur.classList.add('hide'));
+    cur.classList.add('hide');
   }
 
   // headings decode from random letters (English page)
