@@ -1947,13 +1947,13 @@ html:has(dialog[open]) .cur{display:none}
         return { x: cx + (M.x - cx) * 0.12, y: cy + (M.y - cy) * 0.12, w: r.width + 12, h: r.height + 10 };
       }
       if (mode === 'label') return { x: M.x, y: M.y, w: Math.max(64, clb.offsetWidth + 30), h: 36 };
-      if (mode === 'text') return { x: M.x, y: M.y, w: 3, h: 24 };
+      if (mode === 'text' || mode === 'select') return { x: M.x, y: M.y, w: 3, h: 24 };
       if (mode === 'big') return { x: M.x, y: M.y, w: 46, h: 46 };
       return { x: M.x, y: M.y, w: 20, h: 20 };
     };
     const cloop = () => {
-      const g = goal(), k = mode === 'snap' ? 0.26 : 0.34;
-      P.x += (g.x - P.x) * k; P.y += (g.y - P.y) * k; P.w += (g.w - P.w) * 0.24; P.h += (g.h - P.h) * 0.24;
+      const g = goal(), exact = mode === 'select' || mode === 'text', k = exact ? 1 : mode === 'snap' ? 0.26 : 0.34;
+      P.x += (g.x - P.x) * k; P.y += (g.y - P.y) * k; P.w += (g.w - P.w) * (exact ? 0.5 : 0.24); P.h += (g.h - P.h) * (exact ? 0.5 : 0.24);
       cring.style.transform = `translate3d(${(P.x - P.w / 2).toFixed(1)}px,${(P.y - P.h / 2).toFixed(1)}px,0)`;
       cring.style.width = P.w.toFixed(1) + 'px'; cring.style.height = P.h.toFixed(1) + 'px';
       craf = Math.abs(g.x - P.x) + Math.abs(g.y - P.y) + Math.abs(g.w - P.w) + Math.abs(g.h - P.h) > 0.3 ? requestAnimationFrame(cloop) : 0;
@@ -1966,8 +1966,10 @@ html:has(dialog[open]) .cur{display:none}
       kick();
     }, { passive: true });
     addEventListener('scroll', kick, { passive: true });
-    document.addEventListener('pointerover', (e) => {
-      const t = e.target, field = t.closest('input, textarea, select'), lnk = t.closest('a, button, .chip, [data-copy]'), lab = t.closest('[data-cur]');
+    let pressing = false;
+    const setMode = (t) => {
+      if (!t || !t.closest) return;
+      const field = t.closest('input, textarea, select'), lnk = t.closest('a, button, .chip, [data-copy]'), lab = t.closest('[data-cur]');
       tgt = null;
       if (field) mode = 'text';
       else if (lab && !(lnk && lab.contains(lnk))) { mode = 'label'; clb.textContent = lab.dataset.cur; }
@@ -1977,8 +1979,22 @@ html:has(dialog[open]) .cur{display:none}
         else mode = 'big';
       } else mode = '';
       cur.dataset.m = mode; kick();
+    };
+    // while a button is held (selecting text) the pointer never snaps to links it passes over
+    document.addEventListener('pointerover', (e) => { if (!pressing) setMode(e.target); });
+    addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      pressing = true; cur.classList.add('down');
+      if (!e.target.closest('a, button, .chip, [data-copy], input, textarea, select, [data-cur], .stage')) { mode = 'select'; tgt = null; cur.dataset.m = 'text'; kick(); }
     });
-    addEventListener('pointerdown', () => cur.classList.add('down')); addEventListener('pointerup', () => cur.classList.remove('down'));
+    const release = () => {
+      if (!pressing) return; pressing = false; cur.classList.remove('down');
+      setMode(document.elementFromPoint(M.x, M.y));
+    };
+    addEventListener('pointerup', release); addEventListener('pointercancel', release); addEventListener('blur', release);
+    // the browser's own drag (selected text, images, links) stops pointer events: hide ours and let the system cursor show
+    addEventListener('dragstart', () => { root.classList.remove('has-cur'); cur.classList.add('hide'); pressing = false; cur.classList.remove('down'); });
+    addEventListener('dragend', () => { root.classList.add('has-cur'); });
     document.addEventListener('mouseleave', () => cur.classList.add('hide'));
     cur.classList.add('hide');
   }
