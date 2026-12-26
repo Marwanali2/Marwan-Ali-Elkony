@@ -652,6 +652,95 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
 @keyframes hintIn{from{opacity:0;translate:0 6px}}
 .card.flash{box-shadow:var(--g-shadow),0 0 0 2px var(--accent),0 0 46px color-mix(in srgb,var(--accent) 40%,transparent)}
 @media (max-width:420px){.ph-chip.c1{left:-34px}.ph-chip.c2{right:-26px}}
+
+/* ===== v10: bento, cursor, scramble, kinetic band, command menu, footer ===== */
+/* bento about */
+.bento{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+.bento > p.panel{grid-column:1/-1;margin:0}
+@media (min-width:880px){.bento{grid-template-columns:repeat(4,minmax(0,1fr))}.bento > p.panel{grid-column:span 2;grid-row:span 2;display:flex;align-items:center}}
+.tile{position:relative;display:flex;flex-direction:column;gap:.15rem;min-height:9.5rem;padding:1.05rem 1.1rem!important;overflow:hidden;min-width:0}
+.tile .tk{font:500 .7rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:auto;padding-inline-end:1.8rem}
+[dir="rtl"] .tile .tk{letter-spacing:0;text-transform:none;font-size:.78rem}
+.tile .tv{font-size:1.02rem;line-height:1.3}
+.tile .ts,.tile .tz{font-size:.84rem;color:var(--muted)}
+.tile .ti{position:absolute;top:1rem;inset-inline-end:1rem;width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.clock{font:700 clamp(2rem,5vw,2.5rem)/1 var(--mono);letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums;direction:ltr;text-align:start}
+.clock i{font-style:normal;animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+.tile::after{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%);transition:transform .6s var(--ease)}
+.tile:hover::after{transform:scale(1.4)}
+[dir="rtl"] .tile::after{inset:auto auto -60% -30%}
+
+/* custom cursor */
+.cur{display:none}
+.has-cur .cur{display:block}
+.has-cur,.has-cur *{cursor:none!important}
+.has-cur input,.has-cur textarea{cursor:text!important}
+.has-cur dialog,.has-cur dialog *{cursor:auto!important}
+.has-cur dialog a,.has-cur dialog button,.has-cur dialog li{cursor:pointer!important}
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:100;pointer-events:none;border-radius:50%}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--accent);transition:opacity .2s}
+.cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--accent) 70%,transparent);
+  transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background-color .3s,border-color .3s,opacity .25s,scale .15s}
+.cur.link .cur-ring{width:52px;height:52px;margin:-26px 0 0 -26px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.cur.label .cur-ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--accent);border-color:transparent}
+.cur-lb{font:700 .74rem var(--sans);color:var(--bg);opacity:0;transition:opacity .2s}
+.cur.label .cur-lb{opacity:1}
+.cur.label .cur-dot,.cur.text .cur-dot,.cur.text .cur-ring,.cur.hide .cur-dot,.cur.hide .cur-ring{opacity:0}
+.cur.down .cur-ring{scale:.82}
+
+/* kinetic band */
+.kin{position:relative;width:100vw;margin:1.5rem calc(50% - 50vw) 0;padding:2.2rem 0 1.6rem;overflow:hidden;pointer-events:none}
+html{overflow-x:clip}
+.kin-r{transform:rotate(-2.5deg);overflow:hidden;padding:.4rem 0}
+.kl{display:flex;width:max-content;white-space:nowrap;font:800 clamp(2.4rem,7.5vw,5.6rem)/1.08 var(--sans);letter-spacing:-.035em;will-change:transform}
+.kl span{flex:none;padding-inline-end:.25em}
+.k1{color:color-mix(in srgb,var(--text) 13%,transparent)}
+.k2{background:linear-gradient(90deg,var(--accent),#e0a85a 50%,var(--accent)) 0 0/33.3334% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+[dir="rtl"] .kl{letter-spacing:0}
+
+/* header command button */
+.kbtn{width:38px;height:38px;padding:0;border-radius:50%;display:none;place-items:center;color:var(--muted);cursor:pointer;font:inherit}
+.kbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.kbtn:hover{color:var(--text)}
+@media (min-width:1100px){.kbtn{display:grid}header nav a{padding-inline:.58rem}}
+.kbtn,.cmdk{background:var(--g-fill) padding-box,var(--g-edge) border-box;border:1px solid transparent;box-shadow:var(--g-shadow)}
+kbd{font:600 .68rem var(--mono);padding:.12rem .38rem;border-radius:6px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--muted);white-space:nowrap}
+
+/* command menu */
+.cmdk{width:min(560px,92vw);height:fit-content;max-height:min(70vh,560px);margin:12vh auto auto;padding:0;border-radius:20px;color:var(--text);overflow:hidden}
+.cmdk[open]{display:flex;flex-direction:column;animation:ckIn .3s var(--ease)}
+@keyframes ckIn{from{opacity:0;transform:translateY(-10px) scale(.98)}}
+.cmdk::backdrop{background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.ck-in{display:flex;align-items:center;gap:.7rem;padding:.95rem 1.1rem;border-bottom:1px solid var(--line)}
+.ck-in svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.ck-in input{flex:1;min-width:0;background:none;border:0;outline:none;font:inherit;font-size:1rem;color:var(--text)}
+.ck-in input::placeholder{color:var(--muted)}
+.ck-list{list-style:none;overflow:auto;padding:.4rem;flex:1}
+.ck-list li{display:flex;align-items:center;gap:.75rem;padding:.6rem .7rem;border-radius:12px;font-size:.92rem;cursor:pointer}
+.ck-list li.on{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.ck-list li.none{color:var(--muted);cursor:default;justify-content:center;padding:1.2rem}
+.ck-list .ci{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:8px;font:700 .8rem var(--mono);color:var(--accent);background:var(--accent-soft)}
+.ck-list .g{margin-inline-start:auto;font:500 .7rem var(--mono);color:var(--muted)}
+.ck-foot{display:flex;gap:1.2rem;padding:.6rem 1.1rem;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted)}
+
+/* footer */
+footer{border-top:0;padding-bottom:0;overflow:hidden}
+footer .wrap{align-items:center}
+.ft-r{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center}
+.ft-k{display:none}
+@media (min-width:720px){.ft-k{display:inline}}
+.ft-top{color:var(--muted);text-decoration:none}
+.ft-top:hover{color:var(--accent)}
+.wordmark{margin-top:1.75rem;text-align:center;white-space:nowrap;user-select:none;font:800 clamp(2.4rem,8.6vw,8rem)/.82 var(--sans);letter-spacing:-.05em;padding-bottom:.06em;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--text) 26%,transparent),transparent 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+[dir="rtl"] .wordmark{letter-spacing:0;line-height:1.1}
+
+/* film grain */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@media (max-width:719px){body::after{display:none}}
 </style>
 </head>
 <body>
@@ -681,7 +770,11 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
   <symbol id="t-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="t-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></symbol>
   <symbol id="t-spin" viewBox="0 0 24 24"><path d="M3 12a9 4 0 0 0 16.2 2.4M21 12a9 4 0 0 0-16.2-2.4"/><path d="m17 16.8 2.2-2.4-3-.8M7 7.2 4.8 9.6l3 .8"/></symbol>
+  <symbol id="t-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="t-cap" viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11v4.6c1.6 1.5 3.4 2.2 5.5 2.2s3.9-.7 5.5-2.2V11M21.5 9v5"/></symbol>
+  <symbol id="t-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
 </svg>
+<div class="cur" aria-hidden="true"><i class="cur-dot"></i><i class="cur-ring"><span class="cur-lb"></span></i></div>
 <div class="aura" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -700,6 +793,7 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
       </ul>
     </nav>
     <div class="tools">
+    <button class="kbtn" type="button" id="ck-open" aria-label="Open command menu" title="Command menu"><svg aria-hidden="true"><use href="#t-search"/></svg></button>
     <a class="lang" href="ar/" hreflang="ar" lang="ar" title="العربية"><svg class="g" aria-hidden="true"><use href="#t-globe"/></svg><span>عربي</span></a>
     <button class="theme" type="button" id="theme" aria-label="Switch theme" title="Switch theme">
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
@@ -770,7 +864,13 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
 
     <section id="about" class="about">
       <h2 class="reveal"><span class="idx">01</span>About</h2>
-      <p class="reveal panel">I'm a Flutter developer in Cairo with about three years of building apps and shipping them to Google Play and the App Store. I currently work remotely with Orbits IT on enterprise apps for the Royal Commission for Makkah City and Holy Sites, including on-device object detection with TensorFlow Lite. Before that I built ride-hailing, e-learning, booking and roadside-service apps at Brmja.Tech. I like clean architecture, apps that keep working on a bad network, and taking a feature from a Figma file all the way to the store.</p>
+      <div class="bento">
+        <p class="reveal panel">I'm a Flutter developer in Cairo with about three years of building apps and shipping them to Google Play and the App Store. I currently work remotely with Orbits IT on enterprise apps for the Royal Commission for Makkah City and Holy Sites, including on-device object detection with TensorFlow Lite. Before that I built ride-hailing, e-learning, booking and roadside-service apps at Brmja.Tech. I like clean architecture, apps that keep working on a bad network, and taking a feature from a Figma file all the way to the store.</p>
+        <div class="tile t-clock reveal panel"><svg class="ti" aria-hidden="true"><use href="#t-clock"/></svg><span class="tk">Local time · Cairo</span><b class="clock" id="clock">--:--</b><span class="tz" id="tz">Africa/Cairo</span></div>
+        <div class="tile reveal panel"><svg class="ti" aria-hidden="true"><use href="#t-bag"/></svg><span class="tk">Now</span><b class="tv">Flutter Developer</b><span class="ts">Orbits IT · Remote</span></div>
+        <div class="tile reveal panel"><svg class="ti" aria-hidden="true"><use href="#t-globe"/></svg><span class="tk">Languages</span><b class="tv">Arabic · English</b><span class="ts">Native · Proficient</span></div>
+        <div class="tile reveal panel"><svg class="ti" aria-hidden="true"><use href="#t-cap"/></svg><span class="tk">Education</span><b class="tv">BSc Computer Science</b><span class="ts">Tanta University · 2020 – 2024</span></div>
+      </div>
     </section>
 
     <section id="services">
@@ -825,6 +925,10 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
       </div>
     </section>
 
+    <div class="kin" aria-hidden="true" dir="ltr"><div class="kin-r">
+      <div class="kl k1"><span class="kt1">Flutter Developer ✦ Cairo, Egypt ✦ Remote · Hybrid · On-site ✦ </span><span class="kt1">Flutter Developer ✦ Cairo, Egypt ✦ Remote · Hybrid · On-site ✦ </span><span class="kt1">Flutter Developer ✦ Cairo, Egypt ✦ Remote · Hybrid · On-site ✦ </span></div>
+      <div class="kl k2"><span class="kt2">12+ apps shipped ✦ 20,000+ users ✦ Google Play &amp; App Store ✦ </span><span class="kt2">12+ apps shipped ✦ 20,000+ users ✦ Google Play &amp; App Store ✦ </span><span class="kt2">12+ apps shipped ✦ 20,000+ users ✦ Google Play &amp; App Store ✦ </span></div>
+    </div></div>
     <section id="projects">
       <h2 class="reveal"><span class="idx">04</span>Projects</h2>
       <div class="filters reveal" role="group" aria-label="Filter projects">
@@ -1132,6 +1236,11 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
   <iframe title="CV preview" data-src="https://drive.google.com/file/d/1nLEO0pYo6rtJ3mXihuSFB3Ihai41IJLf/preview"></iframe>
 </dialog>
 
+<dialog id="cmdk" class="cmdk" aria-label="Command menu">
+  <div class="ck-in"><svg aria-hidden="true"><use href="#t-search"/></svg><input type="text" placeholder="Type a command or search…" aria-label="Search commands" autocomplete="off" spellcheck="false"><kbd>esc</kbd></div>
+  <ul class="ck-list" role="listbox"></ul>
+  <div class="ck-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> <span class="ck-t1">to move</span></span><span><kbd>↵</kbd> <span class="ck-t2">to run</span></span></div>
+</dialog>
 <nav class="tabbar" aria-label="Quick navigation">
   <a href="#about"><svg aria-hidden="true"><use href="#t-user"/></svg><span class="tl">About</span></a>
   <a href="#experience"><svg aria-hidden="true"><use href="#t-bag"/></svg><span class="tl">Work</span></a>
@@ -1145,7 +1254,9 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
 <footer>
   <div class="wrap">
     <span>© <span id="y">2026</span> Marwan Ali Elkony</span>
+    <span class="ft-r"><span class="ft-k">Press <kbd>⌘K</kbd> to jump anywhere</span><a class="ft-top" href="#top">Back to top ↑</a></span>
   </div>
+  <div class="wordmark" aria-hidden="true">Marwan Ali Elkony</div>
 </footer>
 
 <script>
@@ -1468,6 +1579,128 @@ header nav a{display:block;padding:.38rem .7rem;border-radius:999px;position:rel
     };
     stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
     if (!still) setInterval(() => { if (visible && !document.hidden && !dragging && performance.now() - lastUser > 6000) show(cur + 1); }, 3400);
+  }
+
+  // ---- v10: clock, cursor, scramble, kinetic band, command menu ----
+  const fineP = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  if (!isMac) document.querySelectorAll('kbd').forEach((k) => { if (k.textContent === '⌘K') k.textContent = 'Ctrl K'; });
+
+  // live Cairo time
+  const clk = document.getElementById('clock');
+  if (clk) {
+    const tf = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false });
+    const tickC = () => { const [h, m] = tf.format(new Date()).split(':'); clk.innerHTML = h + '<i>:</i>' + m; };
+    tickC(); setInterval(tickC, 10000);
+    try { const z = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', timeZoneName: 'shortOffset' }).formatToParts(new Date()).find((x) => x.type === 'timeZoneName'); if (z) document.getElementById('tz').textContent = z.value; } catch (e) {}
+  }
+
+  // custom cursor (mouse only)
+  const stageEl = document.querySelector('.stage');
+  if (stageEl) stageEl.dataset.cur = isAr ? 'اسحب' : 'Drag';
+  if (fineP && !still) {
+    root.classList.add('has-cur');
+    const cur = document.querySelector('.cur'), cdot = cur.querySelector('.cur-dot'), cring = cur.querySelector('.cur-ring'), clb = cur.querySelector('.cur-lb');
+    let cx = -100, cy = -100, rx2 = -100, ry2 = -100, craf = 0;
+    const cloop = () => {
+      rx2 += (cx - rx2) * 0.2; ry2 += (cy - ry2) * 0.2; cring.style.transform = `translate3d(${rx2.toFixed(1)}px,${ry2.toFixed(1)}px,0)`;
+      craf = Math.abs(cx - rx2) + Math.abs(cy - ry2) > 0.2 ? requestAnimationFrame(cloop) : 0;
+    };
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      cx = e.clientX; cy = e.clientY; cdot.style.transform = `translate3d(${cx}px,${cy}px,0)`; cur.classList.remove('hide');
+      if (!craf) craf = requestAnimationFrame(cloop);
+    }, { passive: true });
+    document.addEventListener('pointerover', (e) => {
+      const t = e.target, field = t.closest('input, textarea, select, iframe'), lnk = t.closest('a, button, label, .chip, [data-copy]'), lab = t.closest('[data-cur]');
+      const labelOn = !!lab && !field && !(lnk && lab.contains(lnk));
+      cur.classList.toggle('text', !!field); cur.classList.toggle('label', labelOn); cur.classList.toggle('link', !labelOn && !!lnk && !field);
+      if (labelOn) clb.textContent = lab.dataset.cur;
+    });
+    addEventListener('pointerdown', () => cur.classList.add('down')); addEventListener('pointerup', () => cur.classList.remove('down'));
+    document.addEventListener('mouseleave', () => cur.classList.add('hide'));
+  }
+
+  // headings decode from random letters (English page)
+  if (!still && !isAr) {
+    const CH = 'abcdefghijklmnopqrstuvwxyz<>/#%&*+=';
+    document.querySelectorAll('h2.reveal').forEach((h) => {
+      const node = [...h.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim()); if (!node) return;
+      const final = node.textContent;
+      const so = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return; so.disconnect();
+        let f = 0; const total = 18;
+        const step = () => {
+          f++; const done = Math.floor((f / total) * final.length);
+          node.textContent = [...final].map((c, k) => (c === ' ' || k < done ? c : CH[(Math.random() * CH.length) | 0])).join('');
+          if (f < total) setTimeout(step, 38); else node.textContent = final;
+        };
+        setTimeout(step, 120);
+      }, { threshold: 0.6 });
+      so.observe(h);
+    });
+  }
+
+  // kinetic text band moves with scroll
+  const kin = document.querySelector('.kin');
+  if (kin && !still) {
+    const k1 = kin.querySelector('.k1'), k2 = kin.querySelector('.k2'); let kt = false;
+    const kmove = () => {
+      kt = false; const r = kin.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) return;
+      const pr = (innerHeight - r.top) / (innerHeight + r.height);
+      k1.style.transform = `translate3d(${(-pr * 520).toFixed(1)}px,0,0)`; k2.style.transform = `translate3d(${(-520 + pr * 520).toFixed(1)}px,0,0)`;
+    };
+    addEventListener('scroll', () => { if (!kt) { kt = true; requestAnimationFrame(kmove); } }, { passive: true }); kmove();
+  }
+
+  // command menu (Cmd/Ctrl + K)
+  const ck = document.getElementById('cmdk');
+  if (ck) {
+    const inp = ck.querySelector('input'), list = ck.querySelector('.ck-list');
+    const L = (en, ar) => (isAr ? ar : en);
+    const soc = (sel) => { const a = document.querySelector(sel); return () => window.open(a.href, '_blank', 'noopener'); };
+    const cmds = [
+      ...[...document.querySelectorAll('header nav a')].map((a) => ({ i: '#', t: L('Go to ', 'اذهب إلى ') + a.textContent.trim(), g: L('Section', 'قسم'), run: () => a.click() })),
+      { i: '◐', t: L('Switch theme', 'تبديل الثيم'), g: L('Theme', 'الثيم'), k: 'dark light mode', run: () => tbtn.click() },
+      { i: '文', t: L('Read in Arabic', 'Read in English'), g: L('Language', 'اللغة'), k: 'arabic english عربي', run: () => lang.click() },
+      { i: '◉', t: L('Preview CV', 'معاينة السيرة الذاتية'), g: 'CV', k: 'resume', run: () => document.querySelector('[data-cv]').click() },
+      { i: '↓', t: L('Download CV', 'تحميل السيرة الذاتية'), g: 'CV', k: 'resume pdf', run: () => document.querySelector('a[href*="export=download"]').click() },
+      { i: '⧉', t: L('Copy email address', 'نسخ البريد الإلكتروني'), g: L('Contact', 'تواصل'), k: 'mail', run: () => document.querySelector('[data-copy*="@"]').click() },
+      { i: '✆', t: L('Message on WhatsApp', 'مراسلة على واتساب'), g: L('Contact', 'تواصل'), k: 'whatsapp', run: soc('.soc.wa') },
+      { i: 'in', t: 'LinkedIn', g: L('Profile', 'حساب'), run: soc('.soc[href*="linkedin"]') },
+      { i: '⌥', t: 'GitHub', g: L('Profile', 'حساب'), run: soc('.soc[href*="github"]') },
+      { i: '✉', t: L('Write a message', 'اكتب رسالة'), g: L('Contact', 'تواصل'), k: 'form', run: () => { document.getElementById('cform').scrollIntoView({ block: 'center' }); setTimeout(() => document.querySelector('#cform input').focus({ preventScroll: true }), 400); } },
+    ];
+    let shown = [], act = 0;
+    const render = () => {
+      const q = inp.value.trim().toLowerCase();
+      shown = cmds.filter((c) => !q || (c.t + ' ' + (c.k || '') + ' ' + c.g).toLowerCase().includes(q));
+      act = Math.min(act, Math.max(0, shown.length - 1));
+      list.innerHTML = '';
+      shown.forEach((c, k) => {
+        const li = document.createElement('li'); li.setAttribute('role', 'option'); li.className = k === act ? 'on' : '';
+        li.innerHTML = '<span class="ci"></span><span class="ct2"></span><span class="g"></span>';
+        li.children[0].textContent = c.i; li.children[1].textContent = c.t; li.children[2].textContent = c.g;
+        li.addEventListener('mousemove', () => { if (act !== k) { act = k; mark(); } });
+        li.addEventListener('click', () => go(k)); list.appendChild(li);
+      });
+      if (!shown.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = L('No results', 'لا توجد نتائج'); list.appendChild(li); }
+    };
+    const mark = () => [...list.children].forEach((li, k) => { li.classList.toggle('on', k === act); if (k === act) li.scrollIntoView({ block: 'nearest' }); });
+    const go = (k) => { const c = shown[k]; if (!c) return; ck.close(); setTimeout(c.run, 60); };
+    const open = () => { if (ck.open) return; inp.value = ''; act = 0; render(); ck.showModal(); inp.focus(); };
+    inp.addEventListener('input', () => { act = 0; render(); });
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); act = (act + 1) % Math.max(1, shown.length); mark(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); act = (act - 1 + shown.length) % Math.max(1, shown.length); mark(); }
+      else if (e.key === 'Enter') { e.preventDefault(); go(act); }
+    });
+    ck.addEventListener('click', (e) => { if (e.target === ck) ck.close(); });
+    document.getElementById('ck-open').addEventListener('click', open);
+    addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); ck.open ? ck.close() : open(); }
+      else if (e.key === '/' && !e.target.closest('input, textarea, [contenteditable]') && !document.querySelector('dialog[open]')) { e.preventDefault(); open(); }
+    });
   }
 
   // Header: shadow and reading progress
